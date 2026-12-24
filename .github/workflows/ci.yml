@@ -47,6 +47,15 @@ jobs:
           fi
           echo "Privacy guard passed (0 hits)."
 
+      - name: Rebrand guard (no stale old brand name)
+        run: |
+          FILES=$(git ls-files | grep -v '^\.github/workflows/ci\.yml$')
+          if echo "$FILES" | xargs grep -niE 'taka[o]s'; then
+            echo "REBRAND CHECK FAILED: Found stale old brand reference."
+            exit 1
+          fi
+          echo "Rebrand guard passed (0 hits)."
+
       - name: Basic HTML and local link checks
         run: |
           python3 - <<'PY'
