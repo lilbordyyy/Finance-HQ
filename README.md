@@ -1,6 +1,9 @@
-# TakaOS
+# Finance HQ
 
-Storefront website for **TakaOS**, a BDT & bKash personal finance template for Notion Free (desktop and mobile, ৳199 one-time).
+Storefront website for **Finance HQ**, a BDT & bKash personal finance system for Notion Free (desktop and mobile, ৳199 one-time).
+
+Repository: `https://github.com/lilbordyyy/Finance-HQ`  
+Live storefront URL (after launch): `https://lilbordyyy.github.io/Finance-HQ/`
 
 Built with plain HTML and CSS so it deploys straight to GitHub Pages with no build step.
 
@@ -28,6 +31,6 @@ Then visit `http://localhost:8765/`.
 
 ## License Split
 - **Storefront Code (this repository):** MIT License — Copyright (c) 2026 lilbordyyy. See [LICENSE](LICENSE).
-- **TakaOS Notion Template:** All Rights Reserved / Personal Use Only. Verified buyers may duplicate and use their private copy personally, but may not resell, redistribute, or share the duplicate link.
+- **Finance HQ Notion Template:** All Rights Reserved / Personal Use Only. Verified buyers may duplicate and use their private copy personally, but may not resell, redistribute, or share the duplicate link.
 
 Built and tested with help from Google Antigravity.
