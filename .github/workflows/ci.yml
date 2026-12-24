@@ -67,6 +67,7 @@ jobs:
       - name: Basic HTML and local link checks
         run: |
           python3 - <<'PY'
+          import json
           import os
           import re
           import sys
@@ -85,12 +86,25 @@ jobs:
               'property="og:title"',
               'property="og:url"',
               'property="og:image"',
+              "assets/favicon.svg",
               "assets/preview-desktop.png",
               "assets/preview-mobile.png",
-              "https://forms.gle/",
+              "assets/preview-accounts-chart.png",
+              "https://forms.gle/PHrUYbfrosTAbpxo6",
+              "https://forms.gle/vdR97GX9CD3QaHzs8",
+              "https://buy.polar.sh/polar_cl_bwYpQ33R8oXPeBTTucxOPu89JWk9CZ1UDfz8V0kAQoZ",
           ]:
               if required not in html:
                   errors.append(f"Missing expected marker: {required}")
+
+          ld_match = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+          if not ld_match:
+              errors.append("Missing JSON-LD structured data script")
+          else:
+              try:
+                  json.loads(ld_match.group(1))
+              except Exception as exc:
+                  errors.append(f"Invalid JSON-LD: {exc}")
 
           if "REPLACE_WITH_" in html:
               errors.append("Found unresolved REPLACE_WITH_ placeholder in index.html")

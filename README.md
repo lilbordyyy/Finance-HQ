@@ -1,6 +1,6 @@
 # Finance HQ
 
-Storefront website for **Finance HQ**, a BDT & bKash personal finance system for Notion Free (desktop and mobile, ৳199 one-time).
+Storefront website for **Finance HQ**, a BDT & bKash personal finance system for Notion Free (৳199 one-time via bKash in Bangladesh, or $3.99 USD via Polar.sh internationally).
 
 Repository: `https://github.com/lilbordyyy/Finance-HQ`  
 Live storefront URL: `https://lilbordyyy.github.io/Finance-HQ/`
@@ -8,9 +8,9 @@ Live storefront URL: `https://lilbordyyy.github.io/Finance-HQ/`
 Built with plain HTML and CSS so it deploys straight to GitHub Pages with no build step.
 
 ## Structure
-- `index.html` — Landing page markup, SEO/Open Graph tags, desktop and mobile preview frames, feature breakdown, bKash order steps, and FAQ
-- `styles.css` — Responsive dark-mode stylesheet (phones 360px–430px through 1080p desktop)
-- `assets/` — Dark-mode desktop and mobile Notion previews (`preview-desktop.png`, `preview-mobile.png`)
+- `index.html` — Landing page markup, SEO/Open Graph/JSON-LD tags, preview frames with click-to-zoom, feature breakdown, dual pricing (bKash + Polar.sh), and FAQ
+- `styles.css` — Responsive dark-mode stylesheet (phones 320px–430px through 1080p desktop)
+- `assets/` — Branded SVG favicon (`favicon.svg`) and dark-mode Notion previews (`preview-desktop.png`, `preview-mobile.png`, `preview-accounts-chart.png`)
 - `.github/workflows/ci.yml` — Checks required files, preview PNGs, privacy patterns, placeholders, and HTML structure on push and PR
 - `LICENSE` — MIT License for storefront source code only
 
