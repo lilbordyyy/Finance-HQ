@@ -1,0 +1,101 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check-storefront:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check required files exist
+        run: |
+          for file in index.html styles.css LICENSE README.md assets/.gitkeep; do
+            if [ ! -f "$file" ]; then
+              echo "Missing required file: $file"
+              exit 1
+            fi
+          done
+          echo "All required files exist."
+
+      - name: Privacy guard (scan tracked files)
+        run: |
+          FILES=$(git ls-files | grep -v '^\.github/workflows/ci\.yml$')
+          FAILED=0
+
+          check_pattern() {
+            local label="$1"
+            local pattern="$2"
+            if echo "$FILES" | xargs grep -nIE "$pattern"; then
+              echo "PRIVACY CHECK FAILED: Found $label"
+              FAILED=1
+            fi
+          }
+
+          check_pattern "Bangladesh phone number" '\b01[3-9][0-9]{8}\b|\+880'
+          check_pattern "Personal or academic email" '@(gmail|yahoo|outlook|hotmail)\.com|@[a-zA-Z0-9.-]+\.(edu|ac\.[a-zA-Z]{2})'
+          check_pattern "Possible real bKash TrxID" 'TrxID[:= ]+[A-Z0-9]{8,12}'
+          check_pattern "Local machine path" '[A-Za-z]:\\|/Users/'
+          check_pattern "Private Notion link" 'notion\.so/|notion\.site/'
+
+          if [ "$FAILED" -ne 0 ]; then
+            exit 1
+          fi
+          echo "Privacy guard passed (0 hits)."
+
+      - name: Basic HTML and local link checks
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          import sys
+          from html.parser import HTMLParser
+
+          with open("index.html", "r", encoding="utf-8") as f:
+              html = f.read()
+
+          errors = []
+
+          if "<!DOCTYPE html>" not in html:
+              errors.append("Missing <!DOCTYPE html>")
+          if not re.search(r"<title>.+</title>", html, re.S):
+              errors.append("Missing <title>")
+          for required in [
+              'property="og:title"',
+              'property="og:image"',
+              "REPLACE_WITH_ORDER_FORM",
+              "REPLACE_WITH_SUPPORT_FORM",
+          ]:
+              if required not in html:
+                  errors.append(f"Missing expected marker: {required}")
+
+          class RefParser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.refs = []
+              def handle_starttag(self, tag, attrs):
+                  for k, v in attrs:
+                      if k in ("href", "src") and v:
+                          self.refs.append((tag, k, v))
+
+          parser = RefParser()
+          parser.feed(html)
+
+          for tag, attr, val in parser.refs:
+              if val.startswith(("http://", "https://", "#", "mailto:")):
+                  continue
+              clean = val.split("#", 1)[0].split("?", 1)[0]
+              if clean and not os.path.exists(clean):
+                  errors.append(f"Broken local {attr} in <{tag}>: {val}")
+
+          if errors:
+              for err in errors:
+                  print(f"HTML CHECK FAILED: {err}")
+              sys.exit(1)
+
+          print("HTML and local link checks passed.")
+          PY

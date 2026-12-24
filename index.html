@@ -3,120 +3,237 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TakaOS — Personal Finance Notion Template for Bangladesh</title>
-  <meta name="description" content="Track bKash, bank accounts, cash, savings, transfers, and loans in one clean dark-mode Notion dashboard built for Bangladesh.">
+  <meta name="color-scheme" content="dark">
+  <title>TakaOS - BDT &amp; bKash Personal Finance Notion Template</title>
+  <meta name="description" content="BDT &amp; bKash personal finance OS for Notion Free on desktop and mobile. Track accounts, income, expenses, transfers, and loans in one dark-mode setup.">
+
+  <meta property="og:title" content="TakaOS - BDT &amp; bKash Personal Finance Notion Template">
+  <meta property="og:description" content="BDT &amp; bKash personal finance OS for Notion Free on desktop and mobile. Track accounts, income, expenses, transfers, and loans in one dark-mode setup.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lilbordyyy.github.io/TakaOS/">
+  <meta property="og:image" content="https://lilbordyyy.github.io/TakaOS/assets/preview-desktop.png">
+  <meta property="og:image:alt" content="TakaOS dark-mode desktop dashboard showing KPI cards, bKash and bank balances, and an expense chart.">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TakaOS - BDT &amp; bKash Personal Finance Notion Template">
+  <meta name="twitter:description" content="BDT &amp; bKash personal finance OS for Notion Free on desktop and mobile.">
+  <meta name="twitter:image" content="https://lilbordyyy.github.io/TakaOS/assets/preview-desktop.png">
+
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="nav">
     <div class="container nav-inner">
-      <a class="brand" href="#">
-        <span class="brand-mark">৳</span>
+      <a class="brand" href="#top" aria-label="TakaOS home">
+        <span class="brand-mark" aria-hidden="true">৳</span>
         <span>TakaOS</span>
       </a>
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="Primary">
         <a href="#features">Features</a>
         <a href="#buy">Pricing</a>
         <a href="#faq">FAQ</a>
       </nav>
-      <a class="btn btn-sm btn-primary" href="#buy">Buy — ৳199</a>
+      <a class="btn btn-sm btn-primary" href="#buy">Get TakaOS - ৳199</a>
     </div>
   </header>
 
-  <main>
-    <section class="hero">
+  <main id="main">
+    <section id="top" class="hero">
       <div class="container hero-inner">
-        <p class="eyebrow">Notion template for Bangladesh</p>
-        <h1>Track every Taka in one clean Notion dashboard.</h1>
+        <p class="eyebrow">Notion Free template for Bangladesh</p>
+        <h1>BDT &amp; bKash Personal Finance OS for Notion Free</h1>
         <p class="subtitle">
-          Built for students and freelancers in Bangladesh. Track bKash, bank accounts,
-          cash, savings, transfers, and loans in one dark-mode Notion setup.
+          Built for students and freelancers in Bangladesh. Works on desktop and mobile with
+          Quick Add buttons, live account balances, and one Notion-Free expense chart.
         </p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="#buy">Buy TakaOS — ৳199</a>
-          <a class="btn btn-secondary" href="#buy">See what's inside</a>
+          <a class="btn btn-primary" href="https://forms.gle/REPLACE_WITH_ORDER_FORM" target="_blank" rel="noopener noreferrer">
+            Get TakaOS - ৳199
+          </a>
+          <a class="btn btn-secondary" href="#features">See what's inside</a>
         </div>
-        <p class="micro-note">One-time payment via bKash. Works on Notion Free plan.</p>
+        <p class="micro-note">One-time bKash payment. Works on Notion Free (desktop + mobile).</p>
 
         <!--
-          To use a real Notion screenshot later:
-          1. Save your screenshot to assets/dashboard-preview.png
-          2. Replace the .preview-shell block below with:
-             <img class="preview-img" src="assets/dashboard-preview.png" alt="TakaOS Notion dashboard preview">
+          Milestone 2 screenshot swap:
+          1. Save screenshots to assets/preview-desktop.png and assets/preview-mobile.png.
+          2. Inside .preview-desktop, replace .preview-body with:
+             <img class="preview-img" src="assets/preview-desktop.png" alt="TakaOS desktop Notion dashboard preview">
+          3. Inside .preview-mobile, replace .mobile-body with:
+             <img class="preview-img preview-img-mobile" src="assets/preview-mobile.png" alt="TakaOS mobile Notion Quick Add preview">
         -->
-        <div class="preview-shell" aria-label="Sample TakaOS dashboard preview">
-          <div class="preview-bar">
-            <span class="dot red"></span>
-            <span class="dot yellow"></span>
-            <span class="dot green"></span>
-            <span class="preview-title">TakaOS · Finance (Sample Data)</span>
-          </div>
-          <div class="preview-body">
-            <div class="kpi-grid">
-              <div class="kpi-card kpi-blue">
-                <span class="kpi-label">Total Balance</span>
-                <span class="kpi-value">৳24,500</span>
+        <div class="preview-stage" aria-label="Sample TakaOS desktop and mobile previews">
+          <div class="preview-shell preview-desktop">
+            <div class="preview-bar">
+              <span class="dot red" aria-hidden="true"></span>
+              <span class="dot yellow" aria-hidden="true"></span>
+              <span class="dot green" aria-hidden="true"></span>
+              <span class="preview-title">TakaOS Desktop · Sample Data</span>
+            </div>
+            <div class="preview-body">
+              <div class="kpi-grid">
+                <div class="kpi-card kpi-blue">
+                  <span class="kpi-label">Total Balance</span>
+                  <span class="kpi-value">৳24,500</span>
+                </div>
+                <div class="kpi-card kpi-green">
+                  <span class="kpi-label">Monthly Income</span>
+                  <span class="kpi-value">৳12,000</span>
+                </div>
+                <div class="kpi-card kpi-red">
+                  <span class="kpi-label">Monthly Expenses</span>
+                  <span class="kpi-value">৳6,450</span>
+                </div>
               </div>
-              <div class="kpi-card kpi-green">
-                <span class="kpi-label">Monthly Income</span>
-                <span class="kpi-value">৳12,000</span>
+
+              <div class="accounts-grid">
+                <div class="acct-card">
+                  <span class="acct-dot pink" aria-hidden="true"></span>
+                  <div>
+                    <div class="acct-name">bKash</div>
+                    <div class="acct-bal">৳4,250</div>
+                  </div>
+                </div>
+                <div class="acct-card">
+                  <span class="acct-dot blue" aria-hidden="true"></span>
+                  <div>
+                    <div class="acct-name">Bank</div>
+                    <div class="acct-bal">৳12,800</div>
+                  </div>
+                </div>
+                <div class="acct-card">
+                  <span class="acct-dot green" aria-hidden="true"></span>
+                  <div>
+                    <div class="acct-name">Savings</div>
+                    <div class="acct-bal">৳6,000</div>
+                  </div>
+                </div>
+                <div class="acct-card">
+                  <span class="acct-dot orange" aria-hidden="true"></span>
+                  <div>
+                    <div class="acct-name">Wallet</div>
+                    <div class="acct-bal">৳1,450</div>
+                  </div>
+                </div>
               </div>
-              <div class="kpi-card kpi-red">
-                <span class="kpi-label">Monthly Expenses</span>
-                <span class="kpi-value">৳6,450</span>
+
+              <div class="chart-card" aria-label="Sample expense breakdown chart">
+                <div class="chart-head">
+                  <span>Expense Chart</span>
+                  <span class="chart-badge">1 chart (Notion Free)</span>
+                </div>
+                <div class="chart-bars">
+                  <div class="chart-row">
+                    <span>Food</span>
+                    <div class="bar-track"><div class="bar-fill bar-red" style="width: 72%"></div></div>
+                    <span class="bar-val">৳2,900</span>
+                  </div>
+                  <div class="chart-row">
+                    <span>Transport</span>
+                    <div class="bar-track"><div class="bar-fill bar-blue" style="width: 45%"></div></div>
+                    <span class="bar-val">৳1,800</span>
+                  </div>
+                  <div class="chart-row">
+                    <span>Bills</span>
+                    <div class="bar-track"><div class="bar-fill bar-orange" style="width: 30%"></div></div>
+                    <span class="bar-val">৳1,200</span>
+                  </div>
+                  <div class="chart-row">
+                    <span>Other</span>
+                    <div class="bar-track"><div class="bar-fill bar-green" style="width: 14%"></div></div>
+                    <span class="bar-val">৳550</span>
+                  </div>
+                </div>
               </div>
             </div>
+          </div>
 
-            <div class="accounts-grid">
-              <div class="acct-card">
-                <span class="acct-dot pink"></span>
-                <div>
-                  <div class="acct-name">bKash</div>
-                  <div class="acct-bal">৳4,250</div>
-                </div>
+          <div class="preview-shell preview-mobile">
+            <div class="preview-bar mobile-bar">
+              <span class="preview-title">Mobile View</span>
+            </div>
+            <div class="mobile-body">
+              <div class="mobile-kpi">
+                <span class="kpi-label">Total Balance</span>
+                <span class="mobile-kpi-value">৳24,500</span>
               </div>
-              <div class="acct-card">
-                <span class="acct-dot blue"></span>
-                <div>
-                  <div class="acct-name">Bank</div>
-                  <div class="acct-bal">৳12,800</div>
-                </div>
+              <div class="mobile-actions" aria-label="Sample Quick Add buttons">
+                <span class="quick-btn quick-expense">+ Expense</span>
+                <span class="quick-btn quick-income">+ Income</span>
+                <span class="quick-btn quick-transfer">+ Transfer</span>
               </div>
-              <div class="acct-card">
-                <span class="acct-dot green"></span>
-                <div>
-                  <div class="acct-name">Savings</div>
-                  <div class="acct-bal">৳6,000</div>
+              <div class="mobile-accts">
+                <div class="acct-card">
+                  <span class="acct-dot pink" aria-hidden="true"></span>
+                  <div>
+                    <div class="acct-name">bKash</div>
+                    <div class="acct-bal">৳4,250</div>
+                  </div>
                 </div>
-              </div>
-              <div class="acct-card">
-                <span class="acct-dot orange"></span>
-                <div>
-                  <div class="acct-name">Wallet</div>
-                  <div class="acct-bal">৳1,450</div>
+                <div class="acct-card">
+                  <span class="acct-dot blue" aria-hidden="true"></span>
+                  <div>
+                    <div class="acct-name">Bank</div>
+                    <div class="acct-bal">৳12,800</div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
+        <p class="preview-note">Preview shows sample BDT data. Real Notion desktop and mobile screenshots coming before public launch.</p>
       </div>
     </section>
 
     <section id="features" class="section">
       <div class="container">
-        <h2>Why TakaOS</h2>
-        <div class="card-grid-3">
+        <h2>What's Inside TakaOS</h2>
+        <p class="section-sub">Clean daily workspace up front. Extra trackers tucked neatly below.</p>
+
+        <div class="feature-groups">
+          <div class="feature-group-card">
+            <div class="group-header">
+              <span class="group-tag tag-blue">Core Daily Workspace</span>
+              <h3>Log every Taka in seconds</h3>
+            </div>
+            <ul class="feature-list">
+              <li>Quick Add mobile buttons for expenses, income, and transfers</li>
+              <li>3-card KPI overview: Total Balance, Monthly Income, Monthly Expenses</li>
+              <li>Accounts: bKash, Bank, Savings, and Wallet</li>
+              <li>Income &amp; Expenses logs formatted in BDT</li>
+              <li>bKash &harr; Bank transfers that keep balances accurate</li>
+              <li>1 Notion-Free expense chart for spending breakdown</li>
+            </ul>
+          </div>
+
+          <div class="feature-group-card">
+            <div class="group-header">
+              <span class="group-tag tag-green">Secondary Trackers</span>
+              <h3>Handle loans, subs, and flips</h3>
+            </div>
+            <ul class="feature-list">
+              <li>Loans &amp; repayments tracker with remaining balance</li>
+              <li>Shared subscriptions tracker for group plans</li>
+              <li>Investments &amp; Flips database for cost and profit</li>
+              <li>Beginner Quick Start guide toggle inside Notion</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card-grid-3 highlights-grid">
           <div class="info-card">
             <h3>Built for BDT &amp; bKash</h3>
-            <p>Track cash out fees, bank transfers, and separate bKash, bank, cash, and savings balances without spreadsheets breaking.</p>
+            <p>Track cash out fees, bank transfers, and separate mobile wallet, bank, cash, and savings balances without broken sheets.</p>
           </div>
           <div class="info-card">
-            <h3>Works on Notion Free</h3>
-            <p>No paid Notion plan required. Duplicate once into your workspace and start logging in under five minutes.</p>
+            <h3>Notion Free Compliant</h3>
+            <p>Uses 1 native expense chart so the full dashboard works on a free personal Notion account on desktop and mobile.</p>
           </div>
           <div class="info-card">
-            <h3>Pay once, keep forever</h3>
-            <p>No monthly fees and no bank login required. Your numbers stay private inside your own Notion account.</p>
+            <h3>Private &amp; Local to You</h3>
+            <p>No bank login and no subscription. Your duplicated copy stays private inside your own Notion workspace.</p>
           </div>
         </div>
       </div>
@@ -124,52 +241,51 @@
 
     <section id="buy" class="section">
       <div class="container">
-        <h2>Get TakaOS</h2>
-        <p class="section-sub">One complete template. One-time bKash payment.</p>
+        <h2>Pricing &amp; How to Buy</h2>
+        <p class="section-sub">One complete template. One-time bKash Send Money payment.</p>
 
-        <div class="buy-card-wrap">
+        <div class="buy-layout">
           <div class="price-card featured">
             <div class="price-head">
               <h3>TakaOS</h3>
               <div class="price">৳199</div>
-              <p class="price-desc">One-time payment. Keep your copy forever.</p>
+              <p class="price-desc">One-time payment via bKash. Personal use license.</p>
             </div>
             <ul class="feature-list">
-              <li>Accounts (bKash, Bank, Savings, Wallet)</li>
-              <li>Income &amp; Expenses logs with 3-card KPI overview</li>
-              <li>Transfers (bKash &harr; Bank)</li>
-              <li>Loans &amp; repayments tracker</li>
-              <li>Shared subscriptions tracker</li>
-              <li>Investments &amp; Flips database</li>
-              <li>Balance &amp; expense charts</li>
-              <li>Quick Start setup guide</li>
+              <li>Desktop + mobile dark-mode layout</li>
+              <li>Quick Add mobile buttons &amp; 3-card KPI overview</li>
+              <li>bKash, Bank, Savings, Wallet &amp; Transfers</li>
+              <li>1 Notion-Free expense chart</li>
+              <li>Loans, shared subscriptions &amp; Investments/Flips</li>
+              <li>Beginner Quick Start setup guide</li>
             </ul>
-            <a class="btn btn-primary btn-block" href="https://forms.gle/REPLACE_WITH_GOOGLE_FORM" target="_blank" rel="noopener noreferrer">
-              Buy via bKash — ৳199
+            <a class="btn btn-primary btn-block" href="https://forms.gle/REPLACE_WITH_ORDER_FORM" target="_blank" rel="noopener noreferrer">
+              Get TakaOS - ৳199
             </a>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <section class="section">
-      <div class="container">
-        <h2>How buying works</h2>
-        <div class="card-grid-3 steps-grid">
-          <div class="info-card">
-            <span class="step-num">1</span>
-            <h3>Open the order form</h3>
-            <p>Click <strong>Buy via bKash</strong> above. The bKash Send Money number is shown inside the form.</p>
-          </div>
-          <div class="info-card">
-            <span class="step-num">2</span>
-            <h3>Send ৳199 &amp; submit TrxID</h3>
-            <p>Send ৳199 via bKash Send Money, then paste your TrxID, sender number, and delivery email.</p>
-          </div>
-          <div class="info-card">
-            <span class="step-num">3</span>
-            <h3>Get your template link</h3>
-            <p>Once verified, your private Notion duplicate link arrives by email.</p>
+          <div class="steps-stack">
+            <div class="info-card step-card">
+              <span class="step-num" aria-hidden="true">1</span>
+              <div>
+                <h3>Open Order Form &amp; send ৳199</h3>
+                <p>Click <strong>Get TakaOS - ৳199</strong>. The bKash Send Money number is shown inside the form, never on this public page.</p>
+              </div>
+            </div>
+            <div class="info-card step-card">
+              <span class="step-num" aria-hidden="true">2</span>
+              <div>
+                <h3>Submit Email &amp; TrxID</h3>
+                <p>Enter your delivery email, bKash sender number, and payment <code>TrxID</code> so we can verify your order.</p>
+              </div>
+            </div>
+            <div class="info-card step-card">
+              <span class="step-num" aria-hidden="true">3</span>
+              <div>
+                <h3>Receive your private link</h3>
+                <p>Your private Notion duplicate link arrives by email within 12-24 hours. Click Duplicate to save your copy.</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -179,20 +295,24 @@
       <div class="container faq-wrap">
         <h2>FAQ</h2>
         <details>
-          <summary>Does TakaOS work on a free Notion account?</summary>
-          <p>Yes. It works on the free personal Notion plan.</p>
+          <summary>Does TakaOS work on Notion Free (desktop + mobile)?</summary>
+          <p>Yes. It is designed for the free personal Notion plan on desktop, Android, and iOS. It uses 1 expense chart to stay within Notion Free chart limits and includes Quick Add buttons for fast phone logging.</p>
         </details>
         <details>
-          <summary>Does it work on Android and iOS?</summary>
-          <p>Yes. You can log expenses and check balances straight from the Notion mobile app.</p>
+          <summary>How fast is delivery after payment?</summary>
+          <p>Orders are verified manually using your bKash TrxID. Your private Notion duplicate link is sent to your email within 12-24 hours.</p>
         </details>
         <details>
-          <summary>Is ৳199 a one-time payment?</summary>
-          <p>Yes. Pay once via bKash and keep your duplicated copy forever.</p>
+          <summary>What is the refund policy?</summary>
+          <p>There are no refunds once the private Notion duplicate link has been sent. Refunds apply only for duplicate payments or undelivered orders.</p>
         </details>
         <details>
-          <summary>How fast will I get the link?</summary>
-          <p>Orders are verified manually using your bKash TrxID and emailed to you, usually within a few hours.</p>
+          <summary>What is the license for the template?</summary>
+          <p>The TakaOS Notion template is for personal use only. You may not resell, redistribute, or share the private duplicate link. The storefront website source code in this repository is licensed separately under MIT.</p>
+        </details>
+        <details>
+          <summary>How do I get support if something breaks?</summary>
+          <p>Use the <a class="text-link" href="https://forms.gle/REPLACE_WITH_SUPPORT_FORM" target="_blank" rel="noopener noreferrer">Support Form</a> for help with delivery or setup. A backup Discord handle is shown after you submit the support form and inside your delivery email.</p>
         </details>
       </div>
     </section>
@@ -200,8 +320,14 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span>© 2026 lilbordyyy</span>
-      <span>MIT License</span>
+      <div class="footer-left">
+        <span>&copy; 2026 lilbordyyy</span>
+        <span class="footer-sep" aria-hidden="true">&middot;</span>
+        <a class="text-link" href="https://forms.gle/REPLACE_WITH_SUPPORT_FORM" target="_blank" rel="noopener noreferrer">Support Form</a>
+      </div>
+      <div class="footer-right">
+        Storefront code: MIT License. TakaOS Notion template: Personal use only.
+      </div>
     </div>
   </footer>
 </body>
