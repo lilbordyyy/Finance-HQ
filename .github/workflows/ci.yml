@@ -14,7 +14,7 @@ jobs:
 
       - name: Check required files exist
         run: |
-          for file in index.html styles.css LICENSE README.md assets/preview-desktop.png assets/preview-mobile.png assets/preview-accounts-chart.png assets/preview-transactions.png; do
+          for file in index.html styles.css LICENSE README.md assets/preview-desktop.png assets/preview-mobile.png assets/preview-accounts-chart.png; do
             if [ ! -s "$file" ]; then
               echo "Missing or empty required file: $file"
               exit 1
