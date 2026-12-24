@@ -211,13 +211,13 @@
           <div class="feature-group-card">
             <div class="group-header">
               <span class="group-tag tag-green">More Trackers</span>
-              <h3>Handle loans, subs, and flips</h3>
+              <h3>Handle loans and flips cleanly</h3>
             </div>
             <ul class="feature-list">
-              <li>Loans &amp; repayments tracker with remaining balance</li>
-              <li>Shared subscriptions tracker for group plans</li>
-              <li>Investments &amp; Flips database for cost and profit</li>
-              <li>Beginner Quick Start guide toggle inside Notion</li>
+              <li>Loans &amp; repayments tracker with remaining balance &amp; status tags</li>
+              <li>Investments &amp; Flips database for cost, selling price, and profit</li>
+              <li>Live KPIs database linked across all accounts (7 modules total)</li>
+              <li>Beginner Quick Start setup guide toggle inside Notion</li>
             </ul>
           </div>
         </div>
@@ -242,49 +242,68 @@
     <section id="buy" class="section">
       <div class="container">
         <h2>Pricing &amp; How to Buy</h2>
-        <p class="section-sub">One complete template. One-time bKash Send Money payment.</p>
+        <p class="section-sub">One complete 7-module template. Choose Bangladesh (bKash) or International (Polar).</p>
 
-        <div class="buy-layout">
+        <div class="pricing-grid-2">
           <div class="price-card featured">
             <div class="price-head">
+              <span class="group-tag tag-green">Bangladesh</span>
               <h3>Finance HQ</h3>
               <div class="price">৳199</div>
-              <p class="price-desc">One-time payment via bKash. Personal use license.</p>
+              <p class="price-desc">One-time via bKash Send Money. Manual delivery in 2–6 hours.</p>
             </div>
             <ul class="feature-list">
-              <li>Desktop + mobile dark-mode layout</li>
-              <li>Live 3-Card KPIs (Notion Free) &amp; mobile-first Feed views</li>
-              <li>Accounts Cards + Savings Goals &amp; bKash/Bank Transfers</li>
+              <li>All 7 modules: Live KPIs, Accounts, Income, Expenses, Transfers, Loans &amp; Repayments, Investments &amp; Flips</li>
+              <li>Desktop + mobile dark-mode layout &amp; Quick Add buttons</li>
+              <li>Accounts Cards + green Savings Goal bars</li>
               <li>1 Expense Breakdown Chart (Notion Free compliant)</li>
-              <li>Loans, shared subscriptions &amp; Investments/Flips</li>
               <li>Beginner Quick Start setup guide</li>
             </ul>
             <a class="btn btn-primary btn-block" href="https://forms.gle/REPLACE_WITH_ORDER_FORM" target="_blank" rel="noopener noreferrer">
-              Get Finance HQ — ৳199
+              Buy via bKash — ৳199
             </a>
           </div>
 
-          <div class="steps-stack">
-            <div class="info-card step-card">
-              <span class="step-num" aria-hidden="true">1</span>
-              <div>
-                <h3>Open Order Form &amp; send ৳199</h3>
-                <p>Click <strong>Get Finance HQ — ৳199</strong>. The bKash Send Money number is shown inside the form, never on this public page.</p>
-              </div>
+          <div class="price-card intl-card">
+            <div class="price-head">
+              <span class="group-tag tag-muted">International</span>
+              <h3>Finance HQ</h3>
+              <div class="price">$3.99 <span class="price-currency">USD</span></div>
+              <p class="price-desc">One-time via Card / Apple Pay (Polar). Instant delivery, global tax/VAT handled by Polar.</p>
             </div>
-            <div class="info-card step-card">
-              <span class="step-num" aria-hidden="true">2</span>
-              <div>
-                <h3>Submit Email &amp; TrxID</h3>
-                <p>Enter your delivery email, bKash sender number, and payment <code>TrxID</code> so we can verify your order.</p>
-              </div>
+            <ul class="feature-list">
+              <li>Same complete 7-module Notion Free template</li>
+              <li>Instant delivery link after checkout</li>
+              <li>Global cards, Apple Pay &amp; tax/VAT handled by Polar</li>
+              <li>Personal use license (no resale or link sharing)</li>
+            </ul>
+            <!-- Milestone 2 Polar swap: replace this span with <a class="btn btn-secondary btn-block" href="https://polar.sh/REPLACE_WITH_CHECKOUT_LINK" target="_blank" rel="noopener noreferrer">Buy with Card — $3.99</a> -->
+            <span class="btn btn-disabled btn-block" aria-disabled="true">
+              Opening shortly after launch
+            </span>
+          </div>
+        </div>
+
+        <div class="card-grid-3 steps-grid">
+          <div class="info-card step-card">
+            <span class="step-num" aria-hidden="true">1</span>
+            <div>
+              <h3>Open Order Form &amp; send ৳199</h3>
+              <p>Click <strong>Buy via bKash — ৳199</strong>. The bKash Send Money number is shown inside the form, never on this public page.</p>
             </div>
-            <div class="info-card step-card">
-              <span class="step-num" aria-hidden="true">3</span>
-              <div>
-                <h3>Receive your private link</h3>
-                <p>Your private Notion duplicate link arrives by email within 12-24 hours. Click Duplicate to save your copy.</p>
-              </div>
+          </div>
+          <div class="info-card step-card">
+            <span class="step-num" aria-hidden="true">2</span>
+            <div>
+              <h3>Submit Email &amp; TrxID</h3>
+              <p>Enter your delivery email, 11-digit bKash sender number, and payment <code>TrxID</code> so we can verify your order.</p>
+            </div>
+          </div>
+          <div class="info-card step-card">
+            <span class="step-num" aria-hidden="true">3</span>
+            <div>
+              <h3>Receive your private link</h3>
+              <p>Your private Notion duplicate link arrives by email within 2–6 hours. Click Duplicate to save your copy.</p>
             </div>
           </div>
         </div>
@@ -300,7 +319,7 @@
         </details>
         <details>
           <summary>How fast is delivery after payment?</summary>
-          <p>Orders are verified manually using your bKash TrxID. Your private Notion duplicate link is sent to your email within 12-24 hours.</p>
+          <p>Bangladesh bKash orders are verified manually using your TrxID and emailed within 2–6 hours. International orders via Polar will deliver instantly once checkout opens shortly after launch.</p>
         </details>
         <details>
           <summary>What is the refund policy?</summary>
