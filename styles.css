@@ -254,9 +254,9 @@ summary:focus-visible {
 /* Desktop + Mobile Preview Stage */
 .preview-stage {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 260px;
+  grid-template-columns: minmax(0, 1fr) 240px;
   gap: 18px;
-  align-items: stretch;
+  align-items: start;
   text-align: left;
 }
 
