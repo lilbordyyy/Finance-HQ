@@ -267,6 +267,78 @@ summary:focus-visible {
   border-radius: 0 0 var(--radius) var(--radius);
 }
 
+.preview-img[data-zoom] {
+  cursor: zoom-in;
+  transition: opacity 0.15s ease;
+}
+
+.preview-img[data-zoom]:hover {
+  opacity: 0.94;
+}
+
+.preview-img[data-zoom]:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: -3px;
+}
+
+/* Native Screenshot Lightbox */
+.lightbox {
+  max-width: 94vw;
+  max-height: 92vh;
+  padding: 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
+  overflow: auto;
+}
+
+.lightbox::backdrop {
+  background: rgba(1, 4, 9, 0.88);
+  backdrop-filter: blur(4px);
+}
+
+.lightbox img {
+  display: block;
+  max-width: 100%;
+  max-height: 80vh;
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 8px;
+}
+
+.lightbox-close {
+  position: sticky;
+  top: 0;
+  float: right;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin: 0 0 8px 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lightbox-close:hover {
+  background: var(--surface-2);
+}
+
+.lightbox-cap {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+}
+
 .preview-img-mobile {
   max-width: 100%;
   object-fit: cover;
