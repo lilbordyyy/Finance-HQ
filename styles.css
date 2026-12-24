@@ -694,7 +694,8 @@ summary:focus-visible {
   transform: none;
 }
 
-.price-card .btn-primary {
+.price-card .btn-primary,
+.price-card .btn-secondary {
   margin-top: auto;
 }
 
