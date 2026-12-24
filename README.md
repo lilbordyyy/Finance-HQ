@@ -2,8 +2,8 @@
 
 Storefront website for **Finance HQ**, a BDT & bKash personal finance system for Notion Free (desktop and mobile, ৳199 one-time).
 
-Repository: `https://github.com/lilbordyyy/finance-hq`  
-Live storefront URL (after launch): `https://lilbordyyy.github.io/finance-hq/`
+Repository: `https://github.com/lilbordyyy/Finance-HQ`  
+Live storefront URL (after launch): `https://lilbordyyy.github.io/Finance-HQ/`
 
 Built with plain HTML and CSS so it deploys straight to GitHub Pages with no build step.
 
