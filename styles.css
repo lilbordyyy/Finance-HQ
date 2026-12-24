@@ -596,13 +596,20 @@ summary:focus-visible {
   border: 1px solid rgba(63, 185, 80, 0.35);
 }
 
+.tag-muted {
+  color: var(--muted);
+  background: rgba(157, 167, 179, 0.1);
+  border: 1px solid var(--border-strong);
+}
+
 .card-grid-3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 
-.highlights-grid {
+.highlights-grid,
+.steps-grid {
   margin-top: 16px;
 }
 
@@ -624,12 +631,12 @@ summary:focus-visible {
   font-size: 14px;
 }
 
-/* Buy Layout */
-.buy-layout {
+/* Buy Layout (Dual Pricing) */
+.pricing-grid-2 {
   display: grid;
-  grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .price-card {
@@ -646,8 +653,13 @@ summary:focus-visible {
   box-shadow: 0 0 0 1px rgba(88, 166, 255, 0.25);
 }
 
+.intl-card {
+  border-style: dashed;
+  border-color: var(--border-strong);
+}
+
 .price-head h3 {
-  margin: 0;
+  margin: 12px 0 0;
   font-size: 20px;
 }
 
@@ -658,16 +670,38 @@ summary:focus-visible {
   letter-spacing: -0.03em;
 }
 
+.price-currency {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
 .price-desc {
   margin: 0;
   color: var(--muted);
   font-size: 14px;
 }
 
+.btn-disabled {
+  background: var(--surface-2);
+  color: var(--muted);
+  border-color: var(--border);
+  cursor: default;
+  margin-top: auto;
+}
+
+.btn-disabled:hover {
+  transform: none;
+}
+
+.price-card .btn-primary {
+  margin-top: auto;
+}
+
 .feature-list {
   list-style: none;
   padding: 0;
-  margin: 20px 0 0;
+  margin: 20px 0 24px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -787,7 +821,7 @@ details p {
   }
 
   .feature-groups,
-  .buy-layout {
+  .pricing-grid-2 {
     grid-template-columns: 1fr;
   }
 }
