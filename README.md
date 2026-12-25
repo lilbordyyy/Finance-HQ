@@ -8,20 +8,35 @@ Live storefront URL: `https://lilbordyyy.github.io/Finance-HQ/`
 Built with plain HTML and CSS so it deploys straight to GitHub Pages with no build step.
 
 ## Structure
-- `index.html` — Landing page markup, SEO/Open Graph/JSON-LD tags, preview frames with click-to-zoom, feature breakdown, dual pricing (bKash + Polar.sh), and FAQ
+- `index.html` — Landing page markup, CSP/SEO/Open Graph/JSON-LD tags, preview frames, feature breakdown, dual pricing (bKash + Polar.sh), and FAQ
 - `styles.css` — Responsive dark-mode stylesheet (phones 320px–430px through 1080p desktop)
-- `assets/` — Branded SVG favicon (`favicon.svg`) and dark-mode Notion previews (`preview-desktop.png`, `preview-mobile.png`, `preview-accounts-chart.png`)
-- `.github/workflows/ci.yml` — Checks required files, preview PNGs, privacy patterns, placeholders, and HTML structure on push and PR
+- `lightbox.js` — Vanilla JS controller for the native `<dialog>` screenshot zoom preview (no frameworks or build step)
+- `assets/` — Self-contained SVG favicon (`favicon.svg`) and dark-mode Notion previews (`preview-*.webp` + fallback `preview-*.png`)
+- `scripts/check.ps1` — Local Windows PowerShell pre-push checks mirroring CI
+- `.github/workflows/ci.yml` — Checks required files, privacy patterns, placeholders, `srcset`/fragments, XML, and JSON-LD on push and PR
+- `.gitattributes` — Consistent LF/CRLF line endings across Windows, macOS, and Linux
 - `LICENSE` — MIT License for storefront source code only
 
 ## Local Preview
-Open `index.html` directly in a browser, or serve this folder locally:
+Open `index.html` directly in a browser, use VS Code Live Server, or run a local server:
 
+**Windows 11 (fresh machine):**
+```powershell
+py -m http.server 8765
+```
+*(If `py` is not installed, open `index.html` directly in your browser or use VS Code Live Server. Do not rely on bare `python`, which opens the Microsoft Store alias on fresh Windows 11.)*
+
+**macOS / Linux:**
 ```bash
-python -m http.server 8765
+python3 -m http.server 8765
 ```
 
 Then visit `http://localhost:8765/`.
+
+## Local Pre-Push Check (Windows)
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\check.ps1
+```
 
 ## Deployment
 Deployed directly from `main` (`/root`) via GitHub Pages at `https://lilbordyyy.github.io/Finance-HQ/`.

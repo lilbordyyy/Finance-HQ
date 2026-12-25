@@ -1,4 +1,13 @@
 .DS_Store
 Thumbs.db
+desktop.ini
 .env
+.env.*
 .local/
+.vscode/
+.idea/
+*.bak
+*.orig
+*.log
+*.key
+*.pem

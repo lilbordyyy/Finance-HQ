@@ -6,15 +6,18 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   check-storefront:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Check required files exist
         run: |
-          for file in index.html styles.css LICENSE README.md robots.txt sitemap.xml assets/favicon.svg assets/preview-desktop.png assets/preview-desktop.webp assets/preview-mobile.png assets/preview-mobile.webp assets/preview-accounts-chart.png assets/preview-accounts-chart.webp; do
+          for file in index.html styles.css lightbox.js LICENSE README.md robots.txt sitemap.xml .gitattributes scripts/check.ps1 assets/favicon.svg assets/preview-desktop.png assets/preview-desktop.webp assets/preview-mobile.png assets/preview-mobile.webp assets/preview-accounts-chart.png assets/preview-accounts-chart.webp; do
             if [ ! -s "$file" ]; then
               echo "Missing or empty required file: $file"
               exit 1
@@ -24,23 +27,26 @@ jobs:
 
       - name: Privacy guard (scan tracked files)
         run: |
-          FILES=$(git ls-files | grep -v '^\.github/workflows/ci\.yml$')
           FAILED=0
 
           check_pattern() {
-            local label="$1"
-            local pattern="$2"
-            if echo "$FILES" | xargs grep -nIE "$pattern"; then
+            local flags="$1"
+            local label="$2"
+            local pattern="$3"
+            if git ls-files -z \
+              | grep -zvE '^(\.github/workflows/ci\.yml|scripts/check\.ps1)$' \
+              | xargs -0 -r grep "$flags" "$pattern"; then
               echo "PRIVACY CHECK FAILED: Found $label"
               FAILED=1
             fi
           }
 
-          check_pattern "Bangladesh phone number" '\b01[3-9][0-9]{8}\b|\+880'
-          check_pattern "Personal or academic email" '@(gmail|yahoo|outlook|hotmail)\.com|@[a-zA-Z0-9.-]+\.(edu|ac\.[a-zA-Z]{2})'
-          check_pattern "Possible real bKash TrxID" 'TrxID[:= ]+[A-Z0-9]{8,12}'
-          check_pattern "Local machine path" '[A-Za-z]:\\|/Users/'
-          check_pattern "Private Notion link" 'notion\.so/|notion\.site/'
+          check_pattern "-nIE" "Bangladesh phone number" '\b01[3-9][0-9]{8}\b|\+880'
+          check_pattern "-nIE" "Personal or academic email" '@(gmail|yahoo|outlook|hotmail|icloud|proton|protonmail|live)\.com|@proton\.me|@[a-zA-Z0-9.-]+\.(edu|ac\.[a-zA-Z]{2})'
+          check_pattern "-inIE" "Possible real bKash TrxID" 'trxid[:= ]+[a-z0-9]{8,14}'
+          check_pattern "-nIE" "Local machine path" '[A-Za-z]:\\|/Users/'
+          check_pattern "-nIE" "Private Notion link" 'notion\.so/|notion\.site/'
+          check_pattern "-nIE" "Bare 32-hex Notion page ID" '(^|[^0-9a-fA-F])[0-9a-fA-F]{32}([^0-9a-fA-F]|$)'
 
           if [ "$FAILED" -ne 0 ]; then
             exit 1
@@ -49,13 +55,16 @@ jobs:
 
       - name: Rebrand & placeholder guard
         run: |
-          FILES=$(git ls-files | grep -v '^\.github/workflows/ci\.yml$')
           FAILED=0
-          if echo "$FILES" | xargs grep -niE 'taka[o]s'; then
+          if git ls-files -z \
+            | grep -zvE '^(\.github/workflows/ci\.yml|scripts/check\.ps1)$' \
+            | xargs -0 -r grep -inIE 'taka[o]s'; then
             echo "REBRAND CHECK FAILED: Found stale old brand reference."
             FAILED=1
           fi
-          if echo "$FILES" | xargs grep -nE 'REPLACE[_]WITH_'; then
+          if git ls-files -z \
+            | grep -zvE '^(\.github/workflows/ci\.yml|scripts/check\.ps1)$' \
+            | xargs -0 -r grep -nIE 'REPLACE[_]WITH_'; then
             echo "PLACEHOLDER CHECK FAILED: Found unresolved REPLACE_WITH_ marker."
             FAILED=1
           fi
@@ -64,13 +73,14 @@ jobs:
           fi
           echo "Rebrand and placeholder guards passed (0 hits)."
 
-      - name: Basic HTML and local link checks
+      - name: HTML, srcset, fragment, XML, and JSON-LD checks
         run: |
           python3 - <<'PY'
           import json
           import os
           import re
           import sys
+          import xml.etree.ElementTree as ET
           from html.parser import HTMLParser
 
           with open("index.html", "r", encoding="utf-8") as f:
@@ -82,11 +92,15 @@ jobs:
               errors.append("Missing <!DOCTYPE html>")
           if not re.search(r"<title>.+</title>", html, re.S):
               errors.append("Missing <title>")
+          if 'http-equiv="Content-Security-Policy"' not in html:
+              errors.append("Missing Content-Security-Policy meta tag")
+
           for required in [
               'property="og:title"',
               'property="og:url"',
               'property="og:image"',
               "assets/favicon.svg",
+              "lightbox.js",
               "assets/preview-desktop.png",
               "assets/preview-mobile.png",
               "assets/preview-accounts-chart.png",
@@ -102,7 +116,21 @@ jobs:
               errors.append("Missing JSON-LD structured data script")
           else:
               try:
-                  json.loads(ld_match.group(1))
+                  ld = json.loads(ld_match.group(1))
+                  offers = ld.get("offers", [])
+                  expected_offers = {
+                      ("BDT", "199", "https://forms.gle/PHrUYbfrosTAbpxo6"),
+                      ("USD", "3.99", "https://buy.polar.sh/polar_cl_bwYpQ33R8oXPeBTTucxOPu89JWk9CZ1UDfz8V0kAQoZ"),
+                  }
+                  found_offers = {
+                      (o.get("priceCurrency"), str(o.get("price")), o.get("url"))
+                      for o in offers
+                  }
+                  for item in sorted(expected_offers - found_offers):
+                      errors.append(f"JSON-LD offer missing or mismatched: {item}")
+                  for _, price, url in found_offers:
+                      if price not in html or url not in html:
+                          errors.append(f"JSON-LD offer ({price}, {url}) not present in HTML CTAs")
               except Exception as exc:
                   errors.append(f"Invalid JSON-LD: {exc}")
 
@@ -113,25 +141,81 @@ jobs:
               def __init__(self):
                   super().__init__()
                   self.refs = []
+                  self.srcsets = []
+                  self.ids = set()
+
               def handle_starttag(self, tag, attrs):
                   for k, v in attrs:
-                      if k in ("href", "src") and v:
+                      if not v:
+                          continue
+                      if k == "id":
+                          self.ids.add(v)
+                      elif k in ("href", "src"):
                           self.refs.append((tag, k, v))
+                      elif k == "srcset":
+                          for candidate in v.split(","):
+                              url = candidate.strip().split()[0]
+                              if url:
+                                  self.srcsets.append((tag, url))
 
           parser = RefParser()
           parser.feed(html)
 
           for tag, attr, val in parser.refs:
-              if val.startswith(("http://", "https://", "#", "mailto:")):
+              if val.startswith("#"):
+                  frag = val[1:]
+                  if frag and frag not in parser.ids:
+                      errors.append(f"Broken fragment {attr} in <{tag}>: {val}")
+                  continue
+              if val.startswith(("http://", "https://", "mailto:")):
                   continue
               clean = val.split("#", 1)[0].split("?", 1)[0]
-              if clean and not os.path.exists(clean):
+              if clean and not os.path.isfile(clean):
                   errors.append(f"Broken local {attr} in <{tag}>: {val}")
+
+          srcset_urls = set()
+          for tag, url in parser.srcsets:
+              srcset_urls.add(url)
+              if url.startswith(("http://", "https://")):
+                  continue
+              clean = url.split("#", 1)[0].split("?", 1)[0]
+              if clean and not os.path.isfile(clean):
+                  errors.append(f"Broken srcset in <{tag}>: {url}")
+
+          for webp in [
+              "assets/preview-desktop.webp",
+              "assets/preview-mobile.webp",
+              "assets/preview-accounts-chart.webp",
+          ]:
+              if webp not in srcset_urls:
+                  errors.append(f"WebP asset not referenced in any srcset: {webp}")
+
+          try:
+              sm_root = ET.parse("sitemap.xml").getroot()
+              ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+              locs = [el.text for el in sm_root.findall(".//sm:loc", ns) if el.text]
+              if "https://lilbordyyy.github.io/Finance-HQ/" not in locs:
+                  errors.append("sitemap.xml missing canonical storefront <loc>")
+              for lm in sm_root.findall(".//sm:lastmod", ns):
+                  if not lm.text or not re.match(r"^\d{4}-\d{2}-\d{2}$", lm.text.strip()):
+                      errors.append(f"Invalid sitemap.xml <lastmod>: {lm.text}")
+          except Exception as exc:
+              errors.append(f"Invalid sitemap.xml: {exc}")
+
+          try:
+              ET.parse("assets/favicon.svg")
+          except Exception as exc:
+              errors.append(f"Invalid assets/favicon.svg XML: {exc}")
+
+          with open("robots.txt", "r", encoding="utf-8") as f:
+              robots = f.read()
+          if "Sitemap: https://lilbordyyy.github.io/Finance-HQ/sitemap.xml" not in robots:
+              errors.append("robots.txt missing Sitemap directive")
 
           if errors:
               for err in errors:
-                  print(f"HTML CHECK FAILED: {err}")
+                  print(f"CHECK FAILED: {err}")
               sys.exit(1)
 
-          print("HTML and local link checks passed.")
+          print("All HTML, srcset, fragment, XML, robots.txt, and JSON-LD checks passed.")
           PY

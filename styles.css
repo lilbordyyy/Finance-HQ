@@ -175,7 +175,6 @@ summary:focus-visible {
 
 .btn-block {
   width: 100%;
-  margin-top: 24px;
 }
 
 .btn-primary {
@@ -285,16 +284,11 @@ picture {
   outline-offset: -3px;
 }
 
-.preview-img-mobile {
-  max-width: 100%;
-  object-fit: cover;
-}
-
 /* Native Screenshot Lightbox */
 .lightbox {
   max-width: 94vw;
   max-height: 92vh;
-  padding: 16px;
+  padding: 0;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius);
   background: var(--surface);
@@ -304,9 +298,20 @@ picture {
   overscroll-behavior: contain;
 }
 
+.lightbox-inner {
+  padding: 16px;
+}
+
+.lightbox-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
 .lightbox::backdrop {
   background: rgba(1, 4, 9, 0.88);
-  backdrop-filter: blur(4px);
 }
 
 .lightbox img {
@@ -320,15 +325,12 @@ picture {
 }
 
 .lightbox-close {
-  position: sticky;
-  top: 0;
-  float: right;
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 34px;
   height: 34px;
-  margin: 0 0 8px 8px;
   border: 1px solid var(--border-strong);
   border-radius: 8px;
   background: var(--bg);
@@ -343,10 +345,11 @@ picture {
 }
 
 .lightbox-cap {
-  margin: 10px 0 0;
+  margin: 0;
   font-size: 13px;
   color: var(--muted);
-  text-align: center;
+  text-align: left;
+  align-self: center;
 }
 
 .preview-shell {
