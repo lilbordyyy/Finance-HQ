@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none';">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0d1117">
   <title>Finance HQ — BDT &amp; bKash Personal Finance System for Notion</title>
@@ -13,8 +14,8 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lilbordyyy.github.io/Finance-HQ/">
   <meta property="og:image" content="https://lilbordyyy.github.io/Finance-HQ/assets/preview-desktop.png">
-  <meta property="og:image:width" content="1900">
-  <meta property="og:image:height" content="912">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="576">
   <meta property="og:image:alt" content="Finance HQ dark-mode desktop dashboard showing KPI cards, bKash and bank balances, and an expense chart.">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -101,7 +102,7 @@
             </div>
             <picture>
               <source srcset="assets/preview-desktop.webp" type="image/webp">
-              <img class="preview-img" data-zoom tabindex="0" role="button" src="assets/preview-desktop.png" width="1900" height="912" loading="eager" fetchpriority="high" decoding="async" alt="Finance HQ dark-mode desktop Notion dashboard showing Quick Start, Quick Add buttons, and live Net Worth, Cash In, and Cash Out KPI cards">
+              <img class="preview-img" data-zoom tabindex="0" role="button" src="assets/preview-desktop.png" width="1200" height="576" loading="eager" fetchpriority="high" decoding="async" alt="Finance HQ dark-mode desktop Notion dashboard showing Quick Start, Quick Add buttons, and live Net Worth, Cash In, and Cash Out KPI cards">
             </picture>
           </div>
 
@@ -111,7 +112,7 @@
             </div>
             <picture>
               <source srcset="assets/preview-mobile.webp" type="image/webp">
-              <img class="preview-img preview-img-mobile" data-zoom tabindex="0" role="button" src="assets/preview-mobile.png" width="720" height="1244" loading="lazy" decoding="async" alt="Finance HQ dark-mode mobile Notion view showing Quick Start and stacked Quick Add buttons">
+              <img class="preview-img" data-zoom tabindex="0" role="button" src="assets/preview-mobile.png" width="720" height="1244" loading="lazy" decoding="async" alt="Finance HQ dark-mode mobile Notion view showing Quick Start and stacked Quick Add buttons">
             </picture>
           </div>
         </div>
@@ -297,47 +298,14 @@
   </footer>
 
   <dialog id="lightbox" class="lightbox" aria-label="Screenshot zoom preview">
-    <button type="button" class="lightbox-close" aria-label="Close preview">&times;</button>
-    <img id="lightbox-img" alt="">
-    <p id="lightbox-cap" class="lightbox-cap"></p>
+    <div class="lightbox-inner">
+      <div class="lightbox-header">
+        <p id="lightbox-cap" class="lightbox-cap"></p>
+        <button type="button" class="lightbox-close" aria-label="Close preview">&times;</button>
+      </div>
+      <img id="lightbox-img" alt="">
+    </div>
   </dialog>
-  <script>
-    (() => {
-      const dialog = document.getElementById('lightbox');
-      const img = document.getElementById('lightbox-img');
-      const cap = document.getElementById('lightbox-cap');
-      if (!dialog || !img || !cap) return;
-      let lastTrigger = null;
-      const open = (el) => {
-        lastTrigger = el;
-        img.src = el.currentSrc || el.src;
-        img.alt = el.alt || '';
-        cap.textContent = el.alt || '';
-        dialog.showModal();
-      };
-      document.querySelectorAll('.preview-img[data-zoom]').forEach((el) => {
-        el.addEventListener('click', () => open(el));
-        el.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            open(el);
-          }
-        });
-      });
-      dialog.querySelector('.lightbox-close').addEventListener('click', () => dialog.close());
-      dialog.addEventListener('click', (e) => {
-        if (e.target === dialog) dialog.close();
-      });
-      dialog.addEventListener('close', () => {
-        img.removeAttribute('src');
-        img.alt = '';
-        cap.textContent = '';
-        if (lastTrigger) {
-          lastTrigger.focus();
-          lastTrigger = null;
-        }
-      });
-    })();
-  </script>
+  <script src="lightbox.js" defer></script>
 </body>
 </html>
