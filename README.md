@@ -1,14 +1,52 @@
+<div align="center">
+
 # Finance HQ
 
-BDT & bKash personal finance system for Notion Free (desktop + mobile).
+<p><strong>Dark-mode BDT &amp; bKash personal finance system for Notion Free — desktop and mobile.</strong></p>
 
-**Live Storefront:** https://lilbordyyy.github.io/Finance-HQ/  
-**Pricing:** ৳199 one-time via bKash (Bangladesh) · $3.99 USD via Polar.sh (International)
+[![CI](https://img.shields.io/github/actions/workflow/status/lilbordyyy/Finance-HQ/ci.yml?branch=main&style=flat-square&label=CI&labelColor=0D1117&color=161B22)](https://github.com/lilbordyyy/Finance-HQ/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/lilbordyyy/Finance-HQ?style=flat-square&label=Release&labelColor=0D1117&color=161B22)](https://github.com/lilbordyyy/Finance-HQ/releases)
+[![Platform](https://img.shields.io/badge/Platform-Notion%20Free%20%7C%20GitHub%20Pages-161B22?style=flat-square&labelColor=0D1117)](https://lilbordyyy.github.io/Finance-HQ/)
+[![License](https://img.shields.io/badge/License-MIT%20(Storefront)-161B22?style=flat-square&labelColor=0D1117)](LICENSE)
 
-![Finance HQ dark-mode desktop dashboard](assets/preview-desktop.webp)
+<p><a href="https://lilbordyyy.github.io/Finance-HQ/">Live Storefront</a> · <a href="#guides">Guides</a> · <a href="#license-split">License Split</a></p>
 
-This repository hosts the static storefront site on GitHub Pages.
+<img src="assets/preview-desktop.webp" width="860" alt="Finance HQ dark-mode desktop dashboard">
 
-## License
+</div>
+
+## Highlights
+
+- **Notion Free Friendly:** 7 linked modules, formula-driven KPI cards, and strictly 1 native expense chart.
+- **Desktop + Mobile Ready:** Compact Feed views and quick-add buttons built for phones and wide screens.
+- **Dual Pricing:** **৳199** one-time via bKash (Bangladesh, manual delivery in 2–6 hours) · **$3.99 USD** one-time via Polar.sh (International, instant delivery).
+- **This Repository:** Hosts the static GitHub Pages storefront (`index.html`, `styles.css`, `lightbox.js`, WebP previews).
+
+## Quick Start
+
+- **View Live Storefront:** https://lilbordyyy.github.io/Finance-HQ/
+- **Run Storefront Checks Locally:**
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\check.ps1
+```
+
+## Guides
+
+<details>
+<summary><strong>License Split</strong></summary>
+
 - **Storefront Code:** MIT License — Copyright (c) 2026 lilbordyyy. See [LICENSE](LICENSE).
 - **Finance HQ Notion Template:** All Rights Reserved / Personal Use Only. Verified buyers may duplicate and use their private copy personally, but may not resell, redistribute, or share the duplicate link.
+
+</details>
+
+---
+
+<div align="center">
+
+**Built by [lilbordyyy](https://github.com/lilbordyyy)** · [Contributing](https://github.com/lilbordyyy/.github/blob/main/CONTRIBUTING.md) · [MIT License (Storefront)](LICENSE) · [Live Storefront](https://lilbordyyy.github.io/Finance-HQ/)
+
+<sub>Built and tested with help from Google Antigravity.</sub>
+
+</div>
