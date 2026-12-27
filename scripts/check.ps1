@@ -51,14 +51,26 @@ try {
         @{ Label = "Unresolved placeholder"; Regex = 'REPLACE[_]WITH_'; CaseSensitive = $true }
     )
 
+    foreach ($p in $privacyPatterns) {
+        $opts = [System.Text.RegularExpressions.RegexOptions]::Multiline
+        if (-not $p.CaseSensitive) {
+            $opts = $opts -bor [System.Text.RegularExpressions.RegexOptions]::IgnoreCase
+        }
+        $p.Compiled = [regex]::new($p.Regex, $opts)
+    }
+
     foreach ($file in $tracked) {
         if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { continue }
-        $lines = Get-Content -LiteralPath $file -Encoding UTF8
-        for ($i = 0; $i -lt $lines.Count; $i++) {
-            $line = $lines[$i]
-            foreach ($p in $privacyPatterns) {
-                $hit = if ($p.CaseSensitive) { $line -cmatch $p.Regex } else { $line -imatch $p.Regex }
-                if ($hit) {
+        $content = Get-Content -LiteralPath $file -Raw -Encoding UTF8
+        if ([string]::IsNullOrEmpty($content)) { continue }
+        $lines = $null
+        foreach ($p in $privacyPatterns) {
+            if (-not $p.Compiled.IsMatch($content)) { continue }
+            if ($null -eq $lines) {
+                $lines = $content -split "\r?\n"
+            }
+            for ($i = 0; $i -lt $lines.Count; $i++) {
+                if ($p.Compiled.IsMatch($lines[$i])) {
                     Write-Host "GUARD FAILED [$($p.Label)] $($file):$($i + 1)" -ForegroundColor Red
                     $failed = $true
                 }
