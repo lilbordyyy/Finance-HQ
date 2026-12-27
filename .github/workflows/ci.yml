@@ -28,25 +28,24 @@ jobs:
       - name: Privacy guard (scan tracked files)
         run: |
           FAILED=0
+          mapfile -d '' FILES < <(git ls-files -z | grep -zvE '^(\.github/workflows/ci\.yml|scripts/check\.ps1)$')
 
           check_pattern() {
             local flags="$1"
             local label="$2"
             local pattern="$3"
-            if git ls-files -z \
-              | grep -zvE '^(\.github/workflows/ci\.yml|scripts/check\.ps1)$' \
-              | xargs -0 -r grep "$flags" "$pattern"; then
+            if [ "${#FILES[@]}" -gt 0 ] && grep "$flags" "$pattern" -- "${FILES[@]}"; then
               echo "PRIVACY CHECK FAILED: Found $label"
               FAILED=1
             fi
           }
 
-          check_pattern "-nIE" "Bangladesh phone number" '\b01[3-9][0-9]{8}\b|\+880'
-          check_pattern "-nIE" "Personal or academic email" '@(gmail|yahoo|outlook|hotmail|icloud|proton|protonmail|live)\.com|@proton\.me|@[a-zA-Z0-9.-]+\.(edu|ac\.[a-zA-Z]{2})'
-          check_pattern "-inIE" "Possible real bKash TrxID" 'trxid[:= ]+[a-z0-9]{8,14}'
-          check_pattern "-nIE" "Local machine path" '[A-Za-z]:\\|/Users/'
-          check_pattern "-nIE" "Private Notion link" 'notion\.so/|notion\.site/'
-          check_pattern "-nIE" "Bare 32-hex Notion page ID" '(^|[^0-9a-fA-F])[0-9a-fA-F]{32}([^0-9a-fA-F]|$)'
+          check_pattern "-HnIE" "Bangladesh phone number" '\b01[3-9][0-9]{8}\b|\+880'
+          check_pattern "-HnIE" "Personal or academic email" '@(gmail|yahoo|outlook|hotmail|icloud|proton|protonmail|live)\.com|@proton\.me|@[a-zA-Z0-9.-]+\.(edu|ac\.[a-zA-Z]{2})'
+          check_pattern "-HinIE" "Possible real bKash TrxID" 'trxid[:= ]+[a-z0-9]{8,14}'
+          check_pattern "-HnIE" "Local machine path" '[A-Za-z]:\\|/Users/'
+          check_pattern "-HnIE" "Private Notion link" 'notion\.so/|notion\.site/'
+          check_pattern "-HnIE" "Bare 32-hex Notion page ID" '(^|[^0-9a-fA-F])[0-9a-fA-F]{32}([^0-9a-fA-F]|$)'
 
           if [ "$FAILED" -ne 0 ]; then
             exit 1
@@ -56,17 +55,16 @@ jobs:
       - name: Rebrand & placeholder guard
         run: |
           FAILED=0
-          if git ls-files -z \
-            | grep -zvE '^(\.github/workflows/ci\.yml|scripts/check\.ps1)$' \
-            | xargs -0 -r grep -inIE 'taka[o]s'; then
-            echo "REBRAND CHECK FAILED: Found stale old brand reference."
-            FAILED=1
-          fi
-          if git ls-files -z \
-            | grep -zvE '^(\.github/workflows/ci\.yml|scripts/check\.ps1)$' \
-            | xargs -0 -r grep -nIE 'REPLACE[_]WITH_'; then
-            echo "PLACEHOLDER CHECK FAILED: Found unresolved REPLACE_WITH_ marker."
-            FAILED=1
+          mapfile -d '' FILES < <(git ls-files -z | grep -zvE '^(\.github/workflows/ci\.yml|scripts/check\.ps1)$')
+          if [ "${#FILES[@]}" -gt 0 ]; then
+            if grep -HinIE 'taka[o]s' -- "${FILES[@]}"; then
+              echo "REBRAND CHECK FAILED: Found stale old brand reference."
+              FAILED=1
+            fi
+            if grep -HnIE 'REPLACE[_]WITH_' -- "${FILES[@]}"; then
+              echo "PLACEHOLDER CHECK FAILED: Found unresolved REPLACE_WITH_ marker."
+              FAILED=1
+            fi
           fi
           if [ "$FAILED" -ne 0 ]; then
             exit 1
