@@ -101,20 +101,24 @@
               <span class="dot green" aria-hidden="true"></span>
               <span class="preview-title">Finance HQ Desktop · Sample Data</span>
             </div>
-            <picture>
-              <source srcset="assets/preview-desktop.webp" type="image/webp">
-              <img class="preview-img" data-zoom tabindex="0" role="button" src="assets/preview-desktop.png" width="1200" height="576" loading="eager" fetchpriority="high" decoding="async" alt="Finance HQ dark-mode desktop Notion dashboard showing Quick Start, Quick Add buttons, and live Net Worth, Cash In, and Cash Out KPI cards">
-            </picture>
+            <button type="button" class="preview-trigger" data-zoom aria-label="Zoom screenshot: Finance HQ desktop Notion dashboard">
+              <picture>
+                <source srcset="assets/preview-desktop.webp" type="image/webp">
+                <img class="preview-img" src="assets/preview-desktop.png" width="1200" height="576" loading="eager" fetchpriority="high" decoding="async" alt="Finance HQ dark-mode desktop Notion dashboard showing Quick Start, Quick Add buttons, and live Net Worth, Cash In, and Cash Out KPI cards">
+              </picture>
+            </button>
           </div>
 
           <div class="preview-shell preview-mobile">
             <div class="preview-bar mobile-bar">
               <span class="preview-title">Mobile View</span>
             </div>
-            <picture>
-              <source srcset="assets/preview-mobile.webp" type="image/webp">
-              <img class="preview-img" data-zoom tabindex="0" role="button" src="assets/preview-mobile.png" width="720" height="1244" loading="lazy" decoding="async" alt="Finance HQ dark-mode mobile Notion view showing Quick Start and stacked Quick Add buttons">
-            </picture>
+            <button type="button" class="preview-trigger" data-zoom aria-label="Zoom screenshot: Finance HQ mobile Notion view">
+              <picture>
+                <source srcset="assets/preview-mobile.webp" type="image/webp">
+                <img class="preview-img" src="assets/preview-mobile.png" width="720" height="1244" loading="lazy" decoding="async" alt="Finance HQ dark-mode mobile Notion view showing Quick Start and stacked Quick Add buttons">
+              </picture>
+            </button>
           </div>
         </div>
         <p class="preview-note">Real Notion dark-mode desktop and mobile screenshots with sample BDT data. Click any screenshot to zoom.</p>
@@ -127,10 +131,12 @@
               <span class="dot green" aria-hidden="true"></span>
               <span class="preview-title">Accounts &amp; Expense Chart</span>
             </div>
-            <picture>
-              <source srcset="assets/preview-accounts-chart.webp" type="image/webp">
-              <img class="preview-img" data-zoom tabindex="0" role="button" src="assets/preview-accounts-chart.png" width="1740" height="715" loading="lazy" decoding="async" alt="Finance HQ Accounts cards with BDT balances and green savings goal progress bars next to the Monthly Breakdown donut chart">
-            </picture>
+            <button type="button" class="preview-trigger" data-zoom aria-label="Zoom screenshot: Finance HQ Accounts and Expense Chart">
+              <picture>
+                <source srcset="assets/preview-accounts-chart.webp" type="image/webp">
+                <img class="preview-img" src="assets/preview-accounts-chart.png" width="1740" height="715" loading="lazy" decoding="async" alt="Finance HQ Accounts cards with BDT balances and green savings goal progress bars next to the Monthly Breakdown donut chart">
+              </picture>
+            </button>
           </div>
         </div>
       </div>
@@ -298,7 +304,7 @@
     </div>
   </footer>
 
-  <dialog id="lightbox" class="lightbox" aria-label="Screenshot zoom preview">
+  <dialog id="lightbox" class="lightbox" aria-labelledby="lightbox-cap">
     <div class="lightbox-inner">
       <div class="lightbox-header">
         <p id="lightbox-cap" class="lightbox-cap"></p>

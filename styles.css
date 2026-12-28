@@ -263,25 +263,33 @@ picture {
   display: block;
 }
 
+.preview-trigger {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 0 0 var(--radius) var(--radius);
+  cursor: zoom-in;
+  transition: opacity 0.15s ease;
+}
+
+.preview-trigger:hover {
+  opacity: 0.94;
+}
+
+.preview-trigger:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: -3px;
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+
 .preview-img {
   width: 100%;
   height: auto;
   display: block;
   border-radius: 0 0 var(--radius) var(--radius);
-}
-
-.preview-img[data-zoom] {
-  cursor: zoom-in;
-  transition: opacity 0.15s ease;
-}
-
-.preview-img[data-zoom]:hover {
-  opacity: 0.94;
-}
-
-.preview-img[data-zoom]:focus-visible {
-  outline: 3px solid var(--blue);
-  outline-offset: -3px;
 }
 
 /* Native Screenshot Lightbox */
@@ -719,7 +727,7 @@ details p {
   }
 
   .btn,
-  .preview-img[data-zoom] {
+  .preview-trigger {
     transition: none;
   }
 
