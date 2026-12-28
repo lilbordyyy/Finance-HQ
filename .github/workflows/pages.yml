@@ -12,7 +12,13 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ci.yml
+
   stage:
+    needs: check
     runs-on: ubuntu-latest
     permissions:
       contents: read
