@@ -7,23 +7,19 @@
   const closeBtn = dialog.querySelector('.lightbox-close');
   let lastTrigger = null;
 
-  const open = (el) => {
+  const open = (trigger) => {
     if (typeof dialog.showModal !== 'function' || dialog.open) return;
-    lastTrigger = el;
-    img.src = el.currentSrc || el.src;
-    img.alt = el.alt || '';
-    cap.textContent = el.alt || '';
+    const previewImg = trigger.querySelector('img');
+    if (!previewImg) return;
+    lastTrigger = trigger;
+    img.src = previewImg.currentSrc || previewImg.src;
+    img.alt = '';
+    cap.textContent = previewImg.alt || '';
     dialog.showModal();
   };
 
-  document.querySelectorAll('.preview-img[data-zoom]').forEach((el) => {
+  document.querySelectorAll('.preview-trigger[data-zoom]').forEach((el) => {
     el.addEventListener('click', () => open(el));
-    el.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        open(el);
-      }
-    });
   });
 
   if (closeBtn) {
@@ -33,7 +29,16 @@
   }
 
   dialog.addEventListener('click', (e) => {
-    if (e.target === dialog && dialog.open && typeof dialog.close === 'function') {
+    if (e.target !== dialog || !dialog.open || typeof dialog.close !== 'function' || e.detail <= 0) {
+      return;
+    }
+    const rect = dialog.getBoundingClientRect();
+    const insideDialog =
+      e.clientX >= rect.left &&
+      e.clientX <= rect.right &&
+      e.clientY >= rect.top &&
+      e.clientY <= rect.bottom;
+    if (!insideDialog) {
       dialog.close();
     }
   });
