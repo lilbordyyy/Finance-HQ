@@ -71,7 +71,10 @@ jobs:
           fi
           echo "Rebrand and placeholder guards passed (0 hits)."
 
-      - name: HTML, srcset, fragment, XML, and JSON-LD checks
+      - name: Check JavaScript syntax
+        run: node --check lightbox.js
+
+      - name: HTML, CSS, srcset, fragment, XML, and JSON-LD checks
         run: |
           python3 - <<'PY'
           import json
@@ -141,12 +144,21 @@ jobs:
                   self.refs = []
                   self.srcsets = []
                   self.ids = set()
+                  self.duplicate_ids = []
+                  self.missing_alt = []
 
               def handle_starttag(self, tag, attrs):
+                  attr_map = dict(attrs)
+                  if tag == "img" and attr_map.get("id") != "lightbox-img":
+                      alt = attr_map.get("alt")
+                      if alt is None or not alt.strip():
+                          self.missing_alt.append(attr_map.get("src") or "<no src>")
                   for k, v in attrs:
                       if not v:
                           continue
                       if k == "id":
+                          if v in self.ids:
+                              self.duplicate_ids.append(v)
                           self.ids.add(v)
                       elif k in ("href", "src"):
                           self.refs.append((tag, k, v))
@@ -158,6 +170,12 @@ jobs:
 
           parser = RefParser()
           parser.feed(html)
+
+          for dup_id in sorted(set(parser.duplicate_ids)):
+              errors.append(f"Duplicate HTML id: {dup_id}")
+
+          for img_src in parser.missing_alt:
+              errors.append(f"Missing or empty alt on <img>: {img_src}")
 
           for tag, attr, val in parser.refs:
               if val.startswith("#"):
@@ -210,10 +228,15 @@ jobs:
           if "Sitemap: https://lilbordyyy.github.io/Finance-HQ/sitemap.xml" not in robots:
               errors.append("robots.txt missing Sitemap directive")
 
+          with open("styles.css", "r", encoding="utf-8") as f:
+              css = re.sub(r"/\*.*?\*/", "", f.read(), flags=re.S)
+          for match in re.finditer(r"""url\(\s*['"]?(?:https?:)?//[^)\s]*""", css, re.IGNORECASE):
+              errors.append(f"External CSS url() disallowed by CSP: {match.group(0)}")
+
           if errors:
               for err in errors:
                   print(f"CHECK FAILED: {err}")
               sys.exit(1)
 
-          print("All HTML, srcset, fragment, XML, robots.txt, and JSON-LD checks passed.")
+          print("All HTML, CSS, srcset, fragment, XML, robots.txt, and JSON-LD checks passed.")
           PY

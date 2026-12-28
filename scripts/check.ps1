@@ -78,16 +78,77 @@ try {
         }
     }
 
-    # 3. HTML, CSP, srcset, fragments, and JSON-LD checks
+    # 3. HTML, CSP, markers, srcset, fragments, CSS, JS, and JSON-LD checks
     $html = Get-Content -LiteralPath "index.html" -Raw -Encoding UTF8
     if ($html -notmatch '<!DOCTYPE html>') { Write-Host "HTML CHECK FAILED: Missing <!DOCTYPE html>" -ForegroundColor Red; $failed = $true }
     if ($html -notmatch '<title>.+</title>') { Write-Host "HTML CHECK FAILED: Missing <title>" -ForegroundColor Red; $failed = $true }
     if ($html -notmatch 'http-equiv="Content-Security-Policy"') { Write-Host "HTML CHECK FAILED: Missing CSP meta tag" -ForegroundColor Red; $failed = $true }
 
-    $ids = [System.Collections.Generic.HashSet[string]]::new()
-    foreach ($m in [regex]::Matches($html, '\bid="([^"]+)"')) { [void]$ids.Add($m.Groups[1].Value) }
+    $requiredMarkers = @(
+        'property="og:title"',
+        'property="og:url"',
+        'property="og:image"',
+        "assets/favicon.svg",
+        "lightbox.js",
+        "assets/preview-desktop.png",
+        "assets/preview-mobile.png",
+        "assets/preview-accounts-chart.png",
+        "https://forms.gle/PHrUYbfrosTAbpxo6",
+        "https://forms.gle/vdR97GX9CD3QaHzs8",
+        "https://buy.polar.sh/polar_cl_bwYpQ33R8oXPeBTTucxOPu89JWk9CZ1UDfz8V0kAQoZ"
+    )
+    foreach ($marker in $requiredMarkers) {
+        if (-not $html.Contains($marker)) {
+            Write-Host "HTML CHECK FAILED: Missing expected marker: $marker" -ForegroundColor Red
+            $failed = $true
+        }
+    }
 
-    foreach ($m in [regex]::Matches($html, '\b(?:href|src)="([^"]+)"')) {
+    $htmlForTags = [regex]::Replace($html, '<!--[\s\S]*?-->', '')
+    $htmlForTags = [regex]::Replace($htmlForTags, '(?is)(<script\b[^>]*>)[\s\S]*?(</script>)', '$1$2')
+
+    $ids = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
+    $dupIds = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
+    foreach ($m in [regex]::Matches($htmlForTags, '\bid="([^"]+)"')) {
+        $idVal = $m.Groups[1].Value
+        if (-not $ids.Add($idVal)) {
+            [void]$dupIds.Add($idVal)
+        }
+    }
+    foreach ($dup in ($dupIds | Sort-Object)) {
+        Write-Host "DUPLICATE HTML ID: $dup" -ForegroundColor Red
+        $failed = $true
+    }
+
+    foreach ($m in [regex]::Matches($htmlForTags, '(?is)<img\b[^>]*>')) {
+        $imgTag = $m.Value
+        $idMatch = [regex]::Match($imgTag, '(?i)\bid\s*=\s*(?:"([^"]*)"|''([^'']*)'')')
+        $imgId = if ($idMatch.Success) {
+            if ($idMatch.Groups[1].Success) { $idMatch.Groups[1].Value } else { $idMatch.Groups[2].Value }
+        } else {
+            ""
+        }
+        if ($imgId -eq "lightbox-img") { continue }
+
+        $altMatch = [regex]::Match($imgTag, '(?i)\balt\s*=\s*(?:"([^"]*)"|''([^'']*)'')')
+        $altVal = if ($altMatch.Success) {
+            if ($altMatch.Groups[1].Success) { $altMatch.Groups[1].Value } else { $altMatch.Groups[2].Value }
+        } else {
+            ""
+        }
+        if (-not $altMatch.Success -or [string]::IsNullOrWhiteSpace($altVal)) {
+            $srcMatch = [regex]::Match($imgTag, '(?i)\bsrc\s*=\s*(?:"([^"]*)"|''([^'']*)'')')
+            $imgSrc = if ($srcMatch.Success) {
+                if ($srcMatch.Groups[1].Success) { $srcMatch.Groups[1].Value } else { $srcMatch.Groups[2].Value }
+            } else {
+                "<no src>"
+            }
+            Write-Host "MISSING OR EMPTY ALT ON <img>: $imgSrc" -ForegroundColor Red
+            $failed = $true
+        }
+    }
+
+    foreach ($m in [regex]::Matches($htmlForTags, '\b(?:href|src)="([^"]+)"')) {
         $val = $m.Groups[1].Value
         if ($val.StartsWith("#")) {
             $frag = $val.Substring(1)
@@ -105,7 +166,7 @@ try {
     }
 
     $srcsets = [System.Collections.Generic.HashSet[string]]::new()
-    foreach ($m in [regex]::Matches($html, '\bsrcset="([^"]+)"')) {
+    foreach ($m in [regex]::Matches($htmlForTags, '\bsrcset="([^"]+)"')) {
         foreach ($cand in ($m.Groups[1].Value -split ',')) {
             $url = ($cand.Trim() -split '\s+')[0]
             if ($url) {
@@ -131,9 +192,25 @@ try {
     } else {
         try {
             $ld = $ldMatch.Groups[1].Value | ConvertFrom-Json
-            foreach ($offer in $ld.offers) {
-                if ($html -notmatch [regex]::Escape([string]$offer.price) -or $html -notmatch [regex]::Escape([string]$offer.url)) {
-                    Write-Host "JSON-LD OFFER MISMATCH: $($offer.price) / $($offer.url)" -ForegroundColor Red
+            $expectedOffers = @(
+                "BDT|199|https://forms.gle/PHrUYbfrosTAbpxo6",
+                "USD|3.99|https://buy.polar.sh/polar_cl_bwYpQ33R8oXPeBTTucxOPu89JWk9CZ1UDfz8V0kAQoZ"
+            )
+            $foundOffers = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
+            foreach ($offer in @($ld.offers)) {
+                if ($null -eq $offer) { continue }
+                $currency = [string]$offer.priceCurrency
+                $price = if ($null -eq $offer.price) { "" } else { [Convert]::ToString($offer.price, [System.Globalization.CultureInfo]::InvariantCulture) }
+                $url = [string]$offer.url
+                [void]$foundOffers.Add("$currency|$price|$url")
+                if (-not $price -or -not $url -or -not $html.Contains($price) -or -not $html.Contains($url)) {
+                    Write-Host "JSON-LD OFFER MISMATCH: $price / $url" -ForegroundColor Red
+                    $failed = $true
+                }
+            }
+            foreach ($expected in $expectedOffers) {
+                if (-not $foundOffers.Contains($expected)) {
+                    Write-Host "JSON-LD OFFER MISSING OR MISMATCHED: $expected" -ForegroundColor Red
                     $failed = $true
                 }
             }
@@ -143,13 +220,40 @@ try {
         }
     }
 
+    $css = Get-Content -LiteralPath "styles.css" -Raw -Encoding UTF8
+    $cssNoComments = [regex]::Replace($css, '/\*[\s\S]*?\*/', '')
+    foreach ($m in [regex]::Matches($cssNoComments, '(?i)url\(\s*[''"]?(?:https?:)?//[^)\s]*')) {
+        Write-Host "CSS CSP CHECK FAILED (external url): $($m.Value)" -ForegroundColor Red
+        $failed = $true
+    }
+
+    $nodeCmd = Get-Command node -ErrorAction SilentlyContinue
+    if ($null -eq $nodeCmd) {
+        Write-Host "WARNING: node not found; skipping lightbox.js syntax check." -ForegroundColor Yellow
+    } else {
+        & $nodeCmd.Source --check "lightbox.js"
+        if ($LASTEXITCODE -ne 0) {
+            Write-Host "JS SYNTAX CHECK FAILED: lightbox.js" -ForegroundColor Red
+            $failed = $true
+        }
+    }
+
     # 4. XML & robots.txt checks
     try {
         [xml]$sm = Get-Content -LiteralPath "sitemap.xml" -Raw -Encoding UTF8
-        $locs = @($sm.urlset.url.loc)
+        $urls = @($sm.urlset.url)
+        $locs = @($urls | ForEach-Object { $_.loc })
         if ($locs -notcontains "https://lilbordyyy.github.io/Finance-HQ/") {
             Write-Host "SITEMAP MISSING CANONICAL LOC" -ForegroundColor Red
             $failed = $true
+        }
+        $lastmods = @($urls | ForEach-Object { $_.lastmod } | Where-Object { $null -ne $_ })
+        foreach ($lm in $lastmods) {
+            $lmText = ([string]$lm).Trim()
+            if ($lmText -notmatch '^\d{4}-\d{2}-\d{2}$') {
+                Write-Host "SITEMAP INVALID <lastmod>: $lmText" -ForegroundColor Red
+                $failed = $true
+            }
         }
     } catch {
         Write-Host "SITEMAP XML INVALID: $_" -ForegroundColor Red
