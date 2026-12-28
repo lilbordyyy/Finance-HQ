@@ -293,6 +293,13 @@ picture {
 }
 
 /* Native Screenshot Lightbox */
+html:has(dialog.lightbox[open]),
+html:has(dialog.lightbox[open]) body,
+html.lightbox-open,
+html.lightbox-open body {
+  overflow: hidden;
+}
+
 .lightbox {
   max-width: 94vw;
   max-height: 92vh;
