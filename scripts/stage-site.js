@@ -5,6 +5,7 @@ const path = require('node:path');
 
 const repoRoot = path.resolve(__dirname, '..');
 const siteRoot = path.join(repoRoot, '_site');
+const site = JSON.parse(fs.readFileSync(path.join(repoRoot, 'content', 'site.json'), 'utf8'));
 const staticFiles = [
   'index.html',
   'styles.css',
@@ -12,6 +13,10 @@ const staticFiles = [
   'demo.js',
   'robots.txt',
   'sitemap.xml',
+];
+const assetFiles = [
+  'assets/favicon.svg',
+  ...Object.values(site.previews || {}).flatMap((preview) => [preview.png, preview.webp]),
 ];
 
 fs.rmSync(siteRoot, { recursive: true, force: true });
@@ -26,8 +31,12 @@ fs.copyFileSync(
   path.join(repoRoot, 'bn', 'index.html'),
   path.join(siteRoot, 'bn', 'index.html'),
 );
-fs.cpSync(path.join(repoRoot, 'assets'), path.join(siteRoot, 'assets'), {
-  recursive: true,
-});
+
+fs.mkdirSync(path.join(siteRoot, 'assets'), { recursive: true });
+for (const asset of new Set(assetFiles)) {
+  const dest = path.join(siteRoot, asset);
+  fs.mkdirSync(path.dirname(dest), { recursive: true });
+  fs.copyFileSync(path.join(repoRoot, asset), dest);
+}
 
 console.log(`Staged static storefront files into ${path.relative(repoRoot, siteRoot)}/`);

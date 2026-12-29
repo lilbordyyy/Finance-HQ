@@ -2,6 +2,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
+const { REQUIRED_LABEL_KEYS } = require('../src/template.js');
 
 const REPO_ROOT = path.resolve(__dirname, '..');
 const REQUIRED_FILES = [
@@ -13,6 +14,7 @@ const REQUIRED_FILES = [
   'content/site.json', 'content/en.json', 'content/bn.json',
   'src/template.js',
   'tests/lightbox.test.js', 'tests/demo.test.js', 'tests/site.test.js',
+  'tests/serve-site.test.js', 'tests/run-lighthouse.test.js',
   'tests/browser.browser.spec.js', 'package.json', 'package-lock.json',
   'playwright.config.js', 'lighthouserc.json', 'scripts/build-site.js',
   'scripts/verify-site.js', 'scripts/stage-site.js', 'scripts/serve-site.js',
@@ -415,7 +417,33 @@ function verifyPage(pagePath, options = {}) {
       if (token.tag === 'a' && !token.ancestors.includes('head') && attrs.href) anchorHrefs.add(attrs.href);
       if (token.tag === 'style') cspErrors.push('<style> element is not allowed');
       if (token.tag === 'script') {
-        currentScript = { type: (attrs.type || '').toLowerCase(), src: attrs.src || '', body: '' };
+        if (token.selfClosing) {
+          cspErrors.push('self-closing <script> element is not allowed');
+        } else {
+          currentScript = { type: (attrs.type || '').toLowerCase(), src: attrs.src || '', body: '' };
+        }
+      }
+      const isExternalResource = (value) => /^(?:https?:|data:|javascript:|\/\/)/i.test(String(value || '').trim());
+      if (token.tag === 'script' && attrs.src && isExternalResource(attrs.src)) {
+        cspErrors.push(`external or disallowed script src (${attrs.src})`);
+      }
+      if (token.tag === 'img' && attrs.src && isExternalResource(attrs.src)) {
+        cspErrors.push(`external or disallowed img src (${attrs.src})`);
+      }
+      if (token.tag === 'source' && attrs.srcset) {
+        for (const candidate of attrs.srcset.split(',')) {
+          const value = candidate.trim().split(/\s+/)[0];
+          if (value && isExternalResource(value)) {
+            cspErrors.push(`external or disallowed source srcset (${value})`);
+          }
+        }
+      }
+      if (token.tag === 'link' && attrs.href) {
+        const relTokens = (attrs.rel || '').toLowerCase().split(/\s+/).filter(Boolean);
+        if (relTokens.some((rel) => rel === 'stylesheet' || rel === 'icon' || rel === 'preload')
+            && isExternalResource(attrs.href)) {
+          cspErrors.push(`external or disallowed link href (${attrs.href})`);
+        }
       }
     } else if (token.type === 'text' && currentScript) {
       currentScript.body += token.text;
@@ -651,29 +679,39 @@ function validateXml(source, label) {
   return errors;
 }
 
-function extractCssMediaBlock(css, queryPattern) {
-  const match = queryPattern.exec(css);
-  if (!match) return null;
-  const openBrace = css.indexOf('{', match.index);
-  if (openBrace < 0) return null;
-  let depth = 0;
-  for (let index = openBrace; index < css.length; index += 1) {
-    if (css[index] === '{') depth += 1;
-    else if (css[index] === '}') {
-      depth -= 1;
-      if (depth === 0) return css.slice(openBrace + 1, index);
+function extractCssMediaBlocks(css, queryPattern) {
+  const flags = queryPattern.flags.includes('g') ? queryPattern.flags : `${queryPattern.flags}g`;
+  const matcher = new RegExp(queryPattern.source, flags);
+  const blocks = [];
+  let match;
+  while ((match = matcher.exec(css)) !== null) {
+    const openBrace = css.indexOf('{', match.index);
+    if (openBrace < 0) break;
+    let depth = 0;
+    for (let index = openBrace; index < css.length; index += 1) {
+      if (css[index] === '{') depth += 1;
+      else if (css[index] === '}') {
+        depth -= 1;
+        if (depth === 0) {
+          blocks.push(css.slice(openBrace + 1, index));
+          matcher.lastIndex = index + 1;
+          break;
+        }
+      }
     }
   }
-  return null;
+  return blocks;
 }
 
-function verifyStyles(root, errors) {
-  let css;
-  try {
-    css = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
-  } catch (error) {
-    errors.push(`Cannot read styles.css: ${error.message}`);
-    return;
+function verifyStyles(root, errors, cssOverride) {
+  let css = cssOverride;
+  if (css === undefined) {
+    try {
+      css = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
+    } catch (error) {
+      errors.push(`Cannot read styles.css: ${error.message}`);
+      return;
+    }
   }
   const cleanCss = css.replace(/\/\*[\s\S]*?\*\//g, '');
   if (/url\(\s*(['"]?)(?:(?:https?:)?\/\/|data:)/i.test(cleanCss)) {
@@ -685,18 +723,18 @@ function verifyStyles(root, errors) {
   if (!/\.language-switch\s*\{[^}]*display\s*:\s*inline-flex/i.test(cleanCss)) {
     errors.push('styles.css: .language-switch must use display: inline-flex.');
   }
-  const mobileRules = extractCssMediaBlock(cleanCss, /@media\s*\(\s*max-width\s*:\s*720px\s*\)/i);
-  if (!mobileRules) {
+  const mobileBlocks = extractCssMediaBlocks(cleanCss, /@media\s*\(\s*max-width\s*:\s*720px\s*\)/i);
+  if (mobileBlocks.length === 0) {
     errors.push('styles.css: missing the 720px mobile navigation rules.');
     return;
   }
-  if (!/\.nav-links\s*\{[^}]*display\s*:\s*none/i.test(mobileRules)) {
+  if (!mobileBlocks.some((block) => /\.nav-links\s*\{[^}]*display\s*:\s*none/i.test(block))) {
     errors.push('styles.css: mobile navigation links should be hidden at 720px.');
   }
-  if (/\.nav-cta\s*\{[^}]*display\s*:\s*none/i.test(mobileRules)) {
+  if (mobileBlocks.some((block) => /\.nav-cta\s*\{[^}]*display\s*:\s*none/i.test(block))) {
     errors.push('styles.css: mobile call-to-action must remain visible.');
   }
-  if (/\.language-switch\s*\{[^}]*display\s*:\s*none/i.test(mobileRules)) {
+  if (mobileBlocks.some((block) => /\.language-switch\s*\{[^}]*display\s*:\s*none/i.test(block))) {
     errors.push('styles.css: mobile language switcher must remain visible.');
   }
 }
@@ -758,10 +796,12 @@ function verifySite({ root = REPO_ROOT } = {}) {
   } catch (error) {
     errors.push(`Cannot inspect bn/: ${error.message}`);
   }
+  const expectedLabelKeys = [...REQUIRED_LABEL_KEYS].sort();
   for (const [language, locale] of Object.entries(locales)) {
     if (!locale) continue;
-    if (Object.keys(locale.demo?.labels || {}).length !== 27) {
-      errors.push(`content/${language}.json must define all 27 demo labels.`);
+    const actualLabelKeys = Object.keys(locale.demo?.labels || {}).sort();
+    if (JSON.stringify(actualLabelKeys) !== JSON.stringify(expectedLabelKeys)) {
+      errors.push(`content/${language}.json must define the exact ${expectedLabelKeys.length} required demo label keys.`);
     }
     const strings = collectStrings(locale);
     if (strings.some((value) => UNRESOLVED_MARKER.test(value) || /\b(?:TODO|TBD)\b/i.test(value))) {
@@ -818,4 +858,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { tokenizeMarkup, validateXml, verifyPage, verifySite };
+module.exports = { tokenizeMarkup, validateXml, verifyPage, verifySite, verifyStyles };
