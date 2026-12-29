@@ -35,12 +35,15 @@ try {
         throw "git ls-files --others failed with exit code $($untrackedResult.ExitCode)."
     }
 
-    $scanFiles = @($trackedResult.Output + $untrackedResult.Output | Where-Object {
-        -not [string]::IsNullOrWhiteSpace($_) -and
+    $allFiles = @($trackedResult.Output + $untrackedResult.Output | Where-Object {
+        -not [string]::IsNullOrWhiteSpace($_)
+    } | Sort-Object -Unique)
+
+    $scanFiles = @($allFiles | Where-Object {
         $_ -ne ".github/workflows/ci.yml" -and
         $_ -ne "scripts/check.ps1" -and
         $_ -notmatch '\.(png|webp)$'
-    } | Sort-Object -Unique)
+    })
 
     $privacyPatterns = @(
         @{ Label = "Bangladesh phone number"; Regex = '\b01[3-9][0-9]{8}\b|\+880'; CaseSensitive = $false },
@@ -86,31 +89,37 @@ try {
         throw "Node.js is required for storefront checks."
     }
 
-    $jsTracked = Invoke-Native -FilePath "git" -Arguments @("ls-files", "*.js") -CaptureOutput
-    if ($jsTracked.ExitCode -ne 0) { throw "git ls-files *.js failed with exit code $($jsTracked.ExitCode)." }
-    $jsUntracked = Invoke-Native -FilePath "git" -Arguments @("ls-files", "--others", "--exclude-standard", "*.js") -CaptureOutput
-    if ($jsUntracked.ExitCode -ne 0) { throw "git ls-files --others *.js failed with exit code $($jsUntracked.ExitCode)." }
+    $jsFiles = @($allFiles | Where-Object {
+        $_ -like '*.js' -and (Test-Path -LiteralPath $_ -PathType Leaf)
+    })
 
-    $jsFiles = @($jsTracked.Output + $jsUntracked.Output | Where-Object {
-        -not [string]::IsNullOrWhiteSpace($_) -and (Test-Path -LiteralPath $_ -PathType Leaf)
-    } | Sort-Object -Unique)
+    $nodeChecks = @'
+const fs = require('node:fs');
+const vm = require('node:vm');
+const { buildSite } = require('./scripts/build-site.js');
+const { verifySite } = require('./scripts/verify-site.js');
 
-    foreach ($jsFile in $jsFiles) {
-        $syntax = Invoke-Native -FilePath $nodeCmd.Source -Arguments @("--check", $jsFile)
-        if ($syntax.ExitCode -ne 0) {
-            throw "JavaScript syntax check failed for $jsFile with exit code $($syntax.ExitCode)."
-        }
-    }
-    Write-Host "JavaScript syntax checks passed for $($jsFiles.Count) files."
+const jsFiles = process.argv.slice(1);
+for (const file of jsFiles) {
+  new vm.Script(fs.readFileSync(file, 'utf8'), { filename: file });
+}
+console.log(`JavaScript syntax checks passed for ${jsFiles.length} files.`);
 
-    $buildCheck = Invoke-Native -FilePath $nodeCmd.Source -Arguments @("scripts/build-site.js", "--check")
-    if ($buildCheck.ExitCode -ne 0) {
-        throw "Generated page drift check failed with exit code $($buildCheck.ExitCode)."
-    }
+if (!buildSite({ check: true })) {
+  process.exit(1);
+}
 
-    $verify = Invoke-Native -FilePath $nodeCmd.Source -Arguments @("scripts/verify-site.js")
-    if ($verify.ExitCode -ne 0) {
-        throw "Storefront verification failed with exit code $($verify.ExitCode)."
+const errors = verifySite();
+if (errors.length > 0) {
+  for (const error of errors) console.error(`VERIFY FAILED: ${error}`);
+  process.exit(1);
+}
+console.log('English and Bangla HTML, SEO, CSP, assets, CSS, XML, and sitemap checks passed.');
+'@
+
+    $staticChecks = Invoke-Native -FilePath $nodeCmd.Source -Arguments (@("-e", $nodeChecks) + $jsFiles)
+    if ($staticChecks.ExitCode -ne 0) {
+        throw "Storefront syntax, drift, or verification checks failed with exit code $($staticChecks.ExitCode)."
     }
 
     $tests = Invoke-Native -FilePath $nodeCmd.Source -Arguments @("--test")
