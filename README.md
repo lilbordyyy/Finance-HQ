@@ -21,7 +21,7 @@
 - **Interactive Live Demo (`#demo`):** Test Quick Add income, expenses, bKash cash-out fees (1.85% Agent / 1.49% ATM & Priyo), and bank transfers directly in the storefront before buying.
 - **Desktop + Mobile Ready:** Compact Feed views and quick-add buttons built for phones and wide screens.
 - **Dual Pricing:** **৳199** one-time via bKash (Bangladesh, manual delivery in 2–6 hours) · **$3.99 USD** one-time via Polar.sh (International, instant delivery).
-- **This Repository:** Hosts the static GitHub Pages storefront (`index.html`, `styles.css`, `lightbox.js`, `demo.js`, WebP previews).
+- **This Repository:** Hosts the static GitHub Pages storefront (`index.html`, `styles.css`, `lightbox.js`, `demo.js`, WebP previews), verified in CI with Playwright, `@axe-core/playwright` (WCAG 2.2 AA), and Lighthouse CI (`Performance >= 0.95`, `Accessibility/Best Practices/SEO = 1.0`, `CLS <= 0.05`).
 
 ## Quick Start
 
@@ -30,6 +30,15 @@
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\check.ps1
+```
+
+- **Run Headless Browser, Axe Accessibility & Lighthouse CI Gate Locally:**
+
+```powershell
+npm ci
+npx playwright install chromium
+npm run test:browser
+npm run test:lighthouse
 ```
 
 ## Guides

@@ -15,6 +15,14 @@ try {
         "demo.js",
         "tests/lightbox.test.js",
         "tests/demo.test.js",
+        "tests/browser.browser.spec.js",
+        "package.json",
+        "package-lock.json",
+        "playwright.config.js",
+        "lighthouserc.json",
+        "scripts/stage-site.js",
+        "scripts/serve-site.js",
+        "scripts/run-lighthouse.js",
         "LICENSE",
         "README.md",
         "robots.txt",
@@ -293,7 +301,7 @@ try {
     if ($null -eq $nodeCmd) {
         Write-Host "WARNING: node not found; skipping JS syntax and behavior tests." -ForegroundColor Yellow
     } else {
-        foreach ($jsFile in @("lightbox.js", "demo.js", "tests/lightbox.test.js", "tests/demo.test.js")) {
+        foreach ($jsFile in @("lightbox.js", "demo.js", "tests/lightbox.test.js", "tests/demo.test.js", "tests/browser.browser.spec.js", "playwright.config.js", "scripts/stage-site.js", "scripts/serve-site.js", "scripts/run-lighthouse.js")) {
             & $nodeCmd.Source --check $jsFile
             if ($LASTEXITCODE -ne 0) {
                 Write-Host "JS SYNTAX CHECK FAILED: $jsFile" -ForegroundColor Red

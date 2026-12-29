@@ -11,3 +11,8 @@ desktop.ini
 *.log
 *.key
 *.pem
+node_modules/
+playwright-report/
+test-results/
+.lighthouseci/
+_site/

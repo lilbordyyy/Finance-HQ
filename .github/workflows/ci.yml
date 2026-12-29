@@ -20,7 +20,7 @@ jobs:
 
       - name: Check required files exist
         run: |
-          for file in index.html styles.css lightbox.js demo.js tests/lightbox.test.js tests/demo.test.js LICENSE README.md robots.txt sitemap.xml .gitattributes scripts/check.ps1 assets/favicon.svg assets/preview-desktop.png assets/preview-desktop.webp assets/preview-mobile.png assets/preview-mobile.webp assets/preview-accounts-chart.png assets/preview-accounts-chart.webp; do
+          for file in index.html styles.css lightbox.js demo.js tests/lightbox.test.js tests/demo.test.js tests/browser.browser.spec.js package.json package-lock.json playwright.config.js lighthouserc.json scripts/stage-site.js scripts/serve-site.js scripts/run-lighthouse.js LICENSE README.md robots.txt sitemap.xml .gitattributes scripts/check.ps1 assets/favicon.svg assets/preview-desktop.png assets/preview-desktop.webp assets/preview-mobile.png assets/preview-mobile.webp assets/preview-accounts-chart.png assets/preview-accounts-chart.webp; do
             if [ ! -s "$file" ]; then
               echo "Missing or empty required file: $file"
               exit 1
@@ -80,6 +80,11 @@ jobs:
           node --check demo.js
           node --check tests/lightbox.test.js
           node --check tests/demo.test.js
+          node --check tests/browser.browser.spec.js
+          node --check playwright.config.js
+          node --check scripts/stage-site.js
+          node --check scripts/serve-site.js
+          node --check scripts/run-lighthouse.js
 
       - name: Run storefront unit tests
         run: node --test
@@ -319,3 +324,54 @@ jobs:
 
           print("All HTML, CSS, srcset, fragment, XML, robots.txt, and JSON-LD checks passed.")
           PY
+
+  browser-quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install browser quality tools
+        run: npm ci
+
+      - name: Install Chromium and system dependencies
+        run: npx playwright install --with-deps chromium
+
+      - name: Stage static storefront
+        id: stage-site
+        run: |
+          npm run stage
+          find _site -type f | sort
+
+      - name: Run Playwright and axe checks
+        run: npm run test:browser
+
+      - name: Run Lighthouse CI
+        if: always() && steps.stage-site.outcome == 'success'
+        run: npm run test:lighthouse
+
+      - name: Upload Playwright failure traces and report
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-failure-reports
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Upload Lighthouse CI reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci/
+          if-no-files-found: ignore
+          retention-days: 7
