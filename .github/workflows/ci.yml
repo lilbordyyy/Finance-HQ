@@ -20,7 +20,7 @@ jobs:
 
       - name: Check required files exist
         run: |
-          for file in index.html styles.css lightbox.js tests/lightbox.test.js LICENSE README.md robots.txt sitemap.xml .gitattributes scripts/check.ps1 assets/favicon.svg assets/preview-desktop.png assets/preview-desktop.webp assets/preview-mobile.png assets/preview-mobile.webp assets/preview-accounts-chart.png assets/preview-accounts-chart.webp; do
+          for file in index.html styles.css lightbox.js demo.js tests/lightbox.test.js tests/demo.test.js LICENSE README.md robots.txt sitemap.xml .gitattributes scripts/check.ps1 assets/favicon.svg assets/preview-desktop.png assets/preview-desktop.webp assets/preview-mobile.png assets/preview-mobile.webp assets/preview-accounts-chart.png assets/preview-accounts-chart.webp; do
             if [ ! -s "$file" ]; then
               echo "Missing or empty required file: $file"
               exit 1
@@ -77,9 +77,11 @@ jobs:
       - name: Check JavaScript syntax
         run: |
           node --check lightbox.js
+          node --check demo.js
           node --check tests/lightbox.test.js
+          node --check tests/demo.test.js
 
-      - name: Test lightbox behavior
+      - name: Run storefront unit tests
         run: node --test
 
       - name: HTML, CSS, srcset, fragment, XML, and JSON-LD checks
@@ -205,6 +207,7 @@ jobs:
               'property="og:image"',
               "assets/favicon.svg",
               "lightbox.js",
+              "demo.js",
               "assets/preview-desktop.png",
               "assets/preview-mobile.png",
               "assets/preview-accounts-chart.png",

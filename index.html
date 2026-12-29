@@ -69,6 +69,7 @@
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="#features">Features</a>
+        <a href="#demo">Live Demo</a>
         <a href="#buy">Pricing</a>
         <a href="#faq">FAQ</a>
       </nav>
@@ -194,6 +195,186 @@
       </div>
     </section>
 
+    <section id="demo" class="section demo-section">
+      <div class="container">
+        <h2>Try Finance HQ Live</h2>
+        <p class="section-sub">Test the exact sample numbers from the screenshots. Changes stay in your browser tab and reset on refresh.</p>
+
+        <noscript>
+          <p class="demo-noscript">JavaScript is turned off. Static sample numbers are shown below; enable JavaScript to log sample income, expenses, and bKash transfers.</p>
+        </noscript>
+
+        <div id="demo-app" class="demo-app" aria-label="Interactive Finance HQ sample dashboard">
+          <div class="demo-toolbar">
+            <div class="quick-actions" role="group" aria-label="Quick Add controls">
+              <button type="button" class="btn demo-action" data-demo-action="income" aria-pressed="false">+ Add Income</button>
+              <button type="button" class="btn demo-action" data-demo-action="expense" aria-pressed="false">+ Add Expense</button>
+              <button type="button" class="btn demo-action" data-demo-action="transfer" aria-pressed="false">+ New Transfer</button>
+            </div>
+            <button type="button" id="demo-reset" class="btn btn-secondary">Reset Sample Data</button>
+          </div>
+
+          <div id="demo-editor" class="demo-editor" role="region" aria-labelledby="demo-editor-title" hidden>
+            <h3 id="demo-editor-title">Add Income</h3>
+            <div class="demo-fields">
+              <div class="demo-field">
+                <label for="demo-amount">Amount (BDT)</label>
+                <input id="demo-amount" type="number" min="1" max="10000000" step="any" value="2000" inputmode="decimal">
+              </div>
+              <div id="demo-account-field" class="demo-field">
+                <label id="demo-account-label" for="demo-account">Account</label>
+                <select id="demo-account">
+                  <option value="bank">Bank</option>
+                  <option value="savings">Savings</option>
+                  <option value="bkash">bKash</option>
+                  <option value="wallet">Wallet</option>
+                </select>
+              </div>
+              <div id="demo-destination-field" class="demo-field" hidden>
+                <label for="demo-destination">To account</label>
+                <select id="demo-destination">
+                  <option value="bank">Bank</option>
+                  <option value="savings">Savings</option>
+                  <option value="bkash">bKash</option>
+                  <option value="wallet" selected>Wallet</option>
+                </select>
+              </div>
+              <div id="demo-category-field" class="demo-field" hidden>
+                <label for="demo-category">Category</label>
+                <select id="demo-category">
+                  <option value="food">Food</option>
+                  <option value="transport">Transport</option>
+                  <option value="bills">Bills &amp; Mobile</option>
+                  <option value="shopping">Shopping</option>
+                  <option value="fees">bKash Fees</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div id="demo-fee-field" class="demo-field" hidden>
+                <label for="demo-fee">bKash cash-out fee</label>
+                <select id="demo-fee">
+                  <option value="0">No fee (0%)</option>
+                  <option value="1.85">1.85% Agent</option>
+                  <option value="1.49">1.49% ATM / Priyo</option>
+                </select>
+              </div>
+            </div>
+            <p id="demo-fee-preview" class="demo-fee-preview" hidden></p>
+            <div class="demo-editor-actions">
+              <button type="button" id="demo-submit" class="btn btn-primary">Add Income</button>
+              <button type="button" id="demo-cancel" class="btn btn-secondary">Cancel</button>
+            </div>
+          </div>
+
+          <div class="demo-kpis" aria-label="Live key figures">
+            <article class="demo-kpi demo-kpi-balance">
+              <span class="demo-kpi-eyebrow">Balance</span>
+              <span class="demo-kpi-title">Net Worth</span>
+              <strong id="demo-net-worth">৳27,480</strong>
+              <span class="demo-kpi-note">Across all accounts</span>
+            </article>
+            <article class="demo-kpi demo-kpi-income">
+              <span class="demo-kpi-eyebrow">Income</span>
+              <span class="demo-kpi-title">Cash In</span>
+              <strong id="demo-cash-in">৳9,500</strong>
+              <span class="demo-kpi-note">Current month</span>
+            </article>
+            <article class="demo-kpi demo-kpi-expense">
+              <span class="demo-kpi-eyebrow">Expenses</span>
+              <span class="demo-kpi-title">Cash Out</span>
+              <strong id="demo-cash-out">৳750</strong>
+              <span class="demo-kpi-note">Current month</span>
+            </article>
+          </div>
+
+          <div class="demo-dashboard-grid">
+            <article class="demo-panel demo-accounts">
+              <h3>Accounts</h3>
+              <div id="demo-account-cards" class="demo-account-cards">
+                <article class="demo-account-card">
+                  <div class="demo-account-head">
+                    <strong>Bank</strong>
+                    <span class="demo-account-goal">Goal ৳25,000</span>
+                  </div>
+                  <div class="demo-account-meta">
+                    <span class="demo-account-balance">৳15,500</span>
+                    <span class="demo-account-pct">62%</span>
+                  </div>
+                  <progress class="demo-progress" max="100" value="62" aria-label="Bank goal progress"></progress>
+                </article>
+                <article class="demo-account-card">
+                  <div class="demo-account-head">
+                    <strong>Savings</strong>
+                    <span class="demo-account-goal">Goal ৳10,000</span>
+                  </div>
+                  <div class="demo-account-meta">
+                    <span class="demo-account-balance">৳6,000</span>
+                    <span class="demo-account-pct">60%</span>
+                  </div>
+                  <progress class="demo-progress" max="100" value="60" aria-label="Savings goal progress"></progress>
+                </article>
+                <article class="demo-account-card">
+                  <div class="demo-account-head">
+                    <strong>bKash</strong>
+                    <span class="demo-account-goal">Goal ৳10,000</span>
+                  </div>
+                  <div class="demo-account-meta">
+                    <span class="demo-account-balance">৳4,530</span>
+                    <span class="demo-account-pct">45%</span>
+                  </div>
+                  <progress class="demo-progress" max="100" value="45" aria-label="bKash goal progress"></progress>
+                </article>
+                <article class="demo-account-card">
+                  <div class="demo-account-head">
+                    <strong>Wallet</strong>
+                    <span class="demo-account-goal">Goal ৳5,000</span>
+                  </div>
+                  <div class="demo-account-meta">
+                    <span class="demo-account-balance">৳1,450</span>
+                    <span class="demo-account-pct">29%</span>
+                  </div>
+                  <progress class="demo-progress" max="100" value="29" aria-label="Wallet goal progress"></progress>
+                </article>
+              </div>
+            </article>
+
+            <article class="demo-panel demo-chart-panel">
+              <h3>Expenses by Category</h3>
+              <div class="demo-chart-wrap">
+                <svg id="demo-donut" class="demo-donut" viewBox="0 0 220 220" role="img" aria-labelledby="demo-chart-title demo-chart-desc">
+                  <title id="demo-chart-title">Expenses by Category</title>
+                  <desc id="demo-chart-desc">Expenses by category: Transport ৳250, Food ৳320, Bills &amp; Mobile ৳180.</desc>
+                  <circle class="demo-donut-track" cx="110" cy="110" r="78" fill="none" stroke-width="24"></circle>
+                  <circle id="demo-slice-transport" class="demo-slice demo-slice-transport" cx="110" cy="110" r="78" fill="none" stroke-width="24" stroke-dasharray="163.36 490.09" stroke-dashoffset="0.00"></circle>
+                  <circle id="demo-slice-food" class="demo-slice demo-slice-food" cx="110" cy="110" r="78" fill="none" stroke-width="24" stroke-dasharray="209.10 490.09" stroke-dashoffset="-163.36"></circle>
+                  <circle id="demo-slice-bills" class="demo-slice demo-slice-bills" cx="110" cy="110" r="78" fill="none" stroke-width="24" stroke-dasharray="117.62 490.09" stroke-dashoffset="-372.47"></circle>
+                  <circle id="demo-slice-shopping" class="demo-slice demo-slice-shopping" cx="110" cy="110" r="78" fill="none" stroke-width="24" stroke-dasharray="0.00 490.09" stroke-dashoffset="-490.09"></circle>
+                  <circle id="demo-slice-fees" class="demo-slice demo-slice-fees" cx="110" cy="110" r="78" fill="none" stroke-width="24" stroke-dasharray="0.00 490.09" stroke-dashoffset="-490.09"></circle>
+                  <circle id="demo-slice-other" class="demo-slice demo-slice-other" cx="110" cy="110" r="78" fill="none" stroke-width="24" stroke-dasharray="0.00 490.09" stroke-dashoffset="-490.09"></circle>
+                </svg>
+                <div class="demo-chart-total">
+                  <strong id="demo-chart-total">৳750</strong>
+                  <span>Total Amount</span>
+                </div>
+              </div>
+              <ul id="demo-chart-legend" class="demo-chart-legend" aria-label="Expense category legend">
+                <li><span class="demo-legend-dot" aria-hidden="true" data-category="transport"></span><span>Transport · ৳250 (33%)</span></li>
+                <li><span class="demo-legend-dot" aria-hidden="true" data-category="food"></span><span>Food · ৳320 (43%)</span></li>
+                <li><span class="demo-legend-dot" aria-hidden="true" data-category="bills"></span><span>Bills &amp; Mobile · ৳180 (24%)</span></li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="demo-footer-row">
+            <ul id="demo-activity-list" class="demo-activity-list" aria-label="Recent sample activity">
+              <li class="demo-activity-empty">Sample data loaded. Pick a Quick Add button above to test live updates.</li>
+            </ul>
+            <p id="demo-status" class="demo-status" role="status" aria-live="polite">Sample data is ready.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="buy" class="section">
       <div class="container">
         <h2>Pricing &amp; How to Buy</h2>
@@ -314,5 +495,6 @@
     </div>
   </dialog>
   <script src="lightbox.js" defer></script>
+  <script src="demo.js" defer></script>
 </body>
 </html>
