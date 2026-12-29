@@ -40,6 +40,18 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+:lang(bn) {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Bengali", "Hind Siliguri", "Nirmala UI", "Kohinoor Bangla", Roboto, Helvetica, Arial, sans-serif;
+}
+
+html:lang(bn) body {
+  line-height: 1.7;
+}
+
+html:lang(bn) .hero h1 {
+  line-height: 1.26;
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -151,6 +163,37 @@ select:focus-visible {
 }
 
 .nav-links a:hover {
+  color: var(--text);
+}
+
+.nav-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.language-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.language-switch [aria-current="page"] {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.language-switch a:hover {
   color: var(--text);
 }
 
@@ -1132,7 +1175,17 @@ details p {
 
 @media (max-width: 400px) {
   .nav-inner {
-    gap: 10px;
+    gap: 8px;
+  }
+
+  .nav-actions {
+    gap: 6px;
+  }
+
+  .language-switch {
+    gap: 4px;
+    padding: 4px 7px;
+    font-size: 12px;
   }
 
   .demo-fields,
@@ -1146,13 +1199,20 @@ details p {
   }
 
   .btn-sm {
-    padding: 6px 12px;
+    padding: 6px 10px;
     font-size: 12px;
     white-space: nowrap;
   }
 
   .brand {
-    font-size: 16px;
+    gap: 6px;
+    font-size: 15px;
+  }
+
+  .brand-mark {
+    width: 24px;
+    height: 24px;
+    font-size: 14px;
   }
 }
 

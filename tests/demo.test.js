@@ -35,6 +35,8 @@ class MockElement {
     this.attributes = new Map();
     this.listeners = new Map();
     this.children = [];
+    this.dataset = {};
+    this.options = [];
     this.classList = new MockClassList();
     this.focusCount = 0;
     this._textContent = '';
@@ -82,7 +84,7 @@ class MockElement {
   }
 }
 
-function createDomFixture() {
+function createDomFixture(bangla = false) {
   const byId = {};
   const make = (id, tag = 'div') => {
     const el = new MockElement(tag, id);
@@ -134,6 +136,57 @@ function createDomFixture() {
   const chartDescEl = make('demo-chart-desc', 'desc');
   const activityListEl = make('demo-activity-list', 'ul');
   const statusEl = make('demo-status', 'p');
+
+  if (bangla) {
+    Object.assign(app.dataset, {
+      labelGoal: 'লক্ষ্য {amount}',
+      labelProgress: '{account} লক্ষ্যের অগ্রগতি',
+      labelChartDescription: 'ধরন অনুযায়ী খরচ: {items}।',
+      labelChartEmpty: 'কোনো খরচ নেই।',
+      labelEmptyActivity: 'নমুনা তথ্য তৈরি। পরিবর্তন দেখতে উপরের দ্রুত এন্ট্রির বোতাম চাপ দিন।',
+      labelStatusReady: 'নমুনা তথ্য তৈরি।',
+      labelStatusReset: 'নমুনা তথ্য মুছে দেওয়া হয়েছে।',
+      labelStatusLogged: 'যোগ হয়েছে: {summary}।',
+      labelFeePreview: 'bKash ফি: {fee} · bKash থেকে মোট: {total}',
+      labelFromAccount: 'কোন অ্যাকাউন্ট থেকে',
+      labelTitleIncome: 'আয় যোগ করুন',
+      labelTitleExpense: 'খরচ যোগ করুন',
+      labelTitleTransfer: 'নতুন ট্রান্সফার',
+      labelSubmitIncome: 'আয় যোগ করুন',
+      labelSubmitExpense: 'খরচ যোগ করুন',
+      labelSubmitTransfer: 'ট্রান্সফার সংরক্ষণ',
+      labelErrorAmount: 'শূন্যের বেশি পরিমাণ দিন।',
+      labelErrorAmountMax: '{amount} পর্যন্ত পরিমাণ দিন।',
+      labelErrorAccount: 'সঠিক অ্যাকাউন্ট বেছে নিন।',
+      labelErrorTransferAccounts: 'ট্রান্সফারের জন্য আলাদা উৎস ও গন্তব্য বেছে নিন।',
+      labelErrorTransferSame: 'ট্রান্সফারের জন্য দুটি আলাদা অ্যাকাউন্ট বেছে নিন।',
+      labelErrorFunds: '{account}-এ পর্যাপ্ত টাকা নেই (বর্তমান {amount})।',
+      labelActivityIncome: '+{amount} আয় {account} অ্যাকাউন্টে',
+      labelActivityExpense: '-{amount} {category}, {account} থেকে{fee}',
+      labelActivityTransfer: '{amount} ট্রান্সফার: {from} থেকে {to}{fee}',
+      labelFeeNote: ' + {amount} bKash ফি',
+      labelTransferFee: ' (ফি {amount})',
+    });
+    const accountOptions = [
+      { value: 'bank', textContent: 'ব্যাংক' },
+      { value: 'savings', textContent: 'সঞ্চয়' },
+      { value: 'bkash', textContent: 'bKash' },
+      { value: 'wallet', textContent: 'ওয়ালেট' },
+    ];
+    accountSelect.options = accountOptions;
+    destinationSelect.options = accountOptions;
+    categorySelect.options = [
+      { value: 'food', textContent: 'খাবার' },
+      { value: 'transport', textContent: 'যাতায়াত' },
+      { value: 'bills', textContent: 'বিল ও মোবাইল' },
+      { value: 'shopping', textContent: 'কেনাকাটা' },
+      { value: 'fees', textContent: 'bKash ফি' },
+      { value: 'other', textContent: 'অন্যান্য' },
+    ];
+    incomeBtn.textContent = '+ আয় যোগ করুন';
+    expenseBtn.textContent = '+ খরচ যোগ করুন';
+    transferBtn.textContent = '+ নতুন ট্রান্সফার';
+  }
 
   for (const item of Demo.CATEGORY_ORDER) {
     make('demo-slice-' + item.key, 'circle');
@@ -345,6 +398,28 @@ test('DOM controller updates KPIs, progress bars, SVG donut attributes, aria-liv
   assert.equal(fx.statusEl.textContent, 'Sample data reset.');
 });
 
+test('DOM controller uses static Bangla labels for interactive demo output', () => {
+  const fx = createDomFixture(true);
+  assert.equal(fx.statusEl.textContent, 'নমুনা তথ্য তৈরি।');
+  assert.equal(fx.cardsEl.children[0].children[0].children[0].textContent, 'ব্যাংক');
+  assert.equal(fx.chartDescEl.textContent, 'ধরন অনুযায়ী খরচ: যাতায়াত ৳250, খাবার ৳320, বিল ও মোবাইল ৳180।');
+  assert.equal(fx.activityListEl.children[0].textContent, 'নমুনা তথ্য তৈরি। পরিবর্তন দেখতে উপরের দ্রুত এন্ট্রির বোতাম চাপ দিন।');
+
+  fx.transferBtn.dispatch('click');
+  assert.equal(fx.byId['demo-editor-title'].textContent, 'নতুন ট্রান্সফার');
+  assert.equal(fx.byId['demo-account-label'].textContent, 'কোন অ্যাকাউন্ট থেকে');
+  assert.equal(fx.submitBtn.textContent, 'ট্রান্সফার সংরক্ষণ');
+  fx.feeSelect.value = '1.85';
+  fx.feeSelect.dispatch('change');
+  assert.equal(fx.feePreview.textContent, 'bKash ফি: ৳18.50 · bKash থেকে মোট: ৳1,018.50');
+
+  fx.submitBtn.dispatch('click');
+  assert.match(fx.statusEl.textContent, /ট্রান্সফার: bKash থেকে ওয়ালেট/);
+  assert.match(fx.statusEl.textContent, /৳18\.50/);
+  assert.match(fx.activityListEl.children[0].textContent, /ট্রান্সফার: bKash থেকে ওয়ালেট/);
+  assert.match(fx.activityListEl.children[0].textContent, /৳18\.50/);
+});
+
 test('demo.js obeys strict CSP and zero-persistence constraints', () => {
   assert.equal(/\.style\b|setAttribute\(\s*['"]style['"]/.test(DEMO_SOURCE), false);
   assert.equal(/\binnerHTML\b|\bouterHTML\b|\binsertAdjacentHTML\b/.test(DEMO_SOURCE), false);
@@ -352,15 +427,17 @@ test('demo.js obeys strict CSP and zero-persistence constraints', () => {
 });
 
 test('pre-rendered HTML donut slices match initial computed slices and CSS honors [hidden]', () => {
-  const html = fs.readFileSync(path.resolve(__dirname, '..', 'index.html'), 'utf8');
   const css = fs.readFileSync(path.resolve(__dirname, '..', 'styles.css'), 'utf8');
   const donut = Demo.computeDonutSlices(Demo.createInitialState().expenses);
 
-  for (const slice of donut.slices) {
-    const pattern = new RegExp(
-      `id="demo-slice-${slice.key}"[^>]*stroke-dasharray="${slice.dasharray}"[^>]*stroke-dashoffset="${slice.dashoffset}"`
-    );
-    assert.match(html, pattern, `index.html static slice mismatch for ${slice.key}`);
+  for (const page of ['index.html', path.join('bn', 'index.html')]) {
+    const html = fs.readFileSync(path.resolve(__dirname, '..', page), 'utf8');
+    for (const slice of donut.slices) {
+      const pattern = new RegExp(
+        `id="demo-slice-${slice.key}"[^>]*stroke-dasharray="${slice.dasharray}"[^>]*stroke-dashoffset="${slice.dashoffset}"`
+      );
+      assert.match(html, pattern, `${page} static slice mismatch for ${slice.key}`);
+    }
   }
   assert.match(css, /\[hidden\]\s*\{\s*display\s*:\s*none\s*!important;/);
 });
