@@ -22,19 +22,33 @@
 - **Desktop + Mobile Ready:** Compact Feed views and quick-add buttons built for phones and wide screens.
 - **Dual Pricing:** **৳199** one-time via bKash (Bangladesh, manual delivery in 2–6 hours) · **$3.99 USD** one-time via Polar.sh (International, instant delivery).
 - **English & Bangla Storefronts:** Static English (`/`) and Bangla (`/bn/`) pages with symmetric `hreflang` SEO metadata and a header `EN | বাংলা` switcher on desktop and mobile.
+- **Generated Static Pages:** Shared Node templates and locale JSON build the committed `index.html` and `bn/index.html`. CI checks generated output for drift and runs the shared HTML, SEO, CSP, and XML verifier.
 - **This Repository:** Hosts the static GitHub Pages storefront (`index.html`, `bn/index.html`, `styles.css`, `lightbox.js`, `demo.js`, WebP previews), verified in CI with Playwright, `@axe-core/playwright` (WCAG 2.2 AA), and Lighthouse CI (`Performance >= 0.95`, `Accessibility/Best Practices/SEO = 1.0`, `CLS <= 0.05`).
 
 ## Quick Start
 
 - **View Live Storefront (English):** https://lilbordyyy.github.io/Finance-HQ/
 - **View Live Storefront (বাংলা):** https://lilbordyyy.github.io/Finance-HQ/bn/
-- **Run Storefront Checks Locally:**
+- **Build Both Static Routes:**
+
+```powershell
+npm run build
+```
+
+- **Check Generated Pages and Run the Shared Verifier:**
+
+```powershell
+npm run build -- --check
+npm run verify
+```
+
+- **Run Storefront Unit and Source Checks:**
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\check.ps1
 ```
 
-- **Run Headless Browser, Axe Accessibility & Lighthouse CI Gate Locally:**
+- **Run Multi-Route Browser, Axe, and Lighthouse QA:**
 
 ```powershell
 npm ci
@@ -42,6 +56,8 @@ npx playwright install chromium
 npm run test:browser
 npm run test:lighthouse
 ```
+
+Browser and Lighthouse checks cover both `/` and `/bn/` at desktop and mobile sizes.
 
 ## Guides
 

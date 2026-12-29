@@ -3,8 +3,10 @@ const http = require('node:http');
 const path = require('node:path');
 
 const siteRoot = path.resolve(__dirname, '..', '_site');
-if (!fs.existsSync(path.join(siteRoot, 'index.html'))) {
-  console.error('Missing _site/index.html. Run `npm run stage` before starting the test server.');
+const requiredPages = ['index.html', path.join('bn', 'index.html')];
+const missingPages = requiredPages.filter((file) => !fs.existsSync(path.join(siteRoot, file)));
+if (missingPages.length > 0) {
+  console.error(`Missing _site/${missingPages.join(' and _site/')}. Run \`npm run stage\` before starting the test server.`);
   process.exit(1);
 }
 const contentTypes = {
@@ -24,8 +26,11 @@ const server = http.createServer((request, response) => {
   }
 
   let pathname;
+  let search;
   try {
-    pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
+    const requestUrl = new URL(request.url, 'http://localhost');
+    pathname = decodeURIComponent(requestUrl.pathname);
+    search = requestUrl.search;
   } catch {
     response.writeHead(400).end();
     return;
@@ -37,16 +42,27 @@ const server = http.createServer((request, response) => {
     return;
   }
 
-  const targetPath = pathname.endsWith('/') ? path.join(filePath, 'index.html') : filePath;
-  fs.stat(targetPath, (error, stats) => {
-    if (error || !stats.isFile()) {
+  fs.stat(filePath, (error, stats) => {
+    if (error) {
       response.writeHead(404).end();
       return;
     }
 
+    if (stats.isDirectory() && !pathname.endsWith('/')) {
+      response.writeHead(301, { Location: `${pathname}/${search}` }).end();
+      return;
+    }
+
+    const targetPath = stats.isDirectory() ? path.join(filePath, 'index.html') : filePath;
+    fs.stat(targetPath, (targetError, targetStats) => {
+      if (targetError || !targetStats.isFile()) {
+        response.writeHead(404).end();
+        return;
+      }
+
     response.writeHead(200, {
       'Cache-Control': 'no-store',
-      'Content-Length': stats.size,
+      'Content-Length': targetStats.size,
       'Content-Type': contentTypes[path.extname(targetPath)] || 'application/octet-stream',
     });
     if (request.method === 'HEAD') {
@@ -54,6 +70,7 @@ const server = http.createServer((request, response) => {
     } else {
       fs.createReadStream(targetPath).pipe(response);
     }
+    });
   });
 });
 

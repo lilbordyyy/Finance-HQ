@@ -2,6 +2,8 @@
   "name": "finance-hq-quality",
   "private": true,
   "scripts": {
+    "build": "node scripts/build-site.js",
+    "verify": "node scripts/verify-site.js",
     "stage": "node scripts/stage-site.js",
     "test": "node --test",
     "pretest:browser": "npm run stage",

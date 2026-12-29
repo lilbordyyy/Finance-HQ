@@ -1,0 +1,296 @@
+{
+  "language": "bn",
+  "seo": {
+    "title": "Finance HQ — Notion-এ টাকা ও খরচের হিসাব রাখুন",
+    "description": "Notion Free-তে BDT ও bKash-এর আয়, খরচ, লেনদেন, ঋণ ও অ্যাকাউন্টের হিসাব রাখুন। ডেস্কটপ ও মোবাইলে ব্যবহার করুন।",
+    "ogTitle": "Finance HQ — Notion-এ টাকা ও খরচের হিসাব রাখুন",
+    "ogDescription": "Notion Free-তে BDT ও bKash-এর আয়, খরচ, লেনদেন, ঋণ ও অ্যাকাউন্টের হিসাব রাখুন। ডেস্কটপ ও মোবাইলে ব্যবহার করুন।",
+    "ogImageAlt": "Finance HQ-এর ডার্ক-মোড ড্যাশবোর্ডে হিসাব, bKash ও ব্যাংক ব্যালান্স এবং খরচের চার্ট দেখা যাচ্ছে।",
+    "twitterTitle": "Finance HQ — Notion-এ টাকা ও খরচের হিসাব রাখুন",
+    "twitterDescription": "Notion Free-তে BDT ও bKash-এর আয়, খরচ, লেনদেন ও ঋণের হিসাব রাখুন।"
+  },
+  "skipLink": "মূল অংশে যান",
+  "nav": {
+    "brandAriaLabel": "Finance HQ হোম",
+    "primaryAriaLabel": "প্রধান নেভিগেশন",
+    "languageAriaLabel": "ভাষা",
+    "links": {
+      "features": "ফিচার",
+      "demo": "লাইভ ডেমো",
+      "buy": "দাম",
+      "faq": "প্রশ্নোত্তর"
+    },
+    "cta": "Finance HQ নিন"
+  },
+  "hero": {
+    "eyebrow": "বাংলাদেশের জন্য Notion Free টেমপ্লেট",
+    "heading": "Finance HQ — Notion Free-তে BDT ও bKash-এর হিসাব রাখুন",
+    "subtitle": "বাংলাদেশের শিক্ষার্থী ও ফ্রিল্যান্সারদের জন্য তৈরি। ডেস্কটপ ও মোবাইলে দ্রুত এন্ট্রি, অ্যাকাউন্টের ব্যালান্স এবং Notion Free-তে চলে এমন খরচের চার্ট পাবেন।",
+    "primaryCta": "Finance HQ নিন — ৳199",
+    "secondaryCta": "ভেতরে কী আছে দেখুন",
+    "microNote": [
+      { "type": "text", "text": "একবারের মূল্য: bKash-এ ৳199 (বাংলাদেশ), অথবা " },
+      { "type": "anchor", "href": "#buy", "text": "Polar-এ $3.99 USD" },
+      { "type": "text", "text": " (আন্তর্জাতিক)। Notion Free-তে চলে।" }
+    ],
+    "previewsAriaLabel": "Finance HQ-এর ডেস্কটপ ও মোবাইলের নমুনা",
+    "desktopTitle": "Finance HQ ডেস্কটপ · নমুনা তথ্য",
+    "desktopZoomAriaLabel": "Finance HQ ডেস্কটপ Notion ড্যাশবোর্ড বড় করে দেখুন",
+    "desktopAlt": "Finance HQ-এর ডার্ক-মোড ডেস্কটপ ড্যাশবোর্ডে দ্রুত শুরু, দ্রুত এন্ট্রি এবং মোট সম্পদ, আয় ও খরচের হিসাব",
+    "mobileTitle": "মোবাইল দৃশ্য",
+    "mobileZoomAriaLabel": "Finance HQ-এর মোবাইল Notion দৃশ্য বড় করে দেখুন",
+    "mobileAlt": "Finance HQ-এর ডার্ক-মোড মোবাইল Notion দৃশ্যে দ্রুত শুরু ও দ্রুত এন্ট্রির বোতাম",
+    "previewNote": "নমুনা BDT তথ্যসহ Notion-এর ডার্ক-মোড ডেস্কটপ ও মোবাইলের ছবি। বড় করে দেখতে ছবিতে চাপ দিন।",
+    "showcaseAriaLabel": "অ্যাকাউন্ট ও খরচের চার্টের নমুনা",
+    "showcaseTitle": "অ্যাকাউন্ট ও খরচের চার্ট",
+    "showcaseZoomAriaLabel": "Finance HQ-এর অ্যাকাউন্ট ও খরচের চার্ট বড় করে দেখুন",
+    "showcaseAlt": "Finance HQ-এর অ্যাকাউন্টে BDT ব্যালান্স ও সঞ্চয়ের অগ্রগতি; পাশে মাসিক খরচের চার্ট"
+  },
+  "features": {
+    "heading": "Finance HQ-তে যা আছে",
+    "subheading": "প্রতিদিনের কাজের জায়গা সহজ। বাড়তি ট্র্যাকারগুলো নিচে গুছিয়ে রাখা হয়েছে।",
+    "groups": [
+      {
+        "tag": "প্রতিদিনের মূল কাজ",
+        "tagClass": "tag-blue",
+        "heading": "কয়েক সেকেন্ডে প্রতিটি টাকার হিসাব রাখুন",
+        "items": [
+          "লাইভ ৩টি KPI কার্ড (Notion Free)",
+          "মোবাইলে দ্রুত এন্ট্রির বোতাম ও মোবাইল-উপযোগী ফিড",
+          "অ্যাকাউন্ট কার্ড ও সঞ্চয়ের লক্ষ্য (bKash, ব্যাংক, সঞ্চয়, ওয়ালেট)",
+          "BDT-তে আয় ও খরচের হিসাব",
+          "bKash ও ব্যাংকের মধ্যে ব্যালান্স ঠিক রেখে টাকা পাঠান",
+          "খরচের ১টি চার্ট (Notion Free-তে চলে)"
+        ]
+      },
+      {
+        "tag": "আরও ট্র্যাকার",
+        "tagClass": "tag-green",
+        "heading": "ঋণ ও কেনাবেচার হিসাব গুছিয়ে রাখুন",
+        "items": [
+          "বাকি ব্যালান্স ও অবস্থা-সহ ঋণ এবং কিস্তির হিসাব",
+          "বিনিয়োগ ও কেনাবেচার খরচ, বিক্রয়মূল্য এবং লাভের হিসাব",
+          "সব অ্যাকাউন্টের সঙ্গে যুক্ত লাইভ KPI ডেটাবেস (মোট ৭টি মডিউল)",
+          "Notion-এ নতুনদের জন্য দ্রুত সেটআপ নির্দেশিকা"
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "heading": "BDT ও bKash-এর জন্য তৈরি",
+        "text": "ক্যাশ আউট ফি, ব্যাংক ট্রান্সফার এবং মোবাইল ওয়ালেট, ব্যাংক, নগদ ও সঞ্চয়ের ব্যালান্স আলাদা করে রাখুন।"
+      },
+      {
+        "heading": "Notion Free-তে চলে",
+        "text": "একটি নিজস্ব খরচের চার্ট ব্যবহার করে, তাই পুরো ড্যাশবোর্ডটি Notion Free-তে ডেস্কটপ ও মোবাইলে চলে।"
+      },
+      {
+        "heading": "ব্যক্তিগত ও শুধু আপনার",
+        "text": "ব্যাংকে লগইন বা সাবস্ক্রিপশন লাগে না। আপনার কপি আপনার Notion কর্মক্ষেত্রেই ব্যক্তিগত থাকে।"
+      }
+    ]
+  },
+  "demo": {
+    "heading": "Finance HQ ব্যবহার করে দেখুন",
+    "subheading": "ছবির নমুনা সংখ্যাগুলো পরীক্ষা করুন। পরিবর্তন শুধু এই ব্রাউজার ট্যাবে থাকে এবং রিফ্রেশ করলে মুছে যায়।",
+    "noscript": "JavaScript বন্ধ আছে। নিচে নমুনা সংখ্যা দেখানো হয়েছে; আয়, খরচ ও bKash ট্রান্সফার পরীক্ষা করতে JavaScript চালু করুন।",
+    "appAriaLabel": "Finance HQ-এর নমুনা ড্যাশবোর্ড",
+    "quickActionsAriaLabel": "দ্রুত এন্ট্রির নিয়ন্ত্রণ",
+    "actions": {
+      "income": "+ আয় যোগ করুন",
+      "expense": "+ খরচ যোগ করুন",
+      "transfer": "+ নতুন ট্রান্সফার"
+    },
+    "reset": "নমুনা তথ্য মুছুন",
+    "editor": {
+      "amountLabel": "পরিমাণ (BDT)",
+      "accountLabel": "অ্যাকাউন্ট",
+      "destinationLabel": "যে অ্যাকাউন্টে",
+      "categoryLabel": "ধরন",
+      "feeLabel": "bKash ক্যাশ আউট ফি",
+      "fees": {
+        "0": "কোনো ফি নেই (০%)",
+        "1.85": "এজেন্টে ১.৮৫%",
+        "1.49": "ATM / Priyo-তে ১.৪৯%"
+      },
+      "cancel": "বাতিল"
+    },
+    "kpisAriaLabel": "বর্তমান হিসাব",
+    "kpis": {
+      "balance": {
+        "eyebrow": "ব্যালান্স",
+        "title": "মোট সম্পদ",
+        "note": "সব অ্যাকাউন্ট মিলিয়ে"
+      },
+      "income": {
+        "eyebrow": "আয়",
+        "title": "মোট আয়",
+        "note": "চলতি মাস"
+      },
+      "expense": {
+        "eyebrow": "খরচ",
+        "title": "মোট খরচ",
+        "note": "চলতি মাস"
+      }
+    },
+    "accountsHeading": "অ্যাকাউন্ট",
+    "chartHeading": "ধরন অনুযায়ী খরচ",
+    "chartTotalLabel": "মোট পরিমাণ",
+    "chartLegendAriaLabel": "খরচের ধরন",
+    "activityAriaLabel": "সাম্প্রতিক নমুনা লেনদেন",
+    "accounts": {
+      "bank": "ব্যাংক",
+      "savings": "সঞ্চয়",
+      "bkash": "bKash",
+      "wallet": "ওয়ালেট"
+    },
+    "categories": {
+      "transport": "যাতায়াত",
+      "food": "খাবার",
+      "bills": "বিল ও মোবাইল",
+      "shopping": "কেনাকাটা",
+      "fees": "bKash ফি",
+      "other": "অন্যান্য"
+    },
+    "labels": {
+      "goal": "লক্ষ্য {amount}",
+      "progress": "{account} লক্ষ্যের অগ্রগতি",
+      "chartDescription": "ধরন অনুযায়ী খরচ: {items}।",
+      "chartEmpty": "কোনো খরচ নেই।",
+      "emptyActivity": "নমুনা তথ্য তৈরি। পরিবর্তন দেখতে উপরের দ্রুত এন্ট্রির বোতাম চাপ দিন।",
+      "statusReady": "নমুনা তথ্য তৈরি।",
+      "statusReset": "নমুনা তথ্য মুছে দেওয়া হয়েছে।",
+      "statusLogged": "যোগ হয়েছে: {summary}।",
+      "feePreview": "bKash ফি: {fee} · bKash থেকে মোট: {total}",
+      "fromAccount": "কোন অ্যাকাউন্ট থেকে",
+      "titleIncome": "আয় যোগ করুন",
+      "titleExpense": "খরচ যোগ করুন",
+      "titleTransfer": "নতুন ট্রান্সফার",
+      "submitIncome": "আয় যোগ করুন",
+      "submitExpense": "খরচ যোগ করুন",
+      "submitTransfer": "ট্রান্সফার সংরক্ষণ",
+      "errorAmount": "শূন্যের বেশি পরিমাণ দিন।",
+      "errorAmountMax": "{amount} পর্যন্ত পরিমাণ দিন।",
+      "errorAccount": "সঠিক অ্যাকাউন্ট বেছে নিন।",
+      "errorTransferAccounts": "ট্রান্সফারের জন্য সঠিক উৎস ও গন্তব্য অ্যাকাউন্ট বেছে নিন।",
+      "errorTransferSame": "ট্রান্সফারের জন্য দুটি আলাদা অ্যাকাউন্ট বেছে নিন।",
+      "errorFunds": "{account}-এ পর্যাপ্ত টাকা নেই (বর্তমান {amount})।",
+      "activityIncome": "+{amount} আয় {account} অ্যাকাউন্টে",
+      "activityExpense": "-{amount} {category}, {account} থেকে{fee}",
+      "activityTransfer": "{amount} ট্রান্সফার: {from} থেকে {to}{fee}",
+      "feeNote": " + {amount} bKash ফি",
+      "transferFee": " (ফি {amount})"
+    }
+  },
+  "pricing": {
+    "heading": "দাম ও কেনার নিয়ম",
+    "subheading": "সম্পূর্ণ ৭-মডিউলের টেমপ্লেট। বাংলাদেশে bKash অথবা আন্তর্জাতিকভাবে Polar বেছে নিন।",
+    "cards": [
+      {
+        "offerId": "bkash",
+        "featured": true,
+        "tag": "বাংলাদেশ",
+        "tagClass": "tag-green",
+        "priceDisplay": "৳199",
+        "priceCurrencySuffix": "",
+        "description": "bKash Send Money-তে একবারের মূল্য। ২–৬ ঘণ্টার মধ্যে ইমেইলে লিংক পাঠানো হবে।",
+        "items": [
+          "সব ৭টি মডিউল: KPI, অ্যাকাউন্ট, আয়, খরচ, ট্রান্সফার, ঋণ ও কিস্তি, বিনিয়োগ ও কেনাবেচা",
+          "ডেস্কটপ ও মোবাইলের ডার্ক-মোড নকশা এবং দ্রুত এন্ট্রির বোতাম",
+          "অ্যাকাউন্ট কার্ড ও সঞ্চয়ের লক্ষ্যের বার",
+          "খরচের ১টি চার্ট (Notion Free-তে চলে)",
+          "নতুনদের জন্য দ্রুত সেটআপ নির্দেশিকা"
+        ],
+        "cta": "bKash-এ কিনুন — ৳199",
+        "ctaClass": "btn-primary"
+      },
+      {
+        "offerId": "polar",
+        "featured": false,
+        "tag": "আন্তর্জাতিক",
+        "tagClass": "tag-blue",
+        "priceDisplay": "$3.99",
+        "priceCurrencySuffix": "USD",
+        "description": "Card বা Apple Pay-তে একবারের মূল্য (Polar)। সঙ্গে সঙ্গে পাওয়া যাবে; বৈশ্বিক কর Polar সামলায়।",
+        "items": [
+          "একই সম্পূর্ণ ৭-মডিউলের Notion Free টেমপ্লেট",
+          "পেমেন্টের পরই ডেলিভারি লিংক",
+          "আন্তর্জাতিক কার্ড, Apple Pay ও কর Polar সামলায়",
+          "শুধু ব্যক্তিগত ব্যবহারের লাইসেন্স (বিক্রি বা লিংক শেয়ার নয়)"
+        ],
+        "cta": "কার্ডে কিনুন — $3.99",
+        "ctaClass": "btn-secondary"
+      }
+    ],
+    "steps": [
+      {
+        "num": "1",
+        "heading": "অর্ডার ফর্ম খুলে ৳199 পাঠান",
+        "body": [
+          { "type": "strong", "text": "bKash-এ কিনুন — ৳199" },
+          { "type": "text", "text": " চাপ দিন। bKash Send Money নম্বরটি ফর্মে দেখানো হয়, এই পাতায় নয়।" }
+        ]
+      },
+      {
+        "num": "2",
+        "heading": "ইমেইল ও TrxID জমা দিন",
+        "body": [
+          { "type": "text", "text": "আপনার ইমেইল, ১১ সংখ্যার bKash প্রেরকের নম্বর এবং পেমেন্টের " },
+          { "type": "code", "text": "TrxID" },
+          { "type": "text", "text": " জমা দিন যাতে আমরা অর্ডার যাচাই করতে পারি।" }
+        ]
+      },
+      {
+        "num": "3",
+        "heading": "আপনার ব্যক্তিগত লিংক নিন",
+        "body": [
+          { "type": "text", "text": "আপনার ব্যক্তিগত Notion কপি করার লিংক ২–৬ ঘণ্টার মধ্যে ইমেইলে আসবে। নিজের কপি রাখতে Duplicate চাপ দিন।" }
+        ]
+      }
+    ]
+  },
+  "faq": {
+    "heading": "প্রশ্নোত্তর",
+    "items": [
+      {
+        "question": "Finance HQ কি Notion Free-তে (ডেস্কটপ ও মোবাইলে) চলে?",
+        "answer": [
+          { "type": "text", "text": "হ্যাঁ। এটি ডেস্কটপ, Android ও iOS-এ Notion-এর বিনামূল্যের ব্যক্তিগত প্ল্যানের জন্য তৈরি। Notion Free-এর সীমার মধ্যে একটি খরচের চার্ট ও ফোনে দ্রুত এন্ট্রির বোতাম আছে।" }
+        ]
+      },
+      {
+        "question": "পেমেন্টের পর কত দ্রুত পাওয়া যাবে?",
+        "answer": [
+          { "type": "text", "text": "বাংলাদেশের bKash অর্ডার TrxID দিয়ে যাচাই করে ২–৬ ঘণ্টার মধ্যে ইমেইল করা হয়। Polar-এর আন্তর্জাতিক অর্ডার পেমেন্টের পরই পাওয়া যায়।" }
+        ]
+      },
+      {
+        "question": "টাকা ফেরতের নিয়ম কী?",
+        "answer": [
+          { "type": "text", "text": "ব্যক্তিগত Notion কপি করার লিংক পাঠানোর পর টাকা ফেরত দেওয়া হয় না। একই পেমেন্ট একাধিকবার হলে বা অর্ডার না পৌঁছালে ফেরত প্রযোজ্য।" }
+        ]
+      },
+      {
+        "question": "টেমপ্লেটের লাইসেন্স কী?",
+        "answer": [
+          { "type": "text", "text": "Finance HQ Notion টেমপ্লেট শুধু ব্যক্তিগত ব্যবহারের জন্য। এটি বিক্রি, বিতরণ বা ব্যক্তিগত কপি করার লিংক শেয়ার করা যাবে না। এই ওয়েবসাইটের কোড আলাদাভাবে MIT লাইসেন্সে দেওয়া।" }
+        ]
+      },
+      {
+        "question": "কোনো সমস্যা হলে কীভাবে সহায়তা পাব?",
+        "answer": [
+          { "type": "text", "text": "ডেলিভারি বা সেটআপে সাহায্যের জন্য " },
+          { "type": "supportLink", "text": "সহায়তার ফর্ম" },
+          { "type": "text", "text": " ব্যবহার করুন। ফর্ম জমা দেওয়ার পর এবং ডেলিভারি ইমেইলে বিকল্প Discord পরিচিতি দেখানো হবে।" }
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "supportLinkText": "সহায়তার ফর্ম",
+    "licenseNote": "ওয়েবসাইটের কোড: MIT লাইসেন্স। Finance HQ Notion টেমপ্লেট: শুধু ব্যক্তিগত ব্যবহারের জন্য।"
+  },
+  "lightbox": {
+    "closeAriaLabel": "প্রিভিউ বন্ধ করুন"
+  }
+}

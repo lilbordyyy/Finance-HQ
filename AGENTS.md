@@ -3,7 +3,7 @@
 Instructions for automated coding agents working in this repo.
 
 ## Rules
-- Keep the deployed site in `_site/` pure static HTML, CSS, and minimal vanilla JS (`index.html`, `bn/index.html`, `styles.css`, `lightbox.js`, `demo.js`). Do not add runtime JS frameworks, bundlers, or build steps; dev-only CI dependencies (`package.json` for Playwright, axe-core, and Lighthouse CI) are strictly for automated verification and must never be staged into `_site/`.
+- Keep the deployed site in `_site/` pure static HTML, CSS, and minimal vanilla JS (`index.html`, `bn/index.html`, `styles.css`, `lightbox.js`, `demo.js`). English and Bangla copy lives in `content/`, and `src/template.js` + `scripts/build-site.js` generate the committed `index.html` and `bn/index.html` outputs via `npm run build`. CI must run `npm run build -- --check` to reject generated-file drift. This is the approved zero-dependency static generator; do not add runtime JS frameworks or bundlers, and never stage `content/`, `src/`, `scripts/`, `tests/`, or `package.json` into `_site/`.
 - Keep all copy in short, plain English sentences with no marketing buzzwords, except the dedicated Bangla storefront at `bn/index.html`, which uses short, natural Bangla.
 - Never commit bKash phone numbers, personal names, real emails, private Notion Full template links, or local machine paths.
 - Keep the responsive dark-mode layout clean on both mobile and desktop viewports.
