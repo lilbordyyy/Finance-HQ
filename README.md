@@ -22,7 +22,7 @@
 - **Desktop + Mobile Ready:** Compact Feed views and quick-add buttons built for phones and wide screens.
 - **Dual Pricing:** **৳199** one-time via bKash (Bangladesh, manual delivery in 2–6 hours) · **$3.99 USD** one-time via Polar.sh (International, instant delivery).
 - **English & Bangla Storefronts:** Static English (`/`) and Bangla (`/bn/`) pages with symmetric `hreflang` SEO metadata and a header `EN | বাংলা` switcher on desktop and mobile.
-- **This Repository:** Hosts the static GitHub Pages storefront (`index.html`, `bn/index.html`, `styles.css`, `lightbox.js`, `demo.js`, WebP previews).
+- **This Repository:** Hosts the static GitHub Pages storefront (`index.html`, `bn/index.html`, `styles.css`, `lightbox.js`, `demo.js`, WebP previews), verified in CI with Playwright, `@axe-core/playwright` (WCAG 2.2 AA), and Lighthouse CI (`Performance >= 0.95`, `Accessibility/Best Practices/SEO = 1.0`, `CLS <= 0.05`).
 
 ## Quick Start
 
@@ -32,6 +32,15 @@
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\check.ps1
+```
+
+- **Run Headless Browser, Axe Accessibility & Lighthouse CI Gate Locally:**
+
+```powershell
+npm ci
+npx playwright install chromium
+npm run test:browser
+npm run test:lighthouse
 ```
 
 ## Guides

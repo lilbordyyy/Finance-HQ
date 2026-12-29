@@ -1,0 +1,63 @@
+const fs = require('node:fs');
+const http = require('node:http');
+const path = require('node:path');
+
+const siteRoot = path.resolve(__dirname, '..', '_site');
+if (!fs.existsSync(path.join(siteRoot, 'index.html'))) {
+  console.error('Missing _site/index.html. Run `npm run stage` before starting the test server.');
+  process.exit(1);
+}
+const contentTypes = {
+  '.css': 'text/css; charset=utf-8',
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.png': 'image/png',
+  '.svg': 'image/svg+xml',
+  '.txt': 'text/plain; charset=utf-8',
+  '.webp': 'image/webp',
+  '.xml': 'application/xml; charset=utf-8',
+};
+const server = http.createServer((request, response) => {
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    response.writeHead(405, { Allow: 'GET, HEAD' }).end();
+    return;
+  }
+
+  let pathname;
+  try {
+    pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
+  } catch {
+    response.writeHead(400).end();
+    return;
+  }
+
+  const filePath = path.resolve(siteRoot, `.${pathname}`);
+  if (filePath !== siteRoot && !filePath.startsWith(`${siteRoot}${path.sep}`)) {
+    response.writeHead(404).end();
+    return;
+  }
+
+  const targetPath = pathname.endsWith('/') ? path.join(filePath, 'index.html') : filePath;
+  fs.stat(targetPath, (error, stats) => {
+    if (error || !stats.isFile()) {
+      response.writeHead(404).end();
+      return;
+    }
+
+    response.writeHead(200, {
+      'Cache-Control': 'no-store',
+      'Content-Length': stats.size,
+      'Content-Type': contentTypes[path.extname(targetPath)] || 'application/octet-stream',
+    });
+    if (request.method === 'HEAD') {
+      response.end();
+    } else {
+      fs.createReadStream(targetPath).pipe(response);
+    }
+  });
+});
+
+const port = Number(process.env.PORT || 4173);
+server.listen(port, '127.0.0.1', () => {
+  console.log(`Storefront test server listening at http://127.0.0.1:${port}`);
+});
