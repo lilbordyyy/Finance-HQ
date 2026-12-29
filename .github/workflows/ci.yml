@@ -20,7 +20,7 @@ jobs:
 
       - name: Check required files exist
         run: |
-          for file in index.html styles.css lightbox.js LICENSE README.md robots.txt sitemap.xml .gitattributes scripts/check.ps1 assets/favicon.svg assets/preview-desktop.png assets/preview-desktop.webp assets/preview-mobile.png assets/preview-mobile.webp assets/preview-accounts-chart.png assets/preview-accounts-chart.webp; do
+          for file in index.html styles.css lightbox.js tests/lightbox.test.js LICENSE README.md robots.txt sitemap.xml .gitattributes scripts/check.ps1 assets/favicon.svg assets/preview-desktop.png assets/preview-desktop.webp assets/preview-mobile.png assets/preview-mobile.webp assets/preview-accounts-chart.png assets/preview-accounts-chart.webp; do
             if [ ! -s "$file" ]; then
               echo "Missing or empty required file: $file"
               exit 1
@@ -75,7 +75,12 @@ jobs:
           echo "Rebrand and placeholder guards passed (0 hits)."
 
       - name: Check JavaScript syntax
-        run: node --check lightbox.js
+        run: |
+          node --check lightbox.js
+          node --check tests/lightbox.test.js
+
+      - name: Test lightbox behavior
+        run: node --test
 
       - name: HTML, CSS, srcset, fragment, XML, and JSON-LD checks
         run: |
@@ -91,6 +96,101 @@ jobs:
               html = f.read()
 
           errors = []
+
+          class StorefrontHTMLParser(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.refs = []
+                  self.srcsets = []
+                  self.ids = set()
+                  self.duplicate_ids = []
+                  self.missing_alt = []
+                  self.visible_text = []
+                  self.cta_hrefs = set()
+                  self.ld_scripts = []
+                  self.csp_errors = []
+                  self.in_head = False
+                  self.style_depth = 0
+                  self.current_script = None
+
+              def handle_starttag(self, tag, attrs):
+                  tag_l = tag.lower()
+                  attr_map = {}
+                  for k, v in attrs:
+                      key = k.lower()
+                      val = v or ""
+                      attr_map[key] = val
+                      if key == "style":
+                          self.csp_errors.append(f"Inline style= attribute disallowed by CSP on <{tag_l}>")
+                      if re.fullmatch(r"on[a-z][a-z0-9_-]*", key):
+                          self.csp_errors.append(f"Inline {key}= event handler disallowed by CSP on <{tag_l}>")
+                      if not v:
+                          continue
+                      if key == "id":
+                          if v in self.ids:
+                              self.duplicate_ids.append(v)
+                          self.ids.add(v)
+                      elif key in ("href", "src"):
+                          self.refs.append((tag_l, key, v))
+                      elif key == "srcset":
+                          for candidate in v.split(","):
+                              url = candidate.strip().split()[0]
+                              if url:
+                                  self.srcsets.append((tag_l, url))
+
+                  if tag_l == "style":
+                      self.csp_errors.append("<style> tag disallowed by CSP")
+                      self.style_depth += 1
+                  elif tag_l == "head":
+                      self.in_head = True
+                  elif tag_l == "a" and not self.in_head and attr_map.get("href"):
+                      self.cta_hrefs.add(attr_map["href"])
+                  elif tag_l == "script":
+                      self.current_script = {
+                          "type": attr_map.get("type", "").strip().lower(),
+                          "src": attr_map.get("src", "").strip(),
+                          "body": [],
+                      }
+                  elif tag_l == "img" and attr_map.get("id") != "lightbox-img":
+                      alt = attr_map.get("alt")
+                      if alt is None or not alt.strip():
+                          self.missing_alt.append(attr_map.get("src") or "<no src>")
+
+              def handle_endtag(self, tag):
+                  tag_l = tag.lower()
+                  if tag_l == "script" and self.current_script is not None:
+                      script = self.current_script
+                      body = "".join(script["body"])
+                      if script["type"] == "application/ld+json":
+                          self.ld_scripts.append(body)
+                      elif not script["src"] or body.strip():
+                          self.csp_errors.append(
+                              "Non-JSON-LD <script> disallowed by CSP (must have non-empty src and no inline body)"
+                          )
+                      self.current_script = None
+                  elif tag_l == "style" and self.style_depth:
+                      self.style_depth -= 1
+                  elif tag_l == "head":
+                      self.in_head = False
+
+              def handle_data(self, data):
+                  if self.current_script is not None:
+                      self.current_script["body"].append(data)
+                  elif not self.in_head and not self.style_depth:
+                      self.visible_text.append(data)
+
+              def close(self):
+                  super().close()
+                  if self.current_script is not None:
+                      self.csp_errors.append("Unclosed <script> tag disallowed by CSP")
+                      self.current_script = None
+
+          parser = StorefrontHTMLParser()
+          parser.feed(html)
+          parser.close()
+          visible_text = " ".join(parser.visible_text)
+          cta_hrefs = parser.cta_hrefs
+          errors.extend(parser.csp_errors)
 
           if "<!DOCTYPE html>" not in html:
               errors.append("Missing <!DOCTYPE html>")
@@ -115,64 +215,37 @@ jobs:
               if required not in html:
                   errors.append(f"Missing expected marker: {required}")
 
-          ld_match = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
-          if not ld_match:
+          if not parser.ld_scripts:
               errors.append("Missing JSON-LD structured data script")
           else:
-              try:
-                  ld = json.loads(ld_match.group(1))
-                  offers = ld.get("offers", [])
-                  expected_offers = {
-                      ("BDT", "199", "https://forms.gle/PHrUYbfrosTAbpxo6"),
-                      ("USD", "3.99", "https://buy.polar.sh/polar_cl_bwYpQ33R8oXPeBTTucxOPu89JWk9CZ1UDfz8V0kAQoZ"),
-                  }
-                  found_offers = {
-                      (o.get("priceCurrency"), str(o.get("price")), o.get("url"))
-                      for o in offers
-                  }
-                  for item in sorted(expected_offers - found_offers):
-                      errors.append(f"JSON-LD offer missing or mismatched: {item}")
-                  for _, price, url in found_offers:
-                      if price not in html or url not in html:
-                          errors.append(f"JSON-LD offer ({price}, {url}) not present in HTML CTAs")
-              except Exception as exc:
-                  errors.append(f"Invalid JSON-LD: {exc}")
+              expected_offers = {
+                  ("BDT", "199", "https://forms.gle/PHrUYbfrosTAbpxo6"),
+                  ("USD", "3.99", "https://buy.polar.sh/polar_cl_bwYpQ33R8oXPeBTTucxOPu89JWk9CZ1UDfz8V0kAQoZ"),
+              }
+              found_offers = set()
+              for script_body in parser.ld_scripts:
+                  try:
+                      ld = json.loads(script_body)
+                      offers = ld.get("offers", [])
+                      if isinstance(offers, dict):
+                          offers = [offers]
+                      for offer in offers:
+                          if not isinstance(offer, dict):
+                              continue
+                          price = str(offer.get("price", ""))
+                          url = str(offer.get("url", ""))
+                          found_offers.add((offer.get("priceCurrency"), price, url))
+                          if not price or price not in visible_text:
+                              errors.append(f"JSON-LD offer price ({price}) not present in visible HTML")
+                          if not url or url not in cta_hrefs:
+                              errors.append(f"JSON-LD offer ({price}, {url}) not present as an <a href> CTA")
+                  except Exception as exc:
+                      errors.append(f"Invalid JSON-LD: {exc}")
+              for item in sorted(expected_offers - found_offers):
+                  errors.append(f"JSON-LD offer missing or mismatched: {item}")
 
           if "REPLACE_WITH_" in html:
               errors.append("Found unresolved REPLACE_WITH_ placeholder in index.html")
-
-          class RefParser(HTMLParser):
-              def __init__(self):
-                  super().__init__()
-                  self.refs = []
-                  self.srcsets = []
-                  self.ids = set()
-                  self.duplicate_ids = []
-                  self.missing_alt = []
-
-              def handle_starttag(self, tag, attrs):
-                  attr_map = dict(attrs)
-                  if tag == "img" and attr_map.get("id") != "lightbox-img":
-                      alt = attr_map.get("alt")
-                      if alt is None or not alt.strip():
-                          self.missing_alt.append(attr_map.get("src") or "<no src>")
-                  for k, v in attrs:
-                      if not v:
-                          continue
-                      if k == "id":
-                          if v in self.ids:
-                              self.duplicate_ids.append(v)
-                          self.ids.add(v)
-                      elif k in ("href", "src"):
-                          self.refs.append((tag, k, v))
-                      elif k == "srcset":
-                          for candidate in v.split(","):
-                              url = candidate.strip().split()[0]
-                              if url:
-                                  self.srcsets.append((tag, url))
-
-          parser = RefParser()
-          parser.feed(html)
 
           for dup_id in sorted(set(parser.duplicate_ids)):
               errors.append(f"Duplicate HTML id: {dup_id}")

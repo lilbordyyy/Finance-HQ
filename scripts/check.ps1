@@ -12,6 +12,7 @@ try {
         "index.html",
         "styles.css",
         "lightbox.js",
+        "tests/lightbox.test.js",
         "LICENSE",
         "README.md",
         "robots.txt",
@@ -104,8 +105,54 @@ try {
         }
     }
 
-    $htmlForTags = [regex]::Replace($html, '<!--[\s\S]*?-->', '')
-    $htmlForTags = [regex]::Replace($htmlForTags, '(?is)(<script\b[^>]*>)[\s\S]*?(</script>)', '$1$2')
+    $htmlNoComments = [regex]::Replace($html, '<!--[\s\S]*?-->', '')
+    $htmlForTags = [regex]::Replace($htmlNoComments, '(?is)(<script\b[^>]*>)[\s\S]*?(</script>)', '$1$2')
+
+    $visibleHtml = [regex]::Replace($htmlNoComments, '(?is)<head\b[^>]*>[\s\S]*?</head>', '')
+    $visibleHtml = [regex]::Replace($visibleHtml, '(?is)<script\b[^>]*>[\s\S]*?</script>', '')
+    $visibleHtml = [regex]::Replace($visibleHtml, '(?is)<style\b[^>]*>[\s\S]*?</style>', '')
+    $visibleText = [regex]::Replace($visibleHtml, '<[^>]+>', ' ')
+    $visibleText = [System.Net.WebUtility]::HtmlDecode($visibleText)
+
+    $ctaHrefs = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
+    foreach ($aMatch in [regex]::Matches($visibleHtml, '(?is)<a\b[^>]*\bhref\s*=\s*(?:"([^"]*)"|''([^'']*)'')[^>]*>')) {
+        $hrefVal = if ($aMatch.Groups[1].Success) { $aMatch.Groups[1].Value } else { $aMatch.Groups[2].Value }
+        if ($hrefVal) { [void]$ctaHrefs.Add($hrefVal) }
+    }
+
+    if ([regex]::IsMatch($htmlForTags, '(?is)<[a-z][^>]*\sstyle\s*=')) {
+        Write-Host "HTML CSP CHECK FAILED: Inline style= attribute is not allowed" -ForegroundColor Red
+        $failed = $true
+    }
+    if ([regex]::IsMatch($htmlForTags, '(?i)<style\b')) {
+        Write-Host "HTML CSP CHECK FAILED: <style> tag is not allowed" -ForegroundColor Red
+        $failed = $true
+    }
+    if ([regex]::IsMatch($htmlForTags, '(?is)<[a-z][^>]*\son[a-z][a-z0-9_-]*\s*=')) {
+        Write-Host "HTML CSP CHECK FAILED: Inline on*= event handler is not allowed" -ForegroundColor Red
+        $failed = $true
+    }
+    foreach ($scriptMatch in [regex]::Matches($htmlNoComments, '(?is)<script\b([^>]*)>([\s\S]*?)</script>')) {
+        $attrs = $scriptMatch.Groups[1].Value
+        $body = $scriptMatch.Groups[2].Value
+        $scriptType = [regex]::Match($attrs, '(?i)\btype\s*=\s*(?:"([^"]*)"|''([^'']*)'')')
+        $typeVal = if ($scriptType.Success) {
+            if ($scriptType.Groups[1].Success) { $scriptType.Groups[1].Value } else { $scriptType.Groups[2].Value }
+        } else {
+            ""
+        }
+        $srcMatch = [regex]::Match($attrs, '(?i)\bsrc\s*=\s*(?:"([^"]*)"|''([^'']*)'')')
+        $srcVal = if ($srcMatch.Success) {
+            if ($srcMatch.Groups[1].Success) { $srcMatch.Groups[1].Value } else { $srcMatch.Groups[2].Value }
+        } else {
+            ""
+        }
+        $isLdJson = $typeVal.Trim().ToLowerInvariant() -eq "application/ld+json"
+        if (-not $isLdJson -and ([string]::IsNullOrWhiteSpace($srcVal) -or -not [string]::IsNullOrWhiteSpace($body))) {
+            Write-Host "HTML CSP CHECK FAILED: Non-JSON-LD <script> must have non-empty src and no inline body" -ForegroundColor Red
+            $failed = $true
+        }
+    }
 
     $ids = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
     $dupIds = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
@@ -185,38 +232,50 @@ try {
         }
     }
 
-    $ldMatch = [regex]::Match($html, '<script type="application/ld\+json">([\s\S]*?)</script>')
-    if (-not $ldMatch.Success) {
+    $ldMatches = [regex]::Matches($htmlNoComments, '(?is)<script\b[^>]*\btype\s*=\s*(?:"application/ld\+json"|''application/ld\+json'')[^>]*>([\s\S]*?)</script>')
+    if ($ldMatches.Count -eq 0) {
         Write-Host "JSON-LD MISSING" -ForegroundColor Red
         $failed = $true
     } else {
-        try {
-            $ld = $ldMatch.Groups[1].Value | ConvertFrom-Json
-            $expectedOffers = @(
-                "BDT|199|https://forms.gle/PHrUYbfrosTAbpxo6",
-                "USD|3.99|https://buy.polar.sh/polar_cl_bwYpQ33R8oXPeBTTucxOPu89JWk9CZ1UDfz8V0kAQoZ"
-            )
-            $foundOffers = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
-            foreach ($offer in @($ld.offers)) {
-                if ($null -eq $offer) { continue }
-                $currency = [string]$offer.priceCurrency
-                $price = if ($null -eq $offer.price) { "" } else { [Convert]::ToString($offer.price, [System.Globalization.CultureInfo]::InvariantCulture) }
-                $url = [string]$offer.url
-                [void]$foundOffers.Add("$currency|$price|$url")
-                if (-not $price -or -not $url -or -not $html.Contains($price) -or -not $html.Contains($url)) {
-                    Write-Host "JSON-LD OFFER MISMATCH: $price / $url" -ForegroundColor Red
-                    $failed = $true
+        $expectedOffers = @(
+            "BDT|199|https://forms.gle/PHrUYbfrosTAbpxo6",
+            "USD|3.99|https://buy.polar.sh/polar_cl_bwYpQ33R8oXPeBTTucxOPu89JWk9CZ1UDfz8V0kAQoZ"
+        )
+        $foundOffers = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
+        foreach ($ldMatch in $ldMatches) {
+            try {
+                $ld = $ldMatch.Groups[1].Value | ConvertFrom-Json
+                foreach ($offer in @($ld.offers)) {
+                    if ($null -eq $offer) { continue }
+                    $currency = [string]$offer.priceCurrency
+                    $price = if ($null -eq $offer.price) { "" } else { [Convert]::ToString($offer.price, [System.Globalization.CultureInfo]::InvariantCulture) }
+                    $url = [string]$offer.url
+                    [void]$foundOffers.Add("$currency|$price|$url")
+                    if (-not $price) {
+                        Write-Host "JSON-LD OFFER MISSING PRICE: $url" -ForegroundColor Red
+                        $failed = $true
+                    } elseif (-not $visibleText.Contains($price)) {
+                        Write-Host "JSON-LD OFFER PRICE NOT IN VISIBLE HTML: $price" -ForegroundColor Red
+                        $failed = $true
+                    }
+                    if (-not $url) {
+                        Write-Host "JSON-LD OFFER MISSING URL" -ForegroundColor Red
+                        $failed = $true
+                    } elseif (-not $ctaHrefs.Contains($url)) {
+                        Write-Host "JSON-LD OFFER URL NOT IN <a href> CTA: $url" -ForegroundColor Red
+                        $failed = $true
+                    }
                 }
+            } catch {
+                Write-Host "JSON-LD INVALID: $_" -ForegroundColor Red
+                $failed = $true
             }
-            foreach ($expected in $expectedOffers) {
-                if (-not $foundOffers.Contains($expected)) {
-                    Write-Host "JSON-LD OFFER MISSING OR MISMATCHED: $expected" -ForegroundColor Red
-                    $failed = $true
-                }
+        }
+        foreach ($expected in $expectedOffers) {
+            if (-not $foundOffers.Contains($expected)) {
+                Write-Host "JSON-LD OFFER MISSING OR MISMATCHED: $expected" -ForegroundColor Red
+                $failed = $true
             }
-        } catch {
-            Write-Host "JSON-LD INVALID: $_" -ForegroundColor Red
-            $failed = $true
         }
     }
 
@@ -229,11 +288,18 @@ try {
 
     $nodeCmd = Get-Command node -ErrorAction SilentlyContinue
     if ($null -eq $nodeCmd) {
-        Write-Host "WARNING: node not found; skipping lightbox.js syntax check." -ForegroundColor Yellow
+        Write-Host "WARNING: node not found; skipping JS syntax and behavior tests." -ForegroundColor Yellow
     } else {
-        & $nodeCmd.Source --check "lightbox.js"
+        foreach ($jsFile in @("lightbox.js", "tests/lightbox.test.js")) {
+            & $nodeCmd.Source --check $jsFile
+            if ($LASTEXITCODE -ne 0) {
+                Write-Host "JS SYNTAX CHECK FAILED: $jsFile" -ForegroundColor Red
+                $failed = $true
+            }
+        }
+        & $nodeCmd.Source --test
         if ($LASTEXITCODE -ne 0) {
-            Write-Host "JS SYNTAX CHECK FAILED: lightbox.js" -ForegroundColor Red
+            Write-Host "LIGHTBOX BEHAVIOR TESTS FAILED" -ForegroundColor Red
             $failed = $true
         }
     }
