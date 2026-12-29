@@ -20,7 +20,7 @@ jobs:
 
       - name: Check required files exist
         run: |
-          for file in index.html styles.css lightbox.js demo.js tests/lightbox.test.js tests/demo.test.js LICENSE README.md robots.txt sitemap.xml .gitattributes scripts/check.ps1 assets/favicon.svg assets/preview-desktop.png assets/preview-desktop.webp assets/preview-mobile.png assets/preview-mobile.webp assets/preview-accounts-chart.png assets/preview-accounts-chart.webp; do
+          for file in index.html bn/index.html styles.css lightbox.js demo.js tests/lightbox.test.js tests/demo.test.js tests/site.test.js LICENSE README.md robots.txt sitemap.xml .gitattributes scripts/check.ps1 assets/favicon.svg assets/preview-desktop.png assets/preview-desktop.webp assets/preview-mobile.png assets/preview-mobile.webp assets/preview-accounts-chart.png assets/preview-accounts-chart.webp; do
             if [ ! -s "$file" ]; then
               echo "Missing or empty required file: $file"
               exit 1
@@ -80,11 +80,12 @@ jobs:
           node --check demo.js
           node --check tests/lightbox.test.js
           node --check tests/demo.test.js
+          node --check tests/site.test.js
 
       - name: Run storefront unit tests
         run: node --test
 
-      - name: HTML, CSS, srcset, fragment, XML, and JSON-LD checks
+      - name: HTML, CSP, assets, hreflang, XML, and JSON-LD checks
         run: |
           python3 - <<'PY'
           import json
@@ -94,16 +95,49 @@ jobs:
           import xml.etree.ElementTree as ET
           from html.parser import HTMLParser
 
-          with open("index.html", "r", encoding="utf-8") as f:
-              html = f.read()
+          REPO_ROOT = os.path.abspath(".")
+          BASE_URL = "https://lilbordyyy.github.io/Finance-HQ/"
+          PAGES = [
+              {"path": "index.html", "lang": "en", "canonical": BASE_URL},
+              {"path": "bn/index.html", "lang": "bn", "canonical": BASE_URL + "bn/"},
+          ]
+          EXPECTED_ALTERNATES = {
+              ("en", BASE_URL),
+              ("bn", BASE_URL + "bn/"),
+              ("x-default", BASE_URL),
+          }
+          EXPECTED_OFFERS = {
+              ("BDT", "199", "https://forms.gle/PHrUYbfrosTAbpxo6"),
+              ("USD", "3.99", "https://buy.polar.sh/polar_cl_bwYpQ33R8oXPeBTTucxOPu89JWk9CZ1UDfz8V0kAQoZ"),
+          }
+          EXPECTED_WEBPS = [
+              "assets/preview-desktop.webp",
+              "assets/preview-mobile.webp",
+              "assets/preview-accounts-chart.webp",
+          ]
 
           errors = []
+
+          def resolve_local_ref(page_path, raw_ref):
+              clean = raw_ref.split("#", 1)[0].split("?", 1)[0]
+              if not clean:
+                  return None
+              page_dir = os.path.dirname(os.path.abspath(page_path))
+              resolved = os.path.normpath(os.path.join(page_dir, clean))
+              if clean.endswith("/") or os.path.isdir(resolved):
+                  resolved = os.path.join(resolved, "index.html")
+              if os.path.commonpath([REPO_ROOT, resolved]) != REPO_ROOT:
+                  return None
+              return resolved
 
           class StorefrontHTMLParser(HTMLParser):
               def __init__(self):
                   super().__init__(convert_charrefs=True)
+                  self.html_lang = ""
                   self.refs = []
                   self.srcsets = []
+                  self.canonical_hrefs = []
+                  self.alternates = set()
                   self.ids = set()
                   self.duplicate_ids = []
                   self.missing_alt = []
@@ -140,7 +174,16 @@ jobs:
                               if url:
                                   self.srcsets.append((tag_l, url))
 
-                  if tag_l == "style":
+                  if tag_l == "html":
+                      self.html_lang = attr_map.get("lang", "").strip()
+                  elif tag_l == "link":
+                      rel = attr_map.get("rel", "").strip().lower()
+                      href = attr_map.get("href", "").strip()
+                      if rel == "canonical" and href:
+                          self.canonical_hrefs.append(href)
+                      elif rel == "alternate" and attr_map.get("hreflang") and href:
+                          self.alternates.add((attr_map["hreflang"].strip(), href))
+                  elif tag_l == "style":
                       self.csp_errors.append("<style> tag disallowed by CSP")
                       self.style_depth += 1
                   elif tag_l == "head":
@@ -187,110 +230,117 @@ jobs:
                       self.csp_errors.append("Unclosed <script> tag disallowed by CSP")
                       self.current_script = None
 
-          parser = StorefrontHTMLParser()
-          parser.feed(html)
-          parser.close()
-          visible_text = " ".join(parser.visible_text)
-          cta_hrefs = parser.cta_hrefs
-          errors.extend(parser.csp_errors)
+          for page in PAGES:
+              page_path = page["path"]
+              with open(page_path, "r", encoding="utf-8") as f:
+                  html = f.read()
 
-          if "<!DOCTYPE html>" not in html:
-              errors.append("Missing <!DOCTYPE html>")
-          if not re.search(r"<title>.+</title>", html, re.S):
-              errors.append("Missing <title>")
-          if 'http-equiv="Content-Security-Policy"' not in html:
-              errors.append("Missing Content-Security-Policy meta tag")
+              parser = StorefrontHTMLParser()
+              parser.feed(html)
+              parser.close()
+              visible_text = " ".join(parser.visible_text)
+              cta_hrefs = parser.cta_hrefs
+              errors.extend(f"[{page_path}] {err}" for err in parser.csp_errors)
 
-          for required in [
-              'property="og:title"',
-              'property="og:url"',
-              'property="og:image"',
-              "assets/favicon.svg",
-              "lightbox.js",
-              "demo.js",
-              "assets/preview-desktop.png",
-              "assets/preview-mobile.png",
-              "assets/preview-accounts-chart.png",
-              "https://forms.gle/PHrUYbfrosTAbpxo6",
-              "https://forms.gle/vdR97GX9CD3QaHzs8",
-              "https://buy.polar.sh/polar_cl_bwYpQ33R8oXPeBTTucxOPu89JWk9CZ1UDfz8V0kAQoZ",
-          ]:
-              if required not in html:
-                  errors.append(f"Missing expected marker: {required}")
+              if "<!DOCTYPE html>" not in html:
+                  errors.append(f"[{page_path}] Missing <!DOCTYPE html>")
+              if parser.html_lang != page["lang"]:
+                  errors.append(f"[{page_path}] Expected <html lang=\"{page['lang']}\">, got \"{parser.html_lang}\"")
+              if not re.search(r"<title>.+</title>", html, re.S):
+                  errors.append(f"[{page_path}] Missing <title>")
+              if 'http-equiv="Content-Security-Policy"' not in html:
+                  errors.append(f"[{page_path}] Missing Content-Security-Policy meta tag")
+              if parser.canonical_hrefs != [page["canonical"]]:
+                  errors.append(f"[{page_path}] Canonical mismatch: {parser.canonical_hrefs}")
+              for alt_pair in sorted(EXPECTED_ALTERNATES - parser.alternates):
+                  errors.append(f"[{page_path}] Missing symmetric hreflang alternate: {alt_pair}")
 
-          if not parser.ld_scripts:
-              errors.append("Missing JSON-LD structured data script")
-          else:
-              expected_offers = {
-                  ("BDT", "199", "https://forms.gle/PHrUYbfrosTAbpxo6"),
-                  ("USD", "3.99", "https://buy.polar.sh/polar_cl_bwYpQ33R8oXPeBTTucxOPu89JWk9CZ1UDfz8V0kAQoZ"),
-              }
-              found_offers = set()
-              for script_body in parser.ld_scripts:
-                  try:
-                      ld = json.loads(script_body)
-                      offers = ld.get("offers", [])
-                      if isinstance(offers, dict):
-                          offers = [offers]
-                      for offer in offers:
-                          if not isinstance(offer, dict):
-                              continue
-                          price = str(offer.get("price", ""))
-                          url = str(offer.get("url", ""))
-                          found_offers.add((offer.get("priceCurrency"), price, url))
-                          if not price or price not in visible_text:
-                              errors.append(f"JSON-LD offer price ({price}) not present in visible HTML")
-                          if not url or url not in cta_hrefs:
-                              errors.append(f"JSON-LD offer ({price}, {url}) not present as an <a href> CTA")
-                  except Exception as exc:
-                      errors.append(f"Invalid JSON-LD: {exc}")
-              for item in sorted(expected_offers - found_offers):
-                  errors.append(f"JSON-LD offer missing or mismatched: {item}")
+              for required in [
+                  'property="og:title"',
+                  'property="og:url"',
+                  'property="og:image"',
+                  'property="og:locale"',
+                  "assets/favicon.svg",
+                  "lightbox.js",
+                  "demo.js",
+                  "assets/preview-desktop.png",
+                  "assets/preview-mobile.png",
+                  "assets/preview-accounts-chart.png",
+                  "https://forms.gle/PHrUYbfrosTAbpxo6",
+                  "https://forms.gle/vdR97GX9CD3QaHzs8",
+                  "https://buy.polar.sh/polar_cl_bwYpQ33R8oXPeBTTucxOPu89JWk9CZ1UDfz8V0kAQoZ",
+              ]:
+                  if required not in html:
+                      errors.append(f"[{page_path}] Missing expected marker: {required}")
 
-          if "REPLACE_WITH_" in html:
-              errors.append("Found unresolved REPLACE_WITH_ placeholder in index.html")
+              if not parser.ld_scripts:
+                  errors.append(f"[{page_path}] Missing JSON-LD structured data script")
+              else:
+                  found_offers = set()
+                  for script_body in parser.ld_scripts:
+                      try:
+                          ld = json.loads(script_body)
+                          offers = ld.get("offers", [])
+                          if isinstance(offers, dict):
+                              offers = [offers]
+                          for offer in offers:
+                              if not isinstance(offer, dict):
+                                  continue
+                              price = str(offer.get("price", ""))
+                              url = str(offer.get("url", ""))
+                              found_offers.add((offer.get("priceCurrency"), price, url))
+                              if not price or price not in visible_text:
+                                  errors.append(f"[{page_path}] JSON-LD offer price ({price}) not present in visible HTML")
+                              if not url or url not in cta_hrefs:
+                                  errors.append(f"[{page_path}] JSON-LD offer ({price}, {url}) not present as an <a href> CTA")
+                      except Exception as exc:
+                          errors.append(f"[{page_path}] Invalid JSON-LD: {exc}")
+                  for item in sorted(EXPECTED_OFFERS - found_offers):
+                      errors.append(f"[{page_path}] JSON-LD offer missing or mismatched: {item}")
 
-          for dup_id in sorted(set(parser.duplicate_ids)):
-              errors.append(f"Duplicate HTML id: {dup_id}")
+              if "REPLACE_WITH_" in html:
+                  errors.append(f"[{page_path}] Found unresolved REPLACE_WITH_ placeholder")
 
-          for img_src in parser.missing_alt:
-              errors.append(f"Missing or empty alt on <img>: {img_src}")
+              for dup_id in sorted(set(parser.duplicate_ids)):
+                  errors.append(f"[{page_path}] Duplicate HTML id: {dup_id}")
 
-          for tag, attr, val in parser.refs:
-              if val.startswith("#"):
-                  frag = val[1:]
-                  if frag and frag not in parser.ids:
-                      errors.append(f"Broken fragment {attr} in <{tag}>: {val}")
-                  continue
-              if val.startswith(("http://", "https://", "mailto:")):
-                  continue
-              clean = val.split("#", 1)[0].split("?", 1)[0]
-              if clean and not os.path.isfile(clean):
-                  errors.append(f"Broken local {attr} in <{tag}>: {val}")
+              for img_src in parser.missing_alt:
+                  errors.append(f"[{page_path}] Missing or empty alt on <img>: {img_src}")
 
-          srcset_urls = set()
-          for tag, url in parser.srcsets:
-              srcset_urls.add(url)
-              if url.startswith(("http://", "https://")):
-                  continue
-              clean = url.split("#", 1)[0].split("?", 1)[0]
-              if clean and not os.path.isfile(clean):
-                  errors.append(f"Broken srcset in <{tag}>: {url}")
+              for tag, attr, val in parser.refs:
+                  if val.startswith("#"):
+                      frag = val[1:]
+                      if frag and frag not in parser.ids:
+                          errors.append(f"[{page_path}] Broken fragment {attr} in <{tag}>: {val}")
+                      continue
+                  if val.startswith(("http://", "https://", "mailto:")):
+                      continue
+                  resolved = resolve_local_ref(page_path, val)
+                  if not resolved or not os.path.isfile(resolved):
+                      errors.append(f"[{page_path}] Broken local {attr} in <{tag}>: {val}")
 
-          for webp in [
-              "assets/preview-desktop.webp",
-              "assets/preview-mobile.webp",
-              "assets/preview-accounts-chart.webp",
-          ]:
-              if webp not in srcset_urls:
-                  errors.append(f"WebP asset not referenced in any srcset: {webp}")
+              resolved_srcsets = set()
+              for tag, url in parser.srcsets:
+                  if url.startswith(("http://", "https://")):
+                      continue
+                  resolved = resolve_local_ref(page_path, url)
+                  if not resolved or not os.path.isfile(resolved):
+                      errors.append(f"[{page_path}] Broken srcset in <{tag}>: {url}")
+                  else:
+                      rel = os.path.relpath(resolved, REPO_ROOT).replace("\\", "/")
+                      resolved_srcsets.add(rel)
+
+              for webp in EXPECTED_WEBPS:
+                  if webp not in resolved_srcsets:
+                      errors.append(f"[{page_path}] WebP asset not referenced in any srcset: {webp}")
 
           try:
               sm_root = ET.parse("sitemap.xml").getroot()
               ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
               locs = [el.text for el in sm_root.findall(".//sm:loc", ns) if el.text]
-              if "https://lilbordyyy.github.io/Finance-HQ/" not in locs:
-                  errors.append("sitemap.xml missing canonical storefront <loc>")
+              for expected_loc in [BASE_URL, BASE_URL + "bn/"]:
+                  if expected_loc not in locs:
+                      errors.append(f"sitemap.xml missing expected storefront <loc>: {expected_loc}")
               for lm in sm_root.findall(".//sm:lastmod", ns):
                   if not lm.text or not re.match(r"^\d{4}-\d{2}-\d{2}$", lm.text.strip()):
                       errors.append(f"Invalid sitemap.xml <lastmod>: {lm.text}")
@@ -317,5 +367,5 @@ jobs:
                   print(f"CHECK FAILED: {err}")
               sys.exit(1)
 
-          print("All HTML, CSS, srcset, fragment, XML, robots.txt, and JSON-LD checks passed.")
+          print("All EN & BN HTML, CSP, hreflang, CSS, srcset, fragment, XML, robots.txt, and JSON-LD checks passed.")
           PY

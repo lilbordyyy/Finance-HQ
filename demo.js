@@ -312,6 +312,84 @@
     }
 
     const actionButtons = Array.from(app.querySelectorAll('[data-demo-action]'));
+    const initialAccountLabel = accountLabel ? accountLabel.textContent : 'Account';
+
+    function localizedText(key, fallback, values = {}) {
+      let text = app.dataset && app.dataset[key] ? app.dataset[key] : fallback;
+      Object.keys(values).forEach((name) => {
+        text = text.split('{' + name + '}').join(String(values[name]));
+      });
+      return text;
+    }
+
+    function optionLabel(select, value, fallback) {
+      const option = Array.from(select.options || []).find((item) => item.value === value);
+      return option ? option.textContent : fallback;
+    }
+
+    function accountName(key) {
+      return optionLabel(accountSelect, key, ACCOUNT_NAMES[key] || key);
+    }
+
+    function categoryName(key) {
+      return optionLabel(categorySelect, key, CATEGORY_LABELS[key] || key);
+    }
+
+    function localizedError(error) {
+      if (error === 'Enter an amount greater than zero.') {
+        return localizedText('labelErrorAmount', error);
+      }
+      if (error.startsWith('Enter an amount up to ')) {
+        return localizedText('labelErrorAmountMax', error, { amount: formatBdt(MAX_AMOUNT) });
+      }
+      if (error === 'Pick a valid account.') {
+        return localizedText('labelErrorAccount', error);
+      }
+      if (error === 'Pick valid source and destination accounts.') {
+        return localizedText('labelErrorTransferAccounts', error);
+      }
+      if (error === 'Pick two different accounts for a transfer.') {
+        return localizedText('labelErrorTransferSame', error);
+      }
+      if (error.startsWith('Not enough funds in ')) {
+        const key = accountSelect.value;
+        return localizedText('labelErrorFunds', error, {
+          account: accountName(key),
+          amount: formatBdt(state.accounts[key]),
+        });
+      }
+      return error;
+    }
+
+    function activitySummary(result) {
+      const amount = formatBdt(amountInput.value);
+      if (activeType === 'income') {
+        return localizedText('labelActivityIncome', result.summary, {
+          amount,
+          account: accountName(accountSelect.value),
+        });
+      }
+      if (activeType === 'expense') {
+        const fee = result.fee > 0
+          ? localizedText('labelFeeNote', ' + ' + formatBdt(result.fee) + ' bKash fee', { amount: formatBdt(result.fee) })
+          : '';
+        return localizedText('labelActivityExpense', result.summary, {
+          amount,
+          category: categoryName(categorySelect.value),
+          account: accountName(accountSelect.value),
+          fee,
+        });
+      }
+      const fee = result.fee > 0
+        ? localizedText('labelTransferFee', ' (fee ' + formatBdt(result.fee) + ')', { amount: formatBdt(result.fee) })
+        : '';
+      return localizedText('labelActivityTransfer', result.summary, {
+        amount,
+        from: accountName(accountSelect.value),
+        to: accountName(destinationSelect.value),
+        fee,
+      });
+    }
 
     function setStatus(message, isError = false) {
       if (!status) return;
@@ -349,7 +427,10 @@
       if (amount > 0 && rate > 0) {
         const fee = calculateBkashFee(amount, rate);
         feePreview.hidden = false;
-        feePreview.textContent = 'bKash fee: ' + formatBdt(fee) + ' · Total from bKash: ' + formatBdt(amount + fee);
+        feePreview.textContent = localizedText('labelFeePreview', 'bKash fee: ' + formatBdt(fee) + ' · Total from bKash: ' + formatBdt(amount + fee), {
+          fee: formatBdt(fee),
+          total: formatBdt(amount + fee),
+        });
       } else {
         feePreview.hidden = true;
         feePreview.textContent = '';
@@ -364,20 +445,22 @@
       activeType = type;
       lastActionButton = triggerBtn || null;
       const titles = {
-        income: 'Add Income',
-        expense: 'Add Expense',
-        transfer: 'New Transfer',
+        income: localizedText('labelTitleIncome', 'Add Income'),
+        expense: localizedText('labelTitleExpense', 'Add Expense'),
+        transfer: localizedText('labelTitleTransfer', 'New Transfer'),
       };
       const submitLabels = {
-        income: 'Add Income',
-        expense: 'Add Expense',
-        transfer: 'Log Transfer',
+        income: localizedText('labelSubmitIncome', 'Add Income'),
+        expense: localizedText('labelSubmitExpense', 'Add Expense'),
+        transfer: localizedText('labelSubmitTransfer', 'Log Transfer'),
       };
 
       editorTitle.textContent = titles[type] || 'Quick Add';
       submitBtn.textContent = submitLabels[type] || 'Add';
       if (accountLabel) {
-        accountLabel.textContent = type === 'transfer' ? 'From account' : 'Account';
+        accountLabel.textContent = type === 'transfer'
+          ? localizedText('labelFromAccount', 'From account')
+          : initialAccountLabel;
       }
       destinationField.hidden = type !== 'transfer';
       categoryField.hidden = type !== 'expense';
@@ -436,11 +519,11 @@
         header.className = 'demo-account-head';
 
         const name = rootDoc.createElement('strong');
-        name.textContent = ACCOUNT_NAMES[key];
+        name.textContent = accountName(key);
 
         const goalTag = rootDoc.createElement('span');
         goalTag.className = 'demo-account-goal';
-        goalTag.textContent = 'Goal ' + formatBdt(goalVal);
+        goalTag.textContent = localizedText('labelGoal', 'Goal {amount}', { amount: formatBdt(goalVal) });
 
         header.appendChild(name);
         header.appendChild(goalTag);
@@ -465,7 +548,7 @@
         progress.value = pct;
         progress.setAttribute('max', '100');
         progress.setAttribute('value', String(pct));
-        progress.setAttribute('aria-label', ACCOUNT_NAMES[key] + ' goal progress');
+        progress.setAttribute('aria-label', localizedText('labelProgress', '{account} goal progress', { account: accountName(key) }));
 
         card.appendChild(header);
         card.appendChild(meta);
@@ -493,7 +576,7 @@
         dot.setAttribute('data-category', slice.key);
 
         const label = rootDoc.createElement('span');
-        label.textContent = slice.label + ' · ' + formatBdt(slice.value) + ' (' + slice.percent + '%)';
+        label.textContent = categoryName(slice.key) + ' · ' + formatBdt(slice.value) + ' (' + slice.percent + '%)';
 
         item.appendChild(dot);
         item.appendChild(label);
@@ -503,10 +586,10 @@
       if (chartDescEl) {
         const activeSummaries = donut.slices
           .filter((slice) => slice.value > 0)
-          .map((slice) => slice.label + ' ' + formatBdt(slice.value));
+          .map((slice) => categoryName(slice.key) + ' ' + formatBdt(slice.value));
         chartDescEl.textContent = activeSummaries.length > 0
-          ? 'Expenses by category: ' + activeSummaries.join(', ') + '.'
-          : 'No expenses logged.';
+          ? localizedText('labelChartDescription', 'Expenses by category: {items}.', { items: activeSummaries.join(', ') })
+          : localizedText('labelChartEmpty', 'No expenses logged.');
       }
 
       if (activityListEl) {
@@ -514,7 +597,7 @@
         if (state.activity.length === 0) {
           const empty = rootDoc.createElement('li');
           empty.className = 'demo-activity-empty';
-          empty.textContent = 'Sample data loaded. Pick a Quick Add button above to test live updates.';
+          empty.textContent = localizedText('labelEmptyActivity', 'Sample data loaded. Pick a Quick Add button above to test live updates.');
           activityListEl.appendChild(empty);
         } else {
           state.activity.forEach((entry) => {
@@ -544,14 +627,18 @@
       }
 
       if (!result.valid) {
-        setStatus(result.error, true);
+        setStatus(localizedError(result.error), true);
         return;
       }
 
+      const summary = activitySummary(result);
       state = result.state;
+      if (state.activity.length > 0) {
+        state.activity[0] = Object.assign({}, state.activity[0], { text: summary });
+      }
       closeEditor(false);
       render();
-      setStatus('Logged: ' + result.summary + '.', false);
+      setStatus(localizedText('labelStatusLogged', 'Logged: {summary}.', { summary }), false);
     }
 
     actionButtons.forEach((btn) => {
@@ -584,10 +671,11 @@
       state = createInitialState();
       closeEditor(false);
       render();
-      setStatus('Sample data reset.', false);
+      setStatus(localizedText('labelStatusReset', 'Sample data reset.'), false);
     });
 
     render();
+    setStatus(localizedText('labelStatusReady', 'Sample data is ready.'), false);
     return {
       getState: () => cloneState(state),
     };
