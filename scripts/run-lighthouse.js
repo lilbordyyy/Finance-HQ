@@ -4,7 +4,6 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { spawn, spawnSync } = require('node:child_process');
-const { chromium } = require('@playwright/test');
 
 const repoRoot = path.resolve(__dirname, '..');
 const reportDir = path.join(repoRoot, '.lighthouseci');
@@ -146,7 +145,10 @@ function preserveAssertionResults(fromDir, toDir, preset) {
 }
 
 async function main() {
-  if (!env.CHROME_PATH) env.CHROME_PATH = chromium.executablePath();
+  if (!env.CHROME_PATH) {
+    const { chromium } = require('@playwright/test');
+    env.CHROME_PATH = chromium.executablePath();
+  }
   const config = loadConfig();
   runRequired(['healthcheck', '--fatal']);
 
