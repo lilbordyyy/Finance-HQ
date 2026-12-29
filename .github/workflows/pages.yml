@@ -32,7 +32,7 @@ jobs:
         run: |
           rm -rf _site
           mkdir -p _site
-          cp index.html styles.css lightbox.js robots.txt sitemap.xml _site/
+          cp index.html styles.css lightbox.js demo.js robots.txt sitemap.xml _site/
           cp -R assets _site/assets
           find _site -type f | sort
 

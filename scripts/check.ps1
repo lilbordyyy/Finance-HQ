@@ -12,7 +12,9 @@ try {
         "index.html",
         "styles.css",
         "lightbox.js",
+        "demo.js",
         "tests/lightbox.test.js",
+        "tests/demo.test.js",
         "LICENSE",
         "README.md",
         "robots.txt",
@@ -91,6 +93,7 @@ try {
         'property="og:image"',
         "assets/favicon.svg",
         "lightbox.js",
+        "demo.js",
         "assets/preview-desktop.png",
         "assets/preview-mobile.png",
         "assets/preview-accounts-chart.png",
@@ -290,7 +293,7 @@ try {
     if ($null -eq $nodeCmd) {
         Write-Host "WARNING: node not found; skipping JS syntax and behavior tests." -ForegroundColor Yellow
     } else {
-        foreach ($jsFile in @("lightbox.js", "tests/lightbox.test.js")) {
+        foreach ($jsFile in @("lightbox.js", "demo.js", "tests/lightbox.test.js", "tests/demo.test.js")) {
             & $nodeCmd.Source --check $jsFile
             if ($LASTEXITCODE -ne 0) {
                 Write-Host "JS SYNTAX CHECK FAILED: $jsFile" -ForegroundColor Red
@@ -299,7 +302,7 @@ try {
         }
         & $nodeCmd.Source --test
         if ($LASTEXITCODE -ne 0) {
-            Write-Host "LIGHTBOX BEHAVIOR TESTS FAILED" -ForegroundColor Red
+            Write-Host "STOREFRONT UNIT TESTS FAILED" -ForegroundColor Red
             $failed = $true
         }
     }

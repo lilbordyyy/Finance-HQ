@@ -18,9 +18,10 @@
 ## Highlights
 
 - **Notion Free Friendly:** 7 linked modules, formula-driven KPI cards, and strictly 1 native expense chart.
+- **Interactive Live Demo (`#demo`):** Test Quick Add income, expenses, bKash cash-out fees (1.85% Agent / 1.49% ATM & Priyo), and bank transfers directly in the storefront before buying.
 - **Desktop + Mobile Ready:** Compact Feed views and quick-add buttons built for phones and wide screens.
 - **Dual Pricing:** **৳199** one-time via bKash (Bangladesh, manual delivery in 2–6 hours) · **$3.99 USD** one-time via Polar.sh (International, instant delivery).
-- **This Repository:** Hosts the static GitHub Pages storefront (`index.html`, `styles.css`, `lightbox.js`, WebP previews).
+- **This Repository:** Hosts the static GitHub Pages storefront (`index.html`, `styles.css`, `lightbox.js`, `demo.js`, WebP previews).
 
 ## Quick Start
 
