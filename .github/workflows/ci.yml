@@ -41,6 +41,7 @@ jobs:
           check_pattern "-HinIE" "Local machine path" '[A-Za-z]:\\|/Users/'
           check_pattern "-HinIE" "Private Notion link" 'notion\.so/|notion\.site/'
           check_pattern "-HinIE" "Bare 32-hex Notion page ID" '(^|[^0-9a-fA-F])[0-9a-fA-F]{32}([^0-9a-fA-F]|$)'
+          check_pattern "-HnE" "API key or secret token prefix" '(^|[^A-Za-z0-9_-])(ghp_[A-Za-z0-9]{10,}|github_pat_[A-Za-z0-9_]{10,}|ntn_[A-Za-z0-9]{10,}|polar_oat_[A-Za-z0-9_-]{8,}|polar_at_[A-Za-z0-9_-]{8,}|sk-[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{35}|AKIA[0-9A-Z]{16})'
 
           if [ "$FAILED" -ne 0 ]; then
             exit 1
@@ -128,3 +129,30 @@ jobs:
           path: .lighthouseci/
           if-no-files-found: ignore
           retention-days: 7
+
+  check-powershell:
+    runs-on: windows-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Check scripts/check.ps1 syntax (Windows PowerShell 5.1 AST)
+        shell: powershell
+        run: |
+          $tokens = $null
+          $errors = $null
+          [void][System.Management.Automation.Language.Parser]::ParseFile(
+            (Resolve-Path -LiteralPath "scripts/check.ps1").Path,
+            [ref]$tokens,
+            [ref]$errors
+          )
+          if ($errors -and $errors.Count -gt 0) {
+            foreach ($err in $errors) {
+              Write-Error "$($err.Extent.File):$($err.Extent.StartLineNumber): $($err.Message)"
+            }
+            exit 1
+          }
+          Write-Host "scripts/check.ps1 AST syntax check passed (0 errors)."

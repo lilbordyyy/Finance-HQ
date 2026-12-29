@@ -398,6 +398,22 @@ test('DOM controller updates KPIs, progress bars, SVG donut attributes, aria-liv
   assert.equal(fx.statusEl.textContent, 'Sample data reset.');
 });
 
+test('submitting income, expense, or transfer restores focus to the triggering Quick Add button', () => {
+  const fx = createDomFixture();
+
+  fx.incomeBtn.dispatch('click');
+  fx.submitBtn.dispatch('click');
+  assert.equal(fx.incomeBtn.focusCount, 1);
+
+  fx.expenseBtn.dispatch('click');
+  fx.submitBtn.dispatch('click');
+  assert.equal(fx.expenseBtn.focusCount, 1);
+
+  fx.transferBtn.dispatch('click');
+  fx.submitBtn.dispatch('click');
+  assert.equal(fx.transferBtn.focusCount, 1);
+});
+
 test('DOM controller uses static Bangla labels for interactive demo output', () => {
   const fx = createDomFixture(true);
   assert.equal(fx.statusEl.textContent, 'নমুনা তথ্য তৈরি।');

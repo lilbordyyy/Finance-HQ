@@ -26,11 +26,11 @@ $repoRoot = Split-Path -Parent $PSScriptRoot
 Push-Location -LiteralPath $repoRoot
 try {
     # 1. Privacy, rebrand & placeholder guards on tracked + untracked repo text files
-    $trackedResult = Invoke-Native -FilePath "git" -Arguments @("ls-files") -CaptureOutput
+    $trackedResult = Invoke-Native -FilePath "git" -Arguments @("-c", "core.quotepath=false", "ls-files") -CaptureOutput
     if ($trackedResult.ExitCode -ne 0) {
         throw "git ls-files failed with exit code $($trackedResult.ExitCode)."
     }
-    $untrackedResult = Invoke-Native -FilePath "git" -Arguments @("ls-files", "--others", "--exclude-standard") -CaptureOutput
+    $untrackedResult = Invoke-Native -FilePath "git" -Arguments @("-c", "core.quotepath=false", "ls-files", "--others", "--exclude-standard") -CaptureOutput
     if ($untrackedResult.ExitCode -ne 0) {
         throw "git ls-files --others failed with exit code $($untrackedResult.ExitCode)."
     }
@@ -52,6 +52,7 @@ try {
         @{ Label = "Local machine path"; Regex = '[A-Za-z]:\\|/Users/'; CaseSensitive = $false },
         @{ Label = "Private Notion link"; Regex = 'notion\.so/|notion\.site/'; CaseSensitive = $false },
         @{ Label = "Bare 32-hex Notion page ID"; Regex = '(^|[^0-9a-fA-F])[0-9a-fA-F]{32}([^0-9a-fA-F]|$)'; CaseSensitive = $false },
+        @{ Label = "API key or secret token prefix"; Regex = '(^|[^A-Za-z0-9_-])(ghp_[A-Za-z0-9]{10,}|github_pat_[A-Za-z0-9_]{10,}|ntn_[A-Za-z0-9]{10,}|polar_oat_[A-Za-z0-9_-]{8,}|polar_at_[A-Za-z0-9_-]{8,}|sk-[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{35}|AKIA[0-9A-Z]{16})'; CaseSensitive = $true },
         @{ Label = "Stale old brand reference"; Regex = 'taka[o]s'; CaseSensitive = $false },
         @{ Label = "Unresolved placeholder"; Regex = 'REPLACE[_]WITH_'; CaseSensitive = $true }
     )
@@ -117,7 +118,7 @@ if (errors.length > 0) {
 console.log('English and Bangla HTML, SEO, CSP, assets, CSS, XML, and sitemap checks passed.');
 '@
 
-    $staticChecks = Invoke-Native -FilePath $nodeCmd.Source -Arguments (@("-e", $nodeChecks) + $jsFiles)
+    $staticChecks = Invoke-Native -FilePath $nodeCmd.Source -Arguments (@("-e", $nodeChecks, "--") + $jsFiles)
     if ($staticChecks.ExitCode -ne 0) {
         throw "Storefront syntax, drift, or verification checks failed with exit code $($staticChecks.ExitCode)."
     }

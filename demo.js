@@ -636,7 +636,7 @@
       if (state.activity.length > 0) {
         state.activity[0] = Object.assign({}, state.activity[0], { text: summary });
       }
-      closeEditor(false);
+      closeEditor(true);
       render();
       setStatus(localizedText('labelStatusLogged', 'Logged: {summary}.', { summary }), false);
     }

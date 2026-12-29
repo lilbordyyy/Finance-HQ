@@ -12,7 +12,7 @@ const site = require('../content/site.json');
 const english = require('../content/en.json');
 const bangla = require('../content/bn.json');
 const { buildSite } = require('../scripts/build-site.js');
-const { validateXml, verifyPage, verifySite } = require('../scripts/verify-site.js');
+const { validateXml, verifyPage, verifySite, verifyStyles } = require('../scripts/verify-site.js');
 
 function readPage(file) {
   return fs.readFileSync(path.join(root, file), 'utf8');
@@ -101,6 +101,10 @@ test('verifier catches malformed HTML, CSP violations, missing alt, offer mismat
     { input: html.replace('href="#main"', 'href="#missing-target"'), expected: 'broken fragment' },
     { input: html.replace('href="#main"', 'href="#%ZZ"'), expected: 'malformed fragment' },
     { input: html.replace('</body>', `<p>${marker}</p></body>`), expected: 'unresolved template marker' },
+    { input: html.replace('</body>', '<script src="https://cdn.example.com/app.js"></script></body>'), expected: 'external or disallowed script src' },
+    { input: html.replace('</head>', '<link rel="stylesheet" href="https://cdn.example.com/styles.css"></head>'), expected: 'external or disallowed link href' },
+    { input: html.replace('</body>', '<img src="data:image/png;base64,AA==" alt="Inline data image"></body>'), expected: 'external or disallowed img src' },
+    { input: html.replace('<script src="demo.js" defer></script>', '<script src="demo.js" />'), expected: 'self-closing <script> element is not allowed' },
   ];
 
   for (const item of cases) {
@@ -119,6 +123,50 @@ test('XML validator rejects malformed XML documents', () => {
   assert.ok(validateXml('<svg unquoted=1/>', 'favicon.svg').length > 0);
   assert.ok(validateXml('<svg>bad &amp</svg>', 'favicon.svg').length > 0);
   assert.deepEqual(validateXml('<svg viewBox="0 0 1 1"><rect width="1" height="1"/></svg>', 'favicon.svg'), []);
+});
+
+test('verifyStyles catches a second 720px media block hiding .nav-cta', () => {
+  const baseCss = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
+  const brokenCss = `${baseCss}\n@media (max-width: 720px) { .nav-cta { display: none; } }\n`;
+  const errors = [];
+  verifyStyles(root, errors, brokenCss);
+  assert.ok(errors.some((error) => error.includes('mobile call-to-action must remain visible')));
+});
+
+test('verifySite catches a renamed demo label key even when the count stays 27', (t) => {
+  const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'finance-hq-label-key-'));
+  t.after(() => fs.rmSync(fixture, { recursive: true, force: true }));
+
+  const filesToCopy = [
+    'index.html', 'bn/index.html', 'styles.css', 'lightbox.js', 'demo.js',
+    'robots.txt', 'sitemap.xml', 'assets/favicon.svg',
+    'assets/preview-desktop.png', 'assets/preview-desktop.webp',
+    'assets/preview-mobile.png', 'assets/preview-mobile.webp',
+    'assets/preview-accounts-chart.png', 'assets/preview-accounts-chart.webp',
+    'content/site.json', 'content/en.json', 'content/bn.json',
+    'src/template.js',
+    'tests/lightbox.test.js', 'tests/demo.test.js', 'tests/site.test.js',
+    'tests/serve-site.test.js', 'tests/run-lighthouse.test.js',
+    'tests/browser.browser.spec.js', 'package.json', 'package-lock.json',
+    'playwright.config.js', 'lighthouserc.json', 'scripts/build-site.js',
+    'scripts/verify-site.js', 'scripts/stage-site.js', 'scripts/serve-site.js',
+    'scripts/run-lighthouse.js', 'scripts/check.ps1', '.github/workflows/ci.yml',
+    '.github/workflows/pages.yml', 'LICENSE', 'README.md', '.gitattributes',
+  ];
+  for (const file of filesToCopy) {
+    const dest = path.join(fixture, file);
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.copyFileSync(path.join(root, file), dest);
+  }
+
+  const enCopy = JSON.parse(JSON.stringify(english));
+  enCopy.demo.labels.goalRenamed = enCopy.demo.labels.goal;
+  delete enCopy.demo.labels.goal;
+  assert.equal(Object.keys(enCopy.demo.labels).length, 27);
+  fs.writeFileSync(path.join(fixture, 'content', 'en.json'), JSON.stringify(enCopy, null, 2));
+
+  const errors = verifySite({ root: fixture });
+  assert.ok(errors.some((error) => error.includes('required demo label keys')), errors.join('; '));
 });
 
 test('locale dictionaries are structured, markup-free, and define all 27 demo labels', () => {
