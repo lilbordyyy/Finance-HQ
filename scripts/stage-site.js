@@ -21,6 +21,11 @@ for (const file of staticFiles) {
   fs.copyFileSync(path.join(repoRoot, file), path.join(siteRoot, file));
 }
 
+fs.mkdirSync(path.join(siteRoot, 'bn'), { recursive: true });
+fs.copyFileSync(
+  path.join(repoRoot, 'bn', 'index.html'),
+  path.join(siteRoot, 'bn', 'index.html'),
+);
 fs.cpSync(path.join(repoRoot, 'assets'), path.join(siteRoot, 'assets'), {
   recursive: true,
 });

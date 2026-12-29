@@ -1,7 +1,7 @@
 {
   "ci": {
     "collect": {
-      "url": ["http://127.0.0.1:4173/"],
+      "url": ["http://127.0.0.1:4173/", "http://127.0.0.1:4173/bn/"],
       "startServerCommand": "node scripts/serve-site.js",
       "startServerReadyPattern": "Storefront test server listening",
       "numberOfRuns": 3,

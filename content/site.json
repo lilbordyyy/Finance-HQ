@@ -1,0 +1,66 @@
+{
+  "baseUrl": "https://lilbordyyy.github.io/Finance-HQ/",
+  "contentSecurityPolicy": "default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none';",
+  "themeColor": "#0d1117",
+  "brand": {
+    "name": "Finance HQ",
+    "mark": "৳",
+    "publisher": "lilbordyyy",
+    "copyrightYear": 2026
+  },
+  "offers": [
+    {
+      "id": "bkash",
+      "priceCurrency": "BDT",
+      "price": "199",
+      "availability": "https://schema.org/InStock",
+      "url": "https://forms.gle/PHrUYbfrosTAbpxo6"
+    },
+    {
+      "id": "polar",
+      "priceCurrency": "USD",
+      "price": "3.99",
+      "availability": "https://schema.org/InStock",
+      "url": "https://buy.polar.sh/polar_cl_bwYpQ33R8oXPeBTTucxOPu89JWk9CZ1UDfz8V0kAQoZ"
+    }
+  ],
+  "supportUrl": "https://forms.gle/vdR97GX9CD3QaHzs8",
+  "previews": {
+    "desktop": {
+      "png": "assets/preview-desktop.png",
+      "webp": "assets/preview-desktop.webp",
+      "width": 1200,
+      "height": 576
+    },
+    "mobile": {
+      "png": "assets/preview-mobile.png",
+      "webp": "assets/preview-mobile.webp",
+      "width": 720,
+      "height": 1244
+    },
+    "accountsChart": {
+      "png": "assets/preview-accounts-chart.png",
+      "webp": "assets/preview-accounts-chart.webp",
+      "width": 1740,
+      "height": 715
+    }
+  },
+  "routes": [
+    {
+      "language": "en",
+      "file": "index.html",
+      "path": "",
+      "prefix": "",
+      "locale": "en_US",
+      "alternateLocale": "bn_BD"
+    },
+    {
+      "language": "bn",
+      "file": "bn/index.html",
+      "path": "bn/",
+      "prefix": "../",
+      "locale": "bn_BD",
+      "alternateLocale": "en_US"
+    }
+  ]
+}

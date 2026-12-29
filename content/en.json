@@ -1,0 +1,297 @@
+{
+  "language": "en",
+  "seo": {
+    "title": "Finance HQ — BDT & bKash Personal Finance System for Notion",
+    "description": "BDT & bKash personal finance system for Notion Free on desktop and mobile. Track accounts, income, expenses, transfers, and loans in one dark-mode setup.",
+    "ogTitle": "Finance HQ — BDT & bKash Personal Finance System for Notion",
+    "ogDescription": "BDT & bKash personal finance system for Notion Free on desktop and mobile. Track accounts, income, expenses, transfers, and loans in one dark-mode setup.",
+    "ogImageAlt": "Finance HQ dark-mode desktop dashboard showing KPI cards, bKash and bank balances, and an expense chart.",
+    "twitterTitle": "Finance HQ — BDT & bKash Personal Finance System for Notion",
+    "twitterDescription": "BDT & bKash personal finance system for Notion Free on desktop and mobile."
+  },
+  "skipLink": "Skip to content",
+  "nav": {
+    "brandAriaLabel": "Finance HQ home",
+    "primaryAriaLabel": "Primary",
+    "languageAriaLabel": "Language",
+    "links": {
+      "features": "Features",
+      "demo": "Live Demo",
+      "buy": "Pricing",
+      "faq": "FAQ"
+    },
+    "cta": "Get Finance HQ"
+  },
+  "hero": {
+    "eyebrow": "Notion Free template for Bangladesh",
+    "heading": "Finance HQ — BDT & bKash Personal Finance System for Notion Free",
+    "subtitle": "Built for students and freelancers in Bangladesh. Works on desktop and mobile with Quick Add buttons, live account balances, and one Notion-Free expense chart.",
+    "primaryCta": "Get Finance HQ — ৳199",
+    "secondaryCta": "See what's inside",
+    "microNote": [
+      { "type": "text", "text": "One-time payment: ৳199 via bKash (BD) or " },
+      { "type": "anchor", "href": "#buy", "text": "$3.99 USD via Polar" },
+      { "type": "text", "text": " (International). Works on Notion Free." }
+    ],
+    "previewsAriaLabel": "Finance HQ desktop and mobile previews",
+    "desktopTitle": "Finance HQ Desktop · Sample Data",
+    "desktopZoomAriaLabel": "Zoom screenshot: Finance HQ desktop Notion dashboard",
+    "desktopAlt": "Finance HQ dark-mode desktop Notion dashboard showing Quick Start, Quick Add buttons, and live Net Worth, Cash In, and Cash Out KPI cards",
+    "mobileTitle": "Mobile View",
+    "mobileZoomAriaLabel": "Zoom screenshot: Finance HQ mobile Notion view",
+    "mobileAlt": "Finance HQ dark-mode mobile Notion view showing Quick Start and stacked Quick Add buttons",
+    "previewNote": "Real Notion dark-mode desktop and mobile screenshots with sample BDT data. Click any screenshot to zoom.",
+    "showcaseAriaLabel": "Accounts and Expense Chart preview",
+    "showcaseTitle": "Accounts & Expense Chart",
+    "showcaseZoomAriaLabel": "Zoom screenshot: Finance HQ Accounts and Expense Chart",
+    "showcaseAlt": "Finance HQ Accounts cards with BDT balances and green savings goal progress bars next to the Monthly Breakdown donut chart"
+  },
+  "features": {
+    "heading": "What's Inside Finance HQ",
+    "subheading": "Clean daily workspace up front. Extra trackers tucked neatly below.",
+    "groups": [
+      {
+        "tag": "Core Daily Workspace",
+        "tagClass": "tag-blue",
+        "heading": "Log every Taka in seconds",
+        "items": [
+          "Live 3-Card KPIs (Notion Free)",
+          "Quick Add mobile buttons & mobile-first Feed views",
+          "Accounts Cards + Savings Goals (bKash, Bank, Savings, Wallet)",
+          "Income & Expenses logs formatted in BDT",
+          "bKash ↔ Bank transfers that keep balances accurate",
+          "1 Expense Breakdown Chart (Notion Free compliant)"
+        ]
+      },
+      {
+        "tag": "More Trackers",
+        "tagClass": "tag-green",
+        "heading": "Handle loans and flips cleanly",
+        "items": [
+          "Loans & repayments tracker with remaining balance & status tags",
+          "Investments & Flips database for cost, selling price, and profit",
+          "Live KPIs database linked across all accounts (7 modules total)",
+          "Beginner Quick Start setup guide toggle inside Notion"
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "heading": "Built for BDT & bKash",
+        "text": "Track cash out fees, bank transfers, and separate mobile wallet, bank, cash, and savings balances without broken sheets."
+      },
+      {
+        "heading": "Notion Free Compliant",
+        "text": "Uses 1 native expense chart so the full dashboard works on a free personal Notion account on desktop and mobile."
+      },
+      {
+        "heading": "Private & Local to You",
+        "text": "No bank login and no subscription. Your duplicated copy stays private inside your own Notion workspace."
+      }
+    ]
+  },
+  "demo": {
+    "heading": "Try Finance HQ Live",
+    "subheading": "Test the exact sample numbers from the screenshots. Changes stay in your browser tab and reset on refresh.",
+    "noscript": "JavaScript is turned off. Static sample numbers are shown below; enable JavaScript to log sample income, expenses, and bKash transfers.",
+    "appAriaLabel": "Interactive Finance HQ sample dashboard",
+    "quickActionsAriaLabel": "Quick Add controls",
+    "actions": {
+      "income": "+ Add Income",
+      "expense": "+ Add Expense",
+      "transfer": "+ New Transfer"
+    },
+    "reset": "Reset Sample Data",
+    "editor": {
+      "amountLabel": "Amount (BDT)",
+      "accountLabel": "Account",
+      "destinationLabel": "To account",
+      "categoryLabel": "Category",
+      "feeLabel": "bKash cash-out fee",
+      "fees": {
+        "0": "No fee (0%)",
+        "1.85": "1.85% Agent",
+        "1.49": "1.49% ATM / Priyo"
+      },
+      "cancel": "Cancel"
+    },
+    "kpisAriaLabel": "Live key figures",
+    "kpis": {
+      "balance": {
+        "eyebrow": "Balance",
+        "title": "Net Worth",
+        "note": "Across all accounts"
+      },
+      "income": {
+        "eyebrow": "Income",
+        "title": "Cash In",
+        "note": "Current month"
+      },
+      "expense": {
+        "eyebrow": "Expenses",
+        "title": "Cash Out",
+        "note": "Current month"
+      }
+    },
+    "accountsHeading": "Accounts",
+    "chartHeading": "Expenses by Category",
+    "chartTotalLabel": "Total Amount",
+    "chartLegendAriaLabel": "Expense category legend",
+    "activityAriaLabel": "Recent sample activity",
+    "accounts": {
+      "bank": "Bank",
+      "savings": "Savings",
+      "bkash": "bKash",
+      "wallet": "Wallet"
+    },
+    "categories": {
+      "transport": "Transport",
+      "food": "Food",
+      "bills": "Bills & Mobile",
+      "shopping": "Shopping",
+      "fees": "bKash Fees",
+      "other": "Other"
+    },
+    "labels": {
+      "goal": "Goal {amount}",
+      "progress": "{account} goal progress",
+      "chartDescription": "Expenses by category: {items}.",
+      "chartEmpty": "No expenses logged.",
+      "emptyActivity": "Sample data loaded. Pick a Quick Add button above to test live updates.",
+      "statusReady": "Sample data is ready.",
+      "statusReset": "Sample data reset.",
+      "statusLogged": "Logged: {summary}.",
+      "feePreview": "bKash fee: {fee} · Total from bKash: {total}",
+      "fromAccount": "From account",
+      "titleIncome": "Add Income",
+      "titleExpense": "Add Expense",
+      "titleTransfer": "New Transfer",
+      "submitIncome": "Add Income",
+      "submitExpense": "Add Expense",
+      "submitTransfer": "Log Transfer",
+      "errorAmount": "Enter an amount greater than zero.",
+      "errorAmountMax": "Enter an amount up to {amount}.",
+      "errorAccount": "Pick a valid account.",
+      "errorTransferAccounts": "Pick valid source and destination accounts.",
+      "errorTransferSame": "Pick two different accounts for a transfer.",
+      "errorFunds": "Not enough funds in {account} (available {amount}).",
+      "activityIncome": "+{amount} income to {account}",
+      "activityExpense": "-{amount} {category} from {account}{fee}",
+      "activityTransfer": "{amount} transfer {from} to {to}{fee}",
+      "feeNote": " + {amount} bKash fee",
+      "transferFee": " (fee {amount})"
+    }
+  },
+  "pricing": {
+    "heading": "Pricing & How to Buy",
+    "subheading": "One complete 7-module template. Choose Bangladesh (bKash) or International (Polar).",
+    "cards": [
+      {
+        "offerId": "bkash",
+        "featured": true,
+        "tag": "Bangladesh",
+        "tagClass": "tag-green",
+        "priceDisplay": "৳199",
+        "priceCurrencySuffix": "",
+        "description": "One-time via bKash Send Money. Manual delivery in 2–6 hours.",
+        "items": [
+          "All 7 modules: Live KPIs, Accounts, Income, Expenses, Transfers, Loans & Repayments, Investments & Flips",
+          "Desktop + mobile dark-mode layout & Quick Add buttons",
+          "Accounts Cards + green Savings Goal bars",
+          "1 Expense Breakdown Chart (Notion Free compliant)",
+          "Beginner Quick Start setup guide"
+        ],
+        "cta": "Buy via bKash — ৳199",
+        "ctaClass": "btn-primary"
+      },
+      {
+        "offerId": "polar",
+        "featured": false,
+        "tag": "International",
+        "tagClass": "tag-blue",
+        "priceDisplay": "$3.99",
+        "priceCurrencySuffix": "USD",
+        "description": "One-time via Card / Apple Pay (Polar). Instant delivery, global tax/VAT handled by Polar.",
+        "items": [
+          "Same complete 7-module Notion Free template",
+          "Instant delivery link after checkout",
+          "Global cards, Apple Pay & tax/VAT handled by Polar",
+          "Personal use license (no resale or link sharing)"
+        ],
+        "cta": "Buy with Card — $3.99",
+        "ctaClass": "btn-secondary"
+      }
+    ],
+    "steps": [
+      {
+        "num": "1",
+        "heading": "Open Order Form & send ৳199",
+        "body": [
+          { "type": "text", "text": "Click " },
+          { "type": "strong", "text": "Buy via bKash — ৳199" },
+          { "type": "text", "text": ". The bKash Send Money number is shown inside the form, never on this public page." }
+        ]
+      },
+      {
+        "num": "2",
+        "heading": "Submit Email & TrxID",
+        "body": [
+          { "type": "text", "text": "Enter your delivery email, 11-digit bKash sender number, and payment " },
+          { "type": "code", "text": "TrxID" },
+          { "type": "text", "text": " so we can verify your order." }
+        ]
+      },
+      {
+        "num": "3",
+        "heading": "Receive your private link",
+        "body": [
+          { "type": "text", "text": "Your private Notion duplicate link arrives by email within 2–6 hours. Click Duplicate to save your copy." }
+        ]
+      }
+    ]
+  },
+  "faq": {
+    "heading": "FAQ",
+    "items": [
+      {
+        "question": "Does Finance HQ work on Notion Free (desktop + mobile)?",
+        "answer": [
+          { "type": "text", "text": "Yes. It is designed for the free personal Notion plan on desktop, Android, and iOS. It uses 1 expense chart to stay within Notion Free chart limits and includes Quick Add buttons for fast phone logging." }
+        ]
+      },
+      {
+        "question": "How fast is delivery after payment?",
+        "answer": [
+          { "type": "text", "text": "Bangladesh bKash orders are verified manually using your TrxID and emailed within 2–6 hours. International orders via Polar deliver instantly after checkout." }
+        ]
+      },
+      {
+        "question": "What is the refund policy?",
+        "answer": [
+          { "type": "text", "text": "There are no refunds once the private Notion duplicate link has been sent. Refunds apply only for duplicate payments or undelivered orders." }
+        ]
+      },
+      {
+        "question": "What is the license for the template?",
+        "answer": [
+          { "type": "text", "text": "The Finance HQ Notion template is for personal use only. You may not resell, redistribute, or share the private duplicate link. The storefront website source code in this repository is licensed separately under MIT." }
+        ]
+      },
+      {
+        "question": "How do I get support if something breaks?",
+        "answer": [
+          { "type": "text", "text": "Use the " },
+          { "type": "supportLink", "text": "Support Form" },
+          { "type": "text", "text": " for help with delivery or setup. A backup Discord handle is shown after you submit the support form and inside your delivery email." }
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "supportLinkText": "Support Form",
+    "licenseNote": "Storefront code: MIT License. Finance HQ Notion template: Personal use only."
+  },
+  "lightbox": {
+    "closeAriaLabel": "Close preview"
+  }
+}
