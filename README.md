@@ -4,7 +4,7 @@
 
 <p><strong>Dark-mode BDT &amp; bKash personal finance system for Notion Free — desktop and mobile.</strong></p>
 
-[![CI](https://img.shields.io/github/actions/workflow/status/lilbordyyy/Finance-HQ/pages.yml?branch=main&style=flat-square&label=CI&labelColor=0D1117&color=161B22)](https://github.com/lilbordyyy/Finance-HQ/actions/workflows/pages.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/lilbordyyy/Finance-HQ/pages.yml?branch=main&style=flat-square&label=CI&labelColor=0D1117)](https://github.com/lilbordyyy/Finance-HQ/actions/workflows/pages.yml)
 [![Release](https://img.shields.io/github/v/release/lilbordyyy/Finance-HQ?style=flat-square&label=Release&labelColor=0D1117&color=161B22)](https://github.com/lilbordyyy/Finance-HQ/releases)
 [![Platform](https://img.shields.io/badge/Platform-Notion%20Free%20%7C%20GitHub%20Pages-161B22?style=flat-square&labelColor=0D1117)](https://lilbordyyy.github.io/Finance-HQ/)
 [![License](https://img.shields.io/badge/License-MIT%20(Storefront)-161B22?style=flat-square&labelColor=0D1117)](LICENSE)
