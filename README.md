@@ -4,10 +4,12 @@
 
 <p><strong>Dark-mode BDT &amp; bKash personal finance system for Notion Free — desktop and mobile.</strong></p>
 
-[![CI](https://img.shields.io/github/actions/workflow/status/lilbordyyy/Finance-HQ/pages.yml?branch=main&style=flat-square&label=CI&labelColor=0D1117&color=161B22)](https://github.com/lilbordyyy/Finance-HQ/actions/workflows/pages.yml)
-[![Release](https://img.shields.io/github/v/release/lilbordyyy/Finance-HQ?style=flat-square&label=Release&labelColor=0D1117&color=161B22)](https://github.com/lilbordyyy/Finance-HQ/releases)
-[![Platform](https://img.shields.io/badge/Platform-Notion%20Free%20%7C%20GitHub%20Pages-161B22?style=flat-square&labelColor=0D1117)](https://lilbordyyy.github.io/Finance-HQ/)
-[![License](https://img.shields.io/badge/License-MIT%20(Storefront)-161B22?style=flat-square&labelColor=0D1117)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/lilbordyyy/Finance-HQ/pages.yml?branch=main&style=flat-square&label=CI&logo=githubactions&logoColor=E6EDF3&labelColor=0D1117)](https://github.com/lilbordyyy/Finance-HQ/actions/workflows/pages.yml)
+[![CodeQL](https://img.shields.io/github/actions/workflow/status/lilbordyyy/Finance-HQ/github-code-scanning/codeql?style=flat-square&label=CodeQL&logo=github&logoColor=E6EDF3&labelColor=0D1117)](https://github.com/lilbordyyy/Finance-HQ/actions/workflows/github-code-scanning/codeql)
+[![Release](https://img.shields.io/github/v/release/lilbordyyy/Finance-HQ?style=flat-square&label=Release&logo=github&logoColor=E6EDF3&labelColor=0D1117&color=1F6FEB)](https://github.com/lilbordyyy/Finance-HQ/releases)
+[![Platform](https://img.shields.io/badge/Platform-Notion%20Free-8957E5?style=flat-square&logo=notion&logoColor=E6EDF3&labelColor=0D1117)](https://lilbordyyy.github.io/Finance-HQ/)
+[![Live](https://img.shields.io/badge/Live-GitHub%20Pages-1F6FEB?style=flat-square&logo=githubpages&logoColor=E6EDF3&labelColor=0D1117)](https://lilbordyyy.github.io/Finance-HQ/)
+[![License](https://img.shields.io/badge/License-MIT%20(Storefront)-30363D?style=flat-square&labelColor=0D1117)](LICENSE)
 
 <p><a href="https://lilbordyyy.github.io/Finance-HQ/">Live Storefront (EN)</a> · <a href="https://lilbordyyy.github.io/Finance-HQ/bn/">বাংলা সংস্করণ (BN)</a> · <a href="#faq">FAQ</a> · <a href="#guides">Guides</a> · <a href="#license-split">License Split</a></p>
 
