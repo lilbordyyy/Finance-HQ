@@ -116,70 +116,64 @@ for (const viewport of viewports) {
     test.use({ viewport });
 
     for (const route of routes) {
-      test(`${route.language} route renders without errors or overflow`, async ({ page }) => {
+      test(`${route.language} route passes layout, WCAG 2.2 AA, lightbox, live demo, and language switch`, async ({ page }) => {
         const errors = await observeBrowserErrors(page);
-        await page.goto(route.path);
-        await expect(page.locator('html')).toHaveAttribute('lang', route.language);
-        await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-        await expect(page.locator('.language-switch')).toBeVisible();
-        await expectNoHorizontalOverflow(page);
-        await expectNoBrowserErrors(page, errors);
-      });
 
-      test(`${route.language} language switcher navigates to the other route`, async ({ page }) => {
-        await page.goto(route.path);
-        const switcher = page.locator('.language-switch');
-        const link = switcher.locator(`a[hreflang="${route.switchLanguage}"]`);
-        await expect(link).toBeVisible();
-        await expect(link).toHaveText(route.switchName);
-        await link.click();
-        await expect(page).toHaveURL(new RegExp(`${route.target.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`));
-      });
+        await test.step('renders without errors or overflow', async () => {
+          await page.goto(route.path);
+          await expect(page.locator('html')).toHaveAttribute('lang', route.language);
+          await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+          await expect(page.locator('.language-switch')).toBeVisible();
+          await expectNoHorizontalOverflow(page);
+        });
 
-      test(`${route.language} dialog lightbox restores focus`, async ({ page }) => {
-        const errors = await observeBrowserErrors(page);
-        await page.goto(route.path);
-        const trigger = page.getByRole('button', { name: route.zoomName });
-        const dialog = page.locator('#lightbox');
-        const closeButton = page.getByRole('button', { name: route.closeName });
+        await test.step('has no WCAG 2.2 A/AA axe violations', async () => {
+          const results = await new AxeBuilder({ page })
+            .withTags(['wcag2a', 'wcag2aa', 'wcag22aa'])
+            .analyze();
+          expect(results.violations).toEqual([]);
+        });
 
-        await trigger.focus();
-        await page.keyboard.press('Enter');
-        await expect(dialog).toBeVisible();
-        await expect(dialog).toHaveJSProperty('open', true);
-        expect(await dialog.evaluate((element) => element.matches(':modal'))).toBe(true);
-        await expect(closeButton).toBeFocused();
-        await expectNoHorizontalOverflow(page);
+        await test.step('dialog lightbox opens cleanly and restores focus', async () => {
+          const trigger = page.getByRole('button', { name: route.zoomName });
+          const dialog = page.locator('#lightbox');
+          const closeButton = page.getByRole('button', { name: route.closeName });
 
-        await closeButton.click();
-        await expect(dialog).toBeHidden();
-        await expect(trigger).toBeFocused();
-        await trigger.click();
-        await expect(dialog).toBeVisible();
-        await page.keyboard.press('Escape');
-        await expect(dialog).toBeHidden();
-        await expect(trigger).toBeFocused();
-        await expectNoBrowserErrors(page, errors);
-      });
+          await trigger.focus();
+          await page.keyboard.press('Enter');
+          await expect(dialog).toBeVisible();
+          await expect(dialog).toHaveJSProperty('open', true);
+          expect(await dialog.evaluate((element) => element.matches(':modal'))).toBe(true);
+          await expect(closeButton).toBeFocused();
+          await expectNoHorizontalOverflow(page);
 
-      test(`${route.language} live demo updates sample KPIs`, async ({ page }) => {
-        const errors = await observeBrowserErrors(page);
-        await page.goto(route.path);
-        await expect(page.locator('#demo-cash-in')).toHaveText('৳9,500');
-        await page.locator('[data-demo-action="income"]').click();
-        await page.locator('#demo-submit').click();
-        await expect(page.locator('#demo-cash-in')).toHaveText('৳11,500');
-        await expect(page.locator('#demo-status')).toContainText('৳2,000');
-        await expectNoBrowserErrors(page, errors);
-      });
+          await closeButton.click();
+          await expect(dialog).toBeHidden();
+          await expect(trigger).toBeFocused();
+          await trigger.click();
+          await expect(dialog).toBeVisible();
+          await page.keyboard.press('Escape');
+          await expect(dialog).toBeHidden();
+          await expect(trigger).toBeFocused();
+        });
 
-      test(`${route.language} route has no WCAG 2.2 A/AA axe violations`, async ({ page }) => {
-        const errors = await observeBrowserErrors(page);
-        await page.goto(route.path);
-        const results = await new AxeBuilder({ page })
-          .withTags(['wcag2a', 'wcag2aa', 'wcag22aa'])
-          .analyze();
-        expect(results.violations).toEqual([]);
+        await test.step('live demo updates sample KPIs', async () => {
+          await expect(page.locator('#demo-cash-in')).toHaveText('৳9,500');
+          await page.locator('[data-demo-action="income"]').click();
+          await page.locator('#demo-submit').click();
+          await expect(page.locator('#demo-cash-in')).toHaveText('৳11,500');
+          await expect(page.locator('#demo-status')).toContainText('৳2,000');
+        });
+
+        await test.step('language switcher navigates to the other route', async () => {
+          const switcher = page.locator('.language-switch');
+          const link = switcher.locator(`a[hreflang="${route.switchLanguage}"]`);
+          await expect(link).toBeVisible();
+          await expect(link).toHaveText(route.switchName);
+          await link.click();
+          await expect(page).toHaveURL(new RegExp(`${route.target.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`));
+        });
+
         await expectNoBrowserErrors(page, errors);
       });
     }

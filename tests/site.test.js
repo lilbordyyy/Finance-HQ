@@ -12,7 +12,7 @@ const site = require('../content/site.json');
 const english = require('../content/en.json');
 const bangla = require('../content/bn.json');
 const { buildSite } = require('../scripts/build-site.js');
-const { validateXml, verifyPage, verifySite, verifyStyles } = require('../scripts/verify-site.js');
+const { REQUIRED_FILES, validateXml, verifyPage, verifySite, verifyStyles } = require('../scripts/verify-site.js');
 
 function readPage(file) {
   return fs.readFileSync(path.join(root, file), 'utf8');
@@ -137,23 +137,7 @@ test('verifySite catches a renamed demo label key even when the count stays 27',
   const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'finance-hq-label-key-'));
   t.after(() => fs.rmSync(fixture, { recursive: true, force: true }));
 
-  const filesToCopy = [
-    'index.html', 'bn/index.html', 'styles.css', 'lightbox.js', 'demo.js',
-    'robots.txt', 'sitemap.xml', 'assets/favicon.svg',
-    'assets/preview-desktop.png', 'assets/preview-desktop.webp',
-    'assets/preview-mobile.png', 'assets/preview-mobile.webp',
-    'assets/preview-accounts-chart.png', 'assets/preview-accounts-chart.webp',
-    'content/site.json', 'content/en.json', 'content/bn.json',
-    'src/template.js',
-    'tests/lightbox.test.js', 'tests/demo.test.js', 'tests/site.test.js',
-    'tests/serve-site.test.js', 'tests/run-lighthouse.test.js',
-    'tests/browser.browser.spec.js', 'package.json', 'package-lock.json',
-    'playwright.config.js', 'lighthouserc.json', 'scripts/build-site.js',
-    'scripts/verify-site.js', 'scripts/stage-site.js', 'scripts/serve-site.js',
-    'scripts/run-lighthouse.js', 'scripts/check.ps1', '.github/workflows/ci.yml',
-    '.github/workflows/pages.yml', 'LICENSE', 'README.md', '.gitattributes',
-  ];
-  for (const file of filesToCopy) {
+  for (const file of REQUIRED_FILES) {
     const dest = path.join(fixture, file);
     fs.mkdirSync(path.dirname(dest), { recursive: true });
     fs.copyFileSync(path.join(root, file), dest);

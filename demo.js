@@ -37,8 +37,14 @@
 
   function roundBdt(value) {
     const num = Number(value);
-    if (!Number.isFinite(num)) return 0;
-    return Math.round((num + Number.EPSILON) * 100) / 100;
+    if (!Number.isFinite(num) || num === 0) return 0;
+    const sign = num < 0 ? -1 : 1;
+    const abs = Math.abs(num);
+    if (abs < 1e-12) return 0;
+    if (abs >= 1e15) return num;
+    const [mantissa, exp = '0'] = abs.toExponential(14).split('e');
+    const scaled = Number(mantissa + 'e' + (Number(exp) + 2));
+    return (sign * Math.round(scaled)) / 100 || 0;
   }
 
   function formatBdt(amount) {
@@ -424,7 +430,7 @@
       }
       const amount = roundBdt(amountInput.value);
       const rate = Number(feeSelect.value) || 0;
-      if (amount > 0 && rate > 0) {
+      if (amount > 0 && amount <= MAX_AMOUNT && rate > 0) {
         const fee = calculateBkashFee(amount, rate);
         feePreview.hidden = false;
         feePreview.textContent = localizedText('labelFeePreview', 'bKash fee: ' + formatBdt(fee) + ' · Total from bKash: ' + formatBdt(amount + fee), {
@@ -488,6 +494,7 @@
     }
 
     function closeEditor(restoreFocus = false) {
+      if (editor.hidden && activeType === null) return;
       activeType = null;
       editor.hidden = true;
       syncActionPressed();

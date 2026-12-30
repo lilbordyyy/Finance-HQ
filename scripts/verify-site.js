@@ -858,4 +858,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { tokenizeMarkup, validateXml, verifyPage, verifySite, verifyStyles };
+module.exports = { REQUIRED_FILES, tokenizeMarkup, validateXml, verifyPage, verifySite, verifyStyles };
