@@ -281,8 +281,14 @@ test('bKash fee presets compute exact BDT cash-out fees (1.85% Agent, 1.49% ATM/
   assert.equal(Demo.calculateBkashFee(1000, 1.85), 18.5);
   assert.equal(Demo.calculateBkashFee(1000, 1.49), 14.9);
   assert.equal(Demo.calculateBkashFee(2000, 1.85), 37);
+  assert.equal(Demo.calculateBkashFee(450, 1.85), 8.33);
+  assert.equal(Demo.calculateBkashFee(1350, 1.49), 20.12);
+  assert.equal(Demo.calculateBkashFee(2550, 1.49), 38);
   assert.equal(Demo.calculateBkashFee(1000, 0), 0);
   assert.equal(Demo.calculateBkashFee(-100, 1.85), 0);
+  assert.equal(Demo.roundBdt(35.855), 35.86);
+  assert.equal(Demo.roundBdt(-1.005), -1.01);
+  assert.equal(Object.is(Demo.roundBdt(-0.001), 0), true);
 });
 
 test('zero-fee transfer conserves Net Worth and leaves Cash In and Cash Out unchanged', () => {
@@ -411,6 +417,22 @@ test('submitting income, expense, or transfer restores focus to the triggering Q
 
   fx.transferBtn.dispatch('click');
   fx.submitBtn.dispatch('click');
+  assert.equal(fx.transferBtn.focusCount, 1);
+});
+
+test('DOM controller hides fee preview above max amount and restores focus once on bubbled Escape', () => {
+  const fx = createDomFixture();
+
+  fx.transferBtn.dispatch('click');
+  fx.feeSelect.value = '1.85';
+  fx.amountInput.value = '10000001';
+  fx.amountInput.dispatch('input');
+  assert.equal(fx.feePreview.hidden, true);
+  assert.equal(fx.feePreview.textContent, '');
+
+  fx.amountInput.dispatch('keydown', { key: 'Escape' });
+  fx.editor.dispatch('keydown', { key: 'Escape' });
+  assert.equal(fx.editor.hidden, true);
   assert.equal(fx.transferBtn.focusCount, 1);
 });
 
