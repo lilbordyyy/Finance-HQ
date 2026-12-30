@@ -41,7 +41,7 @@ jobs:
           check_pattern "-HinIE" "Local machine path" '[A-Za-z]:\\|/Users/'
           check_pattern "-HinIE" "Private Notion link" 'notion\.so/|notion\.site/'
           check_pattern "-HinIE" "Bare 32-hex Notion page ID" '(^|[^0-9a-fA-F])[0-9a-fA-F]{32}([^0-9a-fA-F]|$)'
-          check_pattern "-HnE" "API key or secret token prefix" '(^|[^A-Za-z0-9_-])(ghp_[A-Za-z0-9]{10,}|github_pat_[A-Za-z0-9_]{10,}|ntn_[A-Za-z0-9]{10,}|polar_oat_[A-Za-z0-9_-]{8,}|polar_at_[A-Za-z0-9_-]{8,}|sk-[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{35}|AKIA[0-9A-Z]{16})'
+          check_pattern "-HnIE" "API key or secret token prefix" '(^|[^A-Za-z0-9_-])(ghp_[A-Za-z0-9]{10,}|github_pat_[A-Za-z0-9_]{10,}|ntn_[A-Za-z0-9]{10,}|polar_oat_[A-Za-z0-9_-]{8,}|polar_at_[A-Za-z0-9_-]{8,}|sk-[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{35}|AKIA[0-9A-Z]{16})'
 
           if [ "$FAILED" -ne 0 ]; then
             exit 1
@@ -122,12 +122,13 @@ jobs:
           retention-days: 7
 
       - name: Upload Lighthouse CI reports
-        if: always()
+        if: always() && steps.stage-site.outcome == 'success'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: lighthouse-reports
           path: .lighthouseci/
-          if-no-files-found: ignore
+          include-hidden-files: true
+          if-no-files-found: warn
           retention-days: 7
 
   check-powershell:

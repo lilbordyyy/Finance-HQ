@@ -38,6 +38,18 @@ function savedReports(dir) {
   return fs.readdirSync(dir).filter((file) => /^lhr-\d+(-\d+)?\.json$/.test(file));
 }
 
+function resolveServerPort(config) {
+  const urls = config?.ci?.collect?.url;
+  const firstUrl = Array.isArray(urls) ? urls[0] : urls;
+  if (typeof firstUrl === 'string') {
+    try {
+      const parsed = new URL(firstUrl);
+      if (parsed.port) return parsed.port;
+    } catch {}
+  }
+  return '4173';
+}
+
 function startSharedServer(config) {
   const readyPattern = new RegExp(
     config.ci?.collect?.startServerReadyPattern || 'Storefront test server listening',
@@ -46,7 +58,7 @@ function startSharedServer(config) {
   return new Promise((resolve, reject) => {
     const server = spawn(process.execPath, [serveScript], {
       cwd: repoRoot,
-      env,
+      env: { ...env, PORT: resolveServerPort(config) },
       stdio: ['ignore', 'pipe', 'pipe'],
     });
     let output = '';
@@ -88,7 +100,7 @@ function startSharedServer(config) {
   });
 }
 
-function writePresetConfig(dir, extraSettings = {}, baseConfig = loadConfig()) {
+function writePresetConfig(dir, extraSettings = {}, baseConfig = loadConfig(), uploadOutputDir = null) {
   const collect = { ...(baseConfig.ci?.collect || {}) };
   delete collect.startServerCommand;
   delete collect.startServerReadyPattern;
@@ -97,10 +109,15 @@ function writePresetConfig(dir, extraSettings = {}, baseConfig = loadConfig()) {
     ...(collect.settings || {}),
     ...extraSettings,
   };
+  const upload = { ...(baseConfig.ci?.upload || {}) };
+  if (uploadOutputDir) {
+    upload.outputDir = uploadOutputDir;
+  }
   const presetConfig = {
     ci: {
       ...baseConfig.ci,
       collect,
+      upload,
     },
   };
   const configPath = path.join(dir, 'lighthouserc.json');
@@ -136,11 +153,11 @@ function copyReports(fromDir, toDir) {
   return copied;
 }
 
-function preserveAssertionResults(fromDir, toDir, preset) {
+function preserveAssertionResults(fromDir, toDir) {
   const source = path.join(fromDir, 'assertion-results.json');
   if (fs.existsSync(source)) {
     fs.mkdirSync(toDir, { recursive: true });
-    fs.copyFileSync(source, path.join(toDir, `assertion-results-${preset}.json`));
+    fs.copyFileSync(source, path.join(toDir, 'assertion-results.json'));
   }
 }
 
@@ -154,41 +171,51 @@ async function main() {
 
   const mobileDir = fs.mkdtempSync(path.join(os.tmpdir(), 'finance-hq-lhci-mobile-'));
   const desktopDir = fs.mkdtempSync(path.join(os.tmpdir(), 'finance-hq-lhci-desktop-'));
+  const presets = [
+    { name: 'mobile', dir: mobileDir, settings: {} },
+    { name: 'desktop', dir: desktopDir, settings: { preset: 'desktop' } },
+  ];
   let server = null;
 
   try {
-    const mobileConfig = writePresetConfig(mobileDir, {}, config);
-    const desktopConfig = writePresetConfig(desktopDir, { preset: 'desktop' }, config);
+    fs.rmSync(reportDir, { recursive: true, force: true });
+    fs.mkdirSync(reportDir, { recursive: true });
 
     server = await startSharedServer(config);
 
-    // Run sequentially against the single shared server to avoid CPU contention and timestamp collisions.
-    runRequired(['collect', `--config=${mobileConfig}`], mobileDir);
-    runRequired(['collect', `--config=${desktopConfig}`], desktopDir);
+    const collectFailures = [];
+    const assertFailures = [];
 
-    const mobileLhrDir = path.join(mobileDir, '.lighthouseci');
-    const desktopLhrDir = path.join(desktopDir, '.lighthouseci');
+    // Run sequentially against the single shared server to avoid CPU contention,
+    // and upload each preset to its own subfolder so mobile and desktop manifests stay separate.
+    for (const preset of presets) {
+      const presetReportDir = path.join(reportDir, preset.name);
+      const presetConfig = writePresetConfig(preset.dir, preset.settings, config, presetReportDir);
+      const lhrDir = path.join(preset.dir, '.lighthouseci');
 
-    const mobilePassed = runStatus(['assert', '--lhr', mobileLhrDir], mobileDir) === 0;
-    const desktopPassed = runStatus(['assert', '--lhr', desktopLhrDir], desktopDir) === 0;
+      const collectStatus = runStatus(['collect', `--config=${presetConfig}`], preset.dir);
+      if (collectStatus !== 0) {
+        collectFailures.push(`${preset.name} (exit ${collectStatus})`);
+        continue;
+      }
 
-    fs.rmSync(reportDir, { recursive: true, force: true });
-    fs.mkdirSync(reportDir, { recursive: true });
-    copyReports(mobileLhrDir, reportDir);
-    copyReports(desktopLhrDir, reportDir);
-    preserveAssertionResults(mobileLhrDir, reportDir, 'mobile');
-    preserveAssertionResults(desktopLhrDir, reportDir, 'desktop');
+      const assertPassed = runStatus(['assert', '--lhr', lhrDir], preset.dir) === 0;
+      if (!assertPassed) {
+        assertFailures.push(preset.name);
+      }
 
-    if (runStatus(['upload']) !== 0) {
-      console.error('WARNING: Lighthouse filesystem upload failed.');
+      copyReports(lhrDir, presetReportDir);
+      preserveAssertionResults(lhrDir, presetReportDir);
+      if (runStatus(['upload', `--config=${presetConfig}`], preset.dir) !== 0) {
+        console.error(`WARNING: Lighthouse filesystem upload failed for ${preset.name}.`);
+      }
     }
 
-    if (!mobilePassed || !desktopPassed) {
-      const failed = [
-        !mobilePassed ? 'mobile' : null,
-        !desktopPassed ? 'desktop' : null,
-      ].filter(Boolean);
-      throw new Error(`Lighthouse assertions failed for: ${failed.join(', ')}.`);
+    if (collectFailures.length > 0) {
+      throw new Error(`Lighthouse collect failed for: ${collectFailures.join(', ')}.`);
+    }
+    if (assertFailures.length > 0) {
+      throw new Error(`Lighthouse assertions failed for: ${assertFailures.join(', ')}.`);
     }
   } finally {
     if (server && server.exitCode === null && server.signalCode === null) server.kill();
@@ -204,4 +231,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { copyReports, savedReports, writePresetConfig };
+module.exports = { copyReports, resolveServerPort, savedReports, writePresetConfig };
