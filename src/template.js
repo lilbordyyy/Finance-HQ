@@ -296,7 +296,7 @@ function renderPage(root, language, site, state) {
   const locale = readJson(root, `content/${language}.json`);
   const offerById = Object.fromEntries(site.offers.map((offer) => [offer.id, offer]));
   const primaryOffer = offerById.bkash || site.offers[0];
-  const { desktop, mobile, accountsChart } = site.previews;
+  const { desktop, mobile, accountsChart, feeds } = site.previews;
   const kpis = demo.calculateKpis(state);
   const donut = renderDonut(locale, state);
   const head = renderHead(site, locale, route);
@@ -367,20 +367,39 @@ function renderPage(root, language, site, state) {
         </div>
         <p class="preview-note">${escapeHtml(locale.hero.previewNote)}</p>
 
-        <div class="showcase-single" aria-label="${escapeHtml(locale.hero.showcaseAriaLabel)}">
-          <div class="preview-shell">
-            <div class="preview-bar">
-              <span class="dot red" aria-hidden="true"></span>
-              <span class="dot yellow" aria-hidden="true"></span>
-              <span class="dot green" aria-hidden="true"></span>
-              <span class="preview-title">${escapeHtml(locale.hero.showcaseTitle)}</span>
+        <div class="showcase-stack">
+          <div class="showcase-single" aria-label="${escapeHtml(locale.hero.showcaseAriaLabel)}">
+            <div class="preview-shell">
+              <div class="preview-bar">
+                <span class="dot red" aria-hidden="true"></span>
+                <span class="dot yellow" aria-hidden="true"></span>
+                <span class="dot green" aria-hidden="true"></span>
+                <span class="preview-title">${escapeHtml(locale.hero.showcaseTitle)}</span>
+              </div>
+              <button type="button" class="preview-trigger" data-zoom aria-label="${escapeHtml(locale.hero.showcaseZoomAriaLabel)}">
+                <picture>
+                  <source srcset="${route.prefix}${escapeHtml(accountsChart.webp)}" type="image/webp">
+                  <img class="preview-img" src="${route.prefix}${escapeHtml(accountsChart.png)}" width="${accountsChart.width}" height="${accountsChart.height}" loading="lazy" decoding="async" alt="${escapeHtml(locale.hero.showcaseAlt)}">
+                </picture>
+              </button>
             </div>
-            <button type="button" class="preview-trigger" data-zoom aria-label="${escapeHtml(locale.hero.showcaseZoomAriaLabel)}">
-              <picture>
-                <source srcset="${route.prefix}${escapeHtml(accountsChart.webp)}" type="image/webp">
-                <img class="preview-img" src="${route.prefix}${escapeHtml(accountsChart.png)}" width="${accountsChart.width}" height="${accountsChart.height}" loading="lazy" decoding="async" alt="${escapeHtml(locale.hero.showcaseAlt)}">
-              </picture>
-            </button>
+          </div>
+
+          <div class="showcase-single" aria-label="${escapeHtml(locale.hero.feedsAriaLabel)}">
+            <div class="preview-shell">
+              <div class="preview-bar">
+                <span class="dot red" aria-hidden="true"></span>
+                <span class="dot yellow" aria-hidden="true"></span>
+                <span class="dot green" aria-hidden="true"></span>
+                <span class="preview-title">${escapeHtml(locale.hero.feedsTitle)}</span>
+              </div>
+              <button type="button" class="preview-trigger" data-zoom aria-label="${escapeHtml(locale.hero.feedsZoomAriaLabel)}">
+                <picture>
+                  <source srcset="${route.prefix}${escapeHtml(feeds.webp)}" type="image/webp">
+                  <img class="preview-img" src="${route.prefix}${escapeHtml(feeds.png)}" width="${feeds.width}" height="${feeds.height}" loading="lazy" decoding="async" alt="${escapeHtml(locale.hero.feedsAlt)}">
+                </picture>
+              </button>
+            </div>
           </div>
         </div>
       </div>

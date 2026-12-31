@@ -36,15 +36,19 @@
     "previewsAriaLabel": "Finance HQ-এর ডেস্কটপ ও মোবাইলের নমুনা",
     "desktopTitle": "Finance HQ ডেস্কটপ · নমুনা তথ্য",
     "desktopZoomAriaLabel": "Finance HQ ডেস্কটপ Notion ড্যাশবোর্ড বড় করে দেখুন",
-    "desktopAlt": "Finance HQ-এর ডার্ক-মোড ডেস্কটপ ড্যাশবোর্ডে দ্রুত শুরু, দ্রুত এন্ট্রি এবং মোট সম্পদ, আয় ও খরচের হিসাব",
+    "desktopAlt": "Finance HQ-এর ডার্ক-মোড ডেস্কটপ ড্যাশবোর্ডে হালকা পীচ ব্যানার, দ্রুত এন্ট্রি বোতাম এবং রঙিন ব্যালান্স, আয় ও খরচের কার্ড",
     "mobileTitle": "মোবাইল দৃশ্য",
     "mobileZoomAriaLabel": "Finance HQ-এর মোবাইল Notion দৃশ্য বড় করে দেখুন",
-    "mobileAlt": "Finance HQ-এর ডার্ক-মোড মোবাইল Notion দৃশ্যে দ্রুত শুরু ও দ্রুত এন্ট্রির বোতাম",
+    "mobileAlt": "Finance HQ-এর ডার্ক-মোড মোবাইল Notion দৃশ্যে হালকা পীচ ব্যানার, দ্রুত এন্ট্রির বোতাম ও ডেটাবেস লিংক",
     "previewNote": "নমুনা BDT তথ্যসহ Notion-এর ডার্ক-মোড ডেস্কটপ ও মোবাইলের ছবি। বড় করে দেখতে ছবিতে চাপ দিন।",
     "showcaseAriaLabel": "অ্যাকাউন্ট ও খরচের চার্টের নমুনা",
     "showcaseTitle": "অ্যাকাউন্ট ও খরচের চার্ট",
     "showcaseZoomAriaLabel": "Finance HQ-এর অ্যাকাউন্ট ও খরচের চার্ট বড় করে দেখুন",
-    "showcaseAlt": "Finance HQ-এর অ্যাকাউন্টে BDT ব্যালান্স ও সঞ্চয়ের অগ্রগতি; পাশে মাসিক খরচের চার্ট"
+    "showcaseAlt": "Finance HQ-এর অ্যাকাউন্টে BDT ব্যালান্স ও সঞ্চয়ের অগ্রগতি; পাশে মাসিক খরচের চার্ট",
+    "feedsAriaLabel": "আয়, খরচ ও ট্রান্সফার ফিডের নমুনা",
+    "feedsTitle": "আয়, খরচ ও ট্রান্সফার",
+    "feedsZoomAriaLabel": "Finance HQ-এর আয়, খরচ ও ট্রান্সফার ফিড বড় করে দেখুন",
+    "feedsAlt": "Finance HQ-এর রঙিন আয়, খরচ ও ট্রান্সফার ফিডে নমুনা BDT এন্ট্রি ও bKash/ব্যাংক ট্যাগ"
   },
   "features": {
     "heading": "Finance HQ-তে যা আছে",

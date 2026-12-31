@@ -9,6 +9,7 @@ const REQUIRED_FILES = [
   'index.html', 'bn/index.html', 'styles.css', 'lightbox.js', 'demo.js',
   'robots.txt', 'sitemap.xml', 'assets/favicon.svg',
   'assets/preview-desktop.png', 'assets/preview-desktop.webp',
+  'assets/preview-feeds.png', 'assets/preview-feeds.webp',
   'assets/preview-mobile.png', 'assets/preview-mobile.webp',
   'assets/preview-accounts-chart.png', 'assets/preview-accounts-chart.webp',
   'content/site.json', 'content/en.json', 'content/bn.json',
@@ -506,6 +507,7 @@ function verifyPage(pagePath, options = {}) {
     'lightbox.js',
     'demo.js',
     'assets/preview-desktop.png',
+    'assets/preview-feeds.png',
     'assets/preview-mobile.png',
     'assets/preview-accounts-chart.png',
   ]) {
@@ -531,6 +533,7 @@ function verifyPage(pagePath, options = {}) {
   }
   for (const file of [
     'assets/preview-desktop.webp',
+    'assets/preview-feeds.webp',
     'assets/preview-mobile.webp',
     'assets/preview-accounts-chart.webp',
   ]) {

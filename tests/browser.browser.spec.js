@@ -54,6 +54,8 @@ test('staged _site/ and Pages workflow contain only the two static storefront ro
     'assets/preview-accounts-chart.webp',
     'assets/preview-desktop.png',
     'assets/preview-desktop.webp',
+    'assets/preview-feeds.png',
+    'assets/preview-feeds.webp',
     'assets/preview-mobile.png',
     'assets/preview-mobile.webp',
     'bn/index.html',

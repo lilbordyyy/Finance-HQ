@@ -29,20 +29,26 @@
     "desktop": {
       "png": "assets/preview-desktop.png",
       "webp": "assets/preview-desktop.webp",
-      "width": 1200,
-      "height": 576
+      "width": 1400,
+      "height": 737
     },
     "mobile": {
       "png": "assets/preview-mobile.png",
       "webp": "assets/preview-mobile.webp",
       "width": 720,
-      "height": 1244
+      "height": 1152
     },
     "accountsChart": {
       "png": "assets/preview-accounts-chart.png",
       "webp": "assets/preview-accounts-chart.webp",
-      "width": 1740,
-      "height": 715
+      "width": 1400,
+      "height": 497
+    },
+    "feeds": {
+      "png": "assets/preview-feeds.png",
+      "webp": "assets/preview-feeds.webp",
+      "width": 1400,
+      "height": 580
     }
   },
   "routes": [
