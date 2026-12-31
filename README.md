@@ -57,20 +57,29 @@ npm run test:lighthouse
 <details>
 <summary><strong>FAQ</strong></summary>
 
-**What is Finance HQ?**
+**What is Finance HQ?**<br>
 It is a ready-to-use personal finance tracker built for Notion Free, made for tracking BDT, bKash, bank accounts, budgets, and savings on desktop and phone.
 
-**Do I need a paid Notion plan?**
-No. It is built for the Notion Free plan and uses 1 native chart so you never hit Notion's free-tier limits.
+---
 
-**Do I need to download code from this GitHub page?**
-No. This repo only hosts the website. Open the [Live Storefront](https://lilbordyyy.github.io/Finance-HQ/) to preview and get the Notion template.
+**Do I need a paid Notion plan?**<br>
+**No.** It is built for the Notion Free plan and uses 1 native chart so you never hit Notion's free-tier limits.
 
-**How do I pay and receive the template?**
-Bangladesh buyers pay ৳199 one-time via bKash (delivered by email in 2–6 hours). International buyers pay $3.99 USD one-time via Polar.sh for instant delivery.
+---
 
-**Is my financial data shared with anyone?**
-No. Once you duplicate the template into your own Notion workspace, your numbers stay private inside your Notion account.
+**Do I need to download code from this GitHub page?**<br>
+**No.** This repo only hosts the website. Open the [Live Storefront](https://lilbordyyy.github.io/Finance-HQ/) to preview and get the Notion template.
+
+---
+
+**How do I pay and receive the template?**<br>
+- **Bangladesh:** **৳199** one-time via bKash (delivered by email in 2–6 hours).
+- **International:** **$3.99 USD** one-time via Polar.sh (instant delivery).
+
+---
+
+**Is my financial data shared with anyone?**<br>
+**No.** Once you duplicate the template into your own Notion workspace, your numbers stay private inside your Notion account.
 
 </details>
 
