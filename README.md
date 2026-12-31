@@ -18,15 +18,6 @@
 
 Dark-first BDT &amp; bKash personal finance system for Notion Free, built for desktop and mobile. Styled with **Gridline** dual-theme tokens (`1260px` container, `144px` / `112px` section rhythm, `20px` bento gaps).
 
-<div align="center">
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/bento-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="docs/bento-light.svg">
-  <img src="docs/bento-dark.svg" width="880" alt="Finance HQ feature overview">
-</picture>
-
-</div>
 
 ## Spec
 
