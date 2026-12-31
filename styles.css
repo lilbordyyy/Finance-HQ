@@ -1289,11 +1289,11 @@ details p {
 
 @media (max-width: 400px) {
   .container {
-    padding: 0 12px;
+    padding: 0 10px;
   }
 
   .nav-inner {
-    gap: 6px;
+    gap: 5px;
   }
 
   .nav-actions {
@@ -1302,12 +1302,12 @@ details p {
 
   .language-switch {
     gap: 3px;
-    padding: 3px 6px;
+    padding: 3px 5px;
     font-size: 11px;
   }
 
   .theme-toggle {
-    padding: 3px 7px;
+    padding: 3px 6px;
     font-size: 11px;
   }
 
@@ -1322,14 +1322,14 @@ details p {
   }
 
   .btn-sm {
-    padding: 5px 8px;
+    padding: 5px 7px;
     font-size: 11px;
     white-space: nowrap;
   }
 
   .brand {
-    gap: 5px;
-    font-size: 14px;
+    gap: 4px;
+    font-size: 13px;
   }
 
   .brand-mark {
