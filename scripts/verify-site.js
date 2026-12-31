@@ -6,7 +6,7 @@ const { REQUIRED_LABEL_KEYS } = require('../src/template.js');
 
 const REPO_ROOT = path.resolve(__dirname, '..');
 const REQUIRED_FILES = [
-  'index.html', 'bn/index.html', 'styles.css', 'lightbox.js', 'demo.js',
+  'index.html', 'bn/index.html', 'styles.css', 'theme.js', 'lightbox.js', 'demo.js',
   'robots.txt', 'sitemap.xml', 'assets/favicon.svg',
   'assets/preview-desktop.png', 'assets/preview-desktop.webp',
   'assets/preview-feeds.png', 'assets/preview-feeds.webp',
@@ -14,7 +14,7 @@ const REQUIRED_FILES = [
   'assets/preview-accounts-chart.png', 'assets/preview-accounts-chart.webp',
   'content/site.json', 'content/en.json', 'content/bn.json',
   'src/template.js',
-  'tests/lightbox.test.js', 'tests/demo.test.js', 'tests/site.test.js',
+  'tests/theme.test.js', 'tests/lightbox.test.js', 'tests/demo.test.js', 'tests/site.test.js',
   'tests/serve-site.test.js', 'tests/run-lighthouse.test.js',
   'tests/browser.browser.spec.js', 'package.json', 'package-lock.json',
   'playwright.config.js', 'lighthouserc.json', 'scripts/build-site.js',
@@ -504,6 +504,7 @@ function verifyPage(pagePath, options = {}) {
   for (const asset of [
     'assets/favicon.svg',
     'styles.css',
+    'theme.js',
     'lightbox.js',
     'demo.js',
     'assets/preview-desktop.png',

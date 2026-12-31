@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none';">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#0d1117">
   <title>Finance HQ — BDT &amp; bKash Personal Finance System for Notion</title>
   <meta name="description" content="BDT &amp; bKash personal finance system for Notion Free on desktop and mobile. Track accounts, income, expenses, transfers, and loans in one dark-mode setup.">
@@ -85,6 +85,7 @@
           <span aria-hidden="true">|</span>
           <a href="bn/" lang="bn" hreflang="bn">বাংলা</a>
         </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme" aria-pressed="false" data-label-light="Light" data-label-dark="Dark">Light</button>
         <a class="btn btn-sm btn-primary nav-cta" href="#buy">Get Finance HQ</a>
       </div>
     </div>
@@ -107,10 +108,8 @@
         <div class="preview-stage" aria-label="Finance HQ desktop and mobile previews">
           <div class="preview-shell preview-desktop">
             <div class="preview-bar">
-              <span class="dot red" aria-hidden="true"></span>
-              <span class="dot yellow" aria-hidden="true"></span>
-              <span class="dot green" aria-hidden="true"></span>
               <span class="preview-title">Finance HQ Desktop · Sample Data</span>
+              <span class="preview-hint" aria-hidden="true">&#8599;</span>
             </div>
             <button type="button" class="preview-trigger" data-zoom aria-label="Zoom screenshot: Finance HQ desktop Notion dashboard">
               <picture>
@@ -123,6 +122,7 @@
           <div class="preview-shell preview-mobile">
             <div class="preview-bar mobile-bar">
               <span class="preview-title">Mobile View</span>
+              <span class="preview-hint" aria-hidden="true">&#8599;</span>
             </div>
             <button type="button" class="preview-trigger" data-zoom aria-label="Zoom screenshot: Finance HQ mobile Notion view">
               <picture>
@@ -134,14 +134,12 @@
         </div>
         <p class="preview-note">Real Notion dark-mode desktop and mobile screenshots with sample BDT data. Click any screenshot to zoom.</p>
 
-        <div class="showcase-stack">
-          <div class="showcase-single" aria-label="Accounts and Expense Chart preview">
+        <div class="showcase-bento">
+          <div class="showcase-card" aria-label="Accounts and Expense Chart preview">
             <div class="preview-shell">
               <div class="preview-bar">
-                <span class="dot red" aria-hidden="true"></span>
-                <span class="dot yellow" aria-hidden="true"></span>
-                <span class="dot green" aria-hidden="true"></span>
                 <span class="preview-title">Accounts &amp; Expense Chart</span>
+                <span class="preview-hint" aria-hidden="true">&#8599;</span>
               </div>
               <button type="button" class="preview-trigger" data-zoom aria-label="Zoom screenshot: Finance HQ Accounts and Expense Chart">
                 <picture>
@@ -152,13 +150,11 @@
             </div>
           </div>
 
-          <div class="showcase-single" aria-label="Income, Expenses, and Transfers feeds preview">
+          <div class="showcase-card" aria-label="Income, Expenses, and Transfers feeds preview">
             <div class="preview-shell">
               <div class="preview-bar">
-                <span class="dot red" aria-hidden="true"></span>
-                <span class="dot yellow" aria-hidden="true"></span>
-                <span class="dot green" aria-hidden="true"></span>
                 <span class="preview-title">Income, Expenses &amp; Transfers</span>
+                <span class="preview-hint" aria-hidden="true">&#8599;</span>
               </div>
               <button type="button" class="preview-trigger" data-zoom aria-label="Zoom screenshot: Finance HQ Income, Expenses, and Transfers feeds">
                 <picture>
@@ -550,6 +546,7 @@
       <img id="lightbox-img" alt="">
     </div>
   </dialog>
+  <script src="theme.js" defer></script>
   <script src="lightbox.js" defer></script>
   <script src="demo.js" defer></script>
 </body>

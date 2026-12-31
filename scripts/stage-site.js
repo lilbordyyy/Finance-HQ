@@ -9,6 +9,7 @@ const site = JSON.parse(fs.readFileSync(path.join(repoRoot, 'content', 'site.jso
 const staticFiles = [
   'index.html',
   'styles.css',
+  'theme.js',
   'lightbox.js',
   'demo.js',
   'robots.txt',

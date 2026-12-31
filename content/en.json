@@ -14,6 +14,9 @@
     "brandAriaLabel": "Finance HQ home",
     "primaryAriaLabel": "Primary",
     "languageAriaLabel": "Language",
+    "themeAriaLabel": "Toggle color theme",
+    "themeLight": "Light",
+    "themeDark": "Dark",
     "links": {
       "features": "Features",
       "demo": "Live Demo",
