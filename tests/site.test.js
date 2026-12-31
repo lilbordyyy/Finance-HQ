@@ -95,7 +95,7 @@ test('verifier catches malformed HTML, CSP violations, missing alt, offer mismat
     { input: html.replace('<main id="main">', '<main id="main" onclick="x()">'), expected: 'inline onclick event handler' },
     { input: html.replace('</head>', '<style>body{}</style></head>'), expected: '<style> element is not allowed' },
     { input: html.replace('</body>', '<script>alert(1)</script></body>'), expected: 'non-JSON-LD script must be external and empty' },
-    { input: html.replace('alt="Finance HQ dark-mode desktop Notion dashboard showing Quick Start, Quick Add buttons, and live Net Worth, Cash In, and Cash Out KPI cards"', ''), expected: 'image missing alt text' },
+    { input: html.replace(`alt="${english.hero.desktopAlt}"`, ''), expected: 'image missing alt text' },
     { input: html.replaceAll(`href="${site.offers[0].url}"`, 'href="#buy"'), expected: 'JSON-LD offer URL is not linked' },
     { input: html.replaceAll('3.99', '4.99').replace('"price": "4.99"', '"price": "3.99"'), expected: 'JSON-LD offer price is not visible' },
     { input: html.replace('href="#main"', 'href="#missing-target"'), expected: 'broken fragment' },

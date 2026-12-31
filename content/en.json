@@ -36,15 +36,19 @@
     "previewsAriaLabel": "Finance HQ desktop and mobile previews",
     "desktopTitle": "Finance HQ Desktop · Sample Data",
     "desktopZoomAriaLabel": "Zoom screenshot: Finance HQ desktop Notion dashboard",
-    "desktopAlt": "Finance HQ dark-mode desktop Notion dashboard showing Quick Start, Quick Add buttons, and live Net Worth, Cash In, and Cash Out KPI cards",
+    "desktopAlt": "Finance HQ dark-mode desktop Notion dashboard with warm peach banner, Quick Add buttons, and color-coded Balance, Income, and Expenses KPI cards",
     "mobileTitle": "Mobile View",
     "mobileZoomAriaLabel": "Zoom screenshot: Finance HQ mobile Notion view",
-    "mobileAlt": "Finance HQ dark-mode mobile Notion view showing Quick Start and stacked Quick Add buttons",
+    "mobileAlt": "Finance HQ dark-mode mobile Notion view with warm peach banner, stacked Quick Add buttons, and Databases link",
     "previewNote": "Real Notion dark-mode desktop and mobile screenshots with sample BDT data. Click any screenshot to zoom.",
     "showcaseAriaLabel": "Accounts and Expense Chart preview",
     "showcaseTitle": "Accounts & Expense Chart",
     "showcaseZoomAriaLabel": "Zoom screenshot: Finance HQ Accounts and Expense Chart",
-    "showcaseAlt": "Finance HQ Accounts cards with BDT balances and green savings goal progress bars next to the Monthly Breakdown donut chart"
+    "showcaseAlt": "Finance HQ Accounts cards with BDT balances and green savings goal progress bars next to the Monthly Breakdown donut chart",
+    "feedsAriaLabel": "Income, Expenses, and Transfers feeds preview",
+    "feedsTitle": "Income, Expenses & Transfers",
+    "feedsZoomAriaLabel": "Zoom screenshot: Finance HQ Income, Expenses, and Transfers feeds",
+    "feedsAlt": "Finance HQ color-coded Income, Expenses, and Transfers database feeds with sample BDT entries and bKash/Bank tags"
   },
   "features": {
     "heading": "What's Inside Finance HQ",
