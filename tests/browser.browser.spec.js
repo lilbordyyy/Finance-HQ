@@ -65,6 +65,7 @@ test('staged _site/ and Pages workflow contain only the two static storefront ro
     'robots.txt',
     'sitemap.xml',
     'styles.css',
+    'theme.js',
   ]);
   expect(staged.some((file) => /^(content|src|scripts|tests)\//.test(file))).toBe(false);
   const pagesWorkflow = fs.readFileSync(
@@ -134,6 +135,23 @@ for (const viewport of viewports) {
             .withTags(['wcag2a', 'wcag2aa', 'wcag22aa'])
             .analyze();
           expect(results.violations).toEqual([]);
+        });
+
+        await test.step('theme toggle switches cleanly to light mode and passes WCAG 2.2 AA', async () => {
+          const toggle = page.locator('#theme-toggle');
+          await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+          await expect(toggle).toBeVisible();
+          await toggle.click();
+          await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+          await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+          await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+          await expectNoHorizontalOverflow(page);
+          const lightResults = await new AxeBuilder({ page })
+            .withTags(['wcag2a', 'wcag2aa', 'wcag22aa'])
+            .analyze();
+          expect(lightResults.violations).toEqual([]);
+          await toggle.click();
+          await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
         });
 
         await test.step('dialog lightbox opens cleanly and restores focus', async () => {

@@ -182,12 +182,12 @@ function renderHead(site, locale, route) {
   ].join('\n');
 
   return `<!DOCTYPE html>
-<html lang="${escapeHtml(locale.language)}">
+<html lang="${escapeHtml(locale.language)}" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="${escapeHtml(site.contentSecurityPolicy)}">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="${escapeHtml(site.themeColor)}">
   <title>${escapeHtml(locale.seo.title)}</title>
   <meta name="description" content="${escapeHtml(locale.seo.description)}">
@@ -318,6 +318,7 @@ function renderPage(root, language, site, state) {
       </nav>
       <div class="nav-actions">
         ${renderLanguageSwitch(locale)}
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="${escapeHtml(locale.nav.themeAriaLabel)}" aria-pressed="false" data-label-light="${escapeHtml(locale.nav.themeLight)}" data-label-dark="${escapeHtml(locale.nav.themeDark)}">${escapeHtml(locale.nav.themeLight)}</button>
         <a class="btn btn-sm btn-primary nav-cta" href="#buy">${escapeHtml(locale.nav.cta)}</a>
       </div>
     </div>
@@ -340,10 +341,8 @@ function renderPage(root, language, site, state) {
         <div class="preview-stage" aria-label="${escapeHtml(locale.hero.previewsAriaLabel)}">
           <div class="preview-shell preview-desktop">
             <div class="preview-bar">
-              <span class="dot red" aria-hidden="true"></span>
-              <span class="dot yellow" aria-hidden="true"></span>
-              <span class="dot green" aria-hidden="true"></span>
               <span class="preview-title">${escapeHtml(locale.hero.desktopTitle)}</span>
+              <span class="preview-hint" aria-hidden="true">&#8599;</span>
             </div>
             <button type="button" class="preview-trigger" data-zoom aria-label="${escapeHtml(locale.hero.desktopZoomAriaLabel)}">
               <picture>
@@ -356,6 +355,7 @@ function renderPage(root, language, site, state) {
           <div class="preview-shell preview-mobile">
             <div class="preview-bar mobile-bar">
               <span class="preview-title">${escapeHtml(locale.hero.mobileTitle)}</span>
+              <span class="preview-hint" aria-hidden="true">&#8599;</span>
             </div>
             <button type="button" class="preview-trigger" data-zoom aria-label="${escapeHtml(locale.hero.mobileZoomAriaLabel)}">
               <picture>
@@ -367,14 +367,12 @@ function renderPage(root, language, site, state) {
         </div>
         <p class="preview-note">${escapeHtml(locale.hero.previewNote)}</p>
 
-        <div class="showcase-stack">
-          <div class="showcase-single" aria-label="${escapeHtml(locale.hero.showcaseAriaLabel)}">
+        <div class="showcase-bento">
+          <div class="showcase-card" aria-label="${escapeHtml(locale.hero.showcaseAriaLabel)}">
             <div class="preview-shell">
               <div class="preview-bar">
-                <span class="dot red" aria-hidden="true"></span>
-                <span class="dot yellow" aria-hidden="true"></span>
-                <span class="dot green" aria-hidden="true"></span>
                 <span class="preview-title">${escapeHtml(locale.hero.showcaseTitle)}</span>
+                <span class="preview-hint" aria-hidden="true">&#8599;</span>
               </div>
               <button type="button" class="preview-trigger" data-zoom aria-label="${escapeHtml(locale.hero.showcaseZoomAriaLabel)}">
                 <picture>
@@ -385,13 +383,11 @@ function renderPage(root, language, site, state) {
             </div>
           </div>
 
-          <div class="showcase-single" aria-label="${escapeHtml(locale.hero.feedsAriaLabel)}">
+          <div class="showcase-card" aria-label="${escapeHtml(locale.hero.feedsAriaLabel)}">
             <div class="preview-shell">
               <div class="preview-bar">
-                <span class="dot red" aria-hidden="true"></span>
-                <span class="dot yellow" aria-hidden="true"></span>
-                <span class="dot green" aria-hidden="true"></span>
                 <span class="preview-title">${escapeHtml(locale.hero.feedsTitle)}</span>
+                <span class="preview-hint" aria-hidden="true">&#8599;</span>
               </div>
               <button type="button" class="preview-trigger" data-zoom aria-label="${escapeHtml(locale.hero.feedsZoomAriaLabel)}">
                 <picture>
@@ -582,6 +578,7 @@ ${renderFaq(site, locale)}
       <img id="lightbox-img" alt="">
     </div>
   </dialog>
+  <script src="${route.prefix}theme.js" defer></script>
   <script src="${route.prefix}lightbox.js" defer></script>
   <script src="${route.prefix}demo.js" defer></script>
 </body>
