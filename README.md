@@ -6,6 +6,12 @@
   <img src="docs/hero-dark.svg" width="880" alt="Finance HQ dual-theme storefront overview">
 </picture>
 
+<p>
+  <a href="https://github.com/lilbordyyy/Finance-HQ/releases"><img src="https://img.shields.io/github/v/release/lilbordyyy/Finance-HQ?style=flat&amp;label=release&amp;labelColor=0D1117&amp;color=FFC799" alt="Latest release"></a>
+  <a href="https://github.com/lilbordyyy/Finance-HQ/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/lilbordyyy/Finance-HQ/ci.yml?branch=main&amp;style=flat&amp;label=CI&amp;labelColor=0D1117&amp;color=30D158" alt="CI status"></a>
+  <a href="#license-split"><img src="https://img.shields.io/badge/license-MIT%20%2F%20dual-30363D?style=flat&amp;labelColor=0D1117" alt="License: MIT / dual"></a>
+</p>
+
 <p><a href="https://lilbordyyy.github.io/Finance-HQ/">Live Storefront (EN)</a> · <a href="https://lilbordyyy.github.io/Finance-HQ/bn/">বাংলা সংস্করণ (BN)</a> · <a href="#faq">FAQ</a> · <a href="#license-split">License Split</a></p>
 
 </div>
