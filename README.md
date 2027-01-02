@@ -17,7 +17,7 @@
 
 </div>
 
-Track your BDT, bKash, bank accounts, loans, and savings in Notion Free on desktop and phone. You can preview the storefront in English or Bangla, test the live BDT calculator, and switch between dark and light themes.
+A personal finance template I built around how I actually track BDT, bKash fees, bank accounts, loans, and savings in Notion Free. Preview the storefront in English or Bangla and test the in-browser BDT calculator.
 
 ## Highlights
 
@@ -101,7 +101,5 @@ It is a ready-to-use personal finance tracker built for Notion Free. You can tra
 <div align="center">
 
 **Built by [lilbordyyy](https://github.com/lilbordyyy)** · [Contributing](https://github.com/lilbordyyy/.github/blob/main/CONTRIBUTING.md) · [MIT License (Storefront)](LICENSE) · [Live Storefront](https://lilbordyyy.github.io/Finance-HQ/)
-
-<sub>Built and tested with help from Google Antigravity.</sub>
 
 </div>
